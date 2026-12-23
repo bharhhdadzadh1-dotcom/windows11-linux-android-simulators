@@ -1,0 +1,434 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آموزش تعاملی نصب ویندوز ۱۱ در VMware Workstation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --navy:#07152e;
+ --blue:#087cff;
+ --cyan:#00e5ff;
+ --green:#00f59b;
+ --yellow:#ffe600;
+ --red:#ff3158;
+ --purple:#b34dff;
+ --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Vazirmatn,Tahoma,sans-serif;
+ color:#fff;
+ background:
+ radial-gradient(circle at 15% 15%,#163d79 0,transparent 35%),
+ radial-gradient(circle at 85% 75%,#42136f 0,transparent 35%),
+ linear-gradient(135deg,#020817,#071b3b 55%,#101039);
+ overflow-x:hidden;
+}
+button,input,select{font-family:inherit}
+.bg{
+ position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+}
+.bubble{
+ position:absolute;border-radius:50%;opacity:.38;
+ filter:blur(1px);
+ animation:float 16s infinite ease-in-out;
+}
+.b1{width:130px;height:130px;background:radial-gradient(circle at 30% 30%,#fff,#00e5ff 35%,#087cff);top:8%;left:7%;animation-duration:17s}
+.b2{width:90px;height:90px;background:radial-gradient(circle at 30% 30%,#fff,#ffe600 35%,#ff7a00);top:65%;left:15%;animation-duration:13s}
+.b3{width:160px;height:160px;background:radial-gradient(circle at 30% 30%,#fff,#00ff9d 35%,#00a86b);top:40%;right:5%;animation-duration:20s}
+.b4{width:110px;height:110px;background:radial-gradient(circle at 30% 30%,#fff,#ff3158 35%,#a50035);top:12%;right:25%;animation-duration:15s}
+.b5{width:75px;height:75px;background:radial-gradient(circle at 30% 30%,#fff,#b34dff 35%,#5a00a8);bottom:5%;right:35%;animation-duration:12s}
+.b6{width:55px;height:55px;background:#00e5ff;bottom:20%;left:45%;animation-duration:10s}
+.b7{width:45px;height:45px;background:#ffe600;top:35%;left:30%;animation-duration:14s}
+@keyframes float{
+ 0%,100%{transform:translate(0,0) scale(1)}
+ 25%{transform:translate(45px,-65px) scale(1.13)}
+ 50%{transform:translate(-30px,-110px) scale(.9)}
+ 75%{transform:translate(55px,-40px) scale(1.08)}
+}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:auto;padding:24px 16px 60px}
+header{text-align:center;margin:10px auto 24px}
+h1{font-size:clamp(23px,4vw,38px);font-weight:900;margin:8px 0;color:#fff;text-shadow:0 0 22px #00cfff}
+.subtitle{color:#c9eaff;font-size:14px;line-height:2}
+.designer{
+ display:inline-block;margin-top:10px;padding:8px 18px;border-radius:30px;
+ background:linear-gradient(100deg,#ff3158,#ff9c00,#ffe600);
+ color:#160c20;font-weight:900;box-shadow:0 0 22px #ff9c0080;
+}
+.panel{
+ background:linear-gradient(145deg,#ffffff20,#ffffff08);
+ border:1px solid #ffffff35;border-radius:24px;padding:22px;
+ backdrop-filter:blur(18px);
+ box-shadow:0 18px 55px #0008,inset 0 1px 0 #ffffff40;
+}
+.hidden{display:none!important}
+.intro{max-width:800px;margin:25px auto;text-align:center}
+.intro h2{font-size:25px;color:#ffe600}
+.intro p{line-height:2;color:#e4f4ff}
+.input{
+ width:100%;padding:14px 16px;border-radius:13px;border:2px solid #00d9ff;
+ background:#06142b;color:#fff;font-size:16px;outline:none;margin:8px 0;
+ box-shadow:0 0 15px #00cfff35;
+}
+.input:focus{border-color:#ffe600;box-shadow:0 0 18px #ffe60066}
+.btn{
+ border:0;border-radius:13px;padding:12px 20px;color:#07152e;
+ font-weight:900;font-size:15px;cursor:pointer;
+ background:linear-gradient(120deg,#00e5ff,#087cff);
+ box-shadow:0 5px 0 #034b9d,0 0 20px #00cfff70;
+ transition:.2s; margin:5px;
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.16);box-shadow:0 7px 0 #034b9d,0 0 28px #00cfff}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #034b9d}
+.btn.green{background:linear-gradient(120deg,#9dff00,#00f59b);box-shadow:0 5px 0 #087c54,0 0 22px #00f59b80}
+.btn.red{background:linear-gradient(120deg,#ff3158,#ff8a4c);box-shadow:0 5px 0 #9d1432,0 0 22px #ff315880}
+.btn.yellow{background:linear-gradient(120deg,#fff500,#ffb300);box-shadow:0 5px 0 #a66c00,0 0 22px #ffe60080}
+.btn.purple{background:linear-gradient(120deg,#e18aff,#9b45ff);box-shadow:0 5px 0 #54209b,0 0 22px #b34dff80}
+.btn.light{background:linear-gradient(120deg,#fff,#bdeaff);box-shadow:0 5px 0 #547e9e}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+.part-card{
+ padding:24px;border-radius:20px;text-align:center;cursor:pointer;
+ border:2px solid #ffffff55;transition:.25s;
+ background:linear-gradient(145deg,#087cffcc,#003d9dcc);
+ box-shadow:0 10px 30px #0006,0 0 22px #087cff55;
+}
+.part-card:nth-child(2){background:linear-gradient(145deg,#00d98dcc,#006b55dd);box-shadow:0 0 25px #00f59b55}
+.part-card:hover{transform:translateY(-7px) scale(1.02);filter:brightness(1.2)}
+.part-card .emoji{font-size:48px}
+.part-card h3{font-size:20px;margin:8px}
+.part-card p{line-height:1.8;color:#effaff;font-size:13px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.progress{height:12px;background:#ffffff25;border-radius:30px;overflow:hidden;flex:1;min-width:140px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#00e5ff,#00f59b,#ffe600);transition:.4s;box-shadow:0 0 15px #00e5ff}
+.stepnum{color:#ffe600;font-weight:900;white-space:nowrap}
+.stage-title{font-size:23px;color:#ffe600;margin:5px 0 15px}
+.question{font-size:16px;line-height:2;color:#f3f9ff;margin:10px 0 18px}
+.screen{
+ background:linear-gradient(145deg,#f3f7fc,#d8e7f5);
+ color:#172b45;border-radius:17px;padding:20px;margin:15px 0;
+ min-height:170px;box-shadow:inset 0 0 20px #718cae44,0 8px 25px #0005;
+}
+.screen h3{margin:0 0 12px;color:#087cff}
+.screen p{line-height:1.8}
+.screen .bar{background:#087cff;color:white;padding:10px;border-radius:8px;font-weight:800}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:15px 0}
+.option{
+ border:2px solid #ffffff70;border-radius:15px;padding:15px 12px;
+ background:linear-gradient(135deg,#087cff,#0045b8);
+ color:#fff;font-weight:800;cursor:pointer;text-align:center;
+ box-shadow:0 5px 0 #022d72,0 0 15px #087cff66;transition:.2s;
+}
+.option:nth-child(4n+2){background:linear-gradient(135deg,#00e69a,#008c62);box-shadow:0 5px 0 #00583d,0 0 15px #00e69a66}
+.option:nth-child(4n+3){background:linear-gradient(135deg,#ffe600,#ff9d00);color:#302000;box-shadow:0 5px 0 #a65d00,0 0 15px #ffe60066}
+.option:nth-child(4n+4){background:linear-gradient(135deg,#ff3158,#b80043);box-shadow:0 5px 0 #71002a,0 0 15px #ff315866}
+.option:hover{transform:translateY(-3px);filter:brightness(1.2)}
+.option.selected{outline:4px solid #fff;transform:scale(1.025)}
+.feedback{padding:13px 16px;border-radius:13px;margin:15px 0;line-height:1.9;font-weight:700}
+.feedback.error{background:#ff315833;border:1px solid #ff6684;color:#ffdce4}
+.feedback.success{background:#00e69a22;border:1px solid #00f59b;color:#caffeb}
+.feedback.info{background:#087cff33;border:1px solid #00cfff;color:#dff7ff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.footer{text-align:center;color:#b6d8f2;font-size:12px;margin-top:22px}
+.tag{display:inline-block;background:#ffe600;color:#222;padding:5px 12px;border-radius:20px;font-weight:900;font-size:12px}
+@media(max-width:600px){
+ .wrap{padding:14px 10px 40px}.panel{padding:15px}
+ .stage-title{font-size:20px}.screen{padding:13px}
+}
+</style>
+</head>
+<body>
+<div class="bg">
+ <div class="bubble b1"></div><div class="bubble b2"></div>
+ <div class="bubble b3"></div><div class="bubble b4"></div>
+ <div class="bubble b5"></div><div class="bubble b6"></div>
+ <div class="bubble b7"></div>
+</div>
+
+<div class="wrap">
+<header>
+ <h1>نصب ویندوز ۱۱ در ماشین مجازی VMware Workstation</h1>
+ <div class="subtitle">پودمان اول کتاب نگهداری سیستم‌های رایانه‌ای ـ پایه دهم شبکه و نرم‌افزار</div>
+</header>
+
+<section id="intro" class="panel intro">
+ <div style="font-size:58px">💻✨</div>
+ <h2>به آزمایشگاه مجازی خوش آمدی!</h2>
+ <div class="designer">طراح: بهاره حدادزاده</div>
+ <p>هنرجوی عزیز، در این فعالیت قرار است مراحل آماده‌سازی ماشین مجازی در نرم‌افزار VMware Workstation و نصب ویندوز ۱۱ را به‌صورت تعاملی تمرین کنی.</p>
+ <p>نام و نام خانوادگی خودت را وارد کن:</p>
+ <input id="studentName" class="input" placeholder="نام و نام خانوادگی">
+ <button class="btn green" onclick="enterLab()">ورود به آزمایشگاه 🚀</button>
+ <div id="introMsg"></div>
+</section>
+
+<section id="home" class="panel hidden">
+ <div class="tag">آزمایشگاه تعاملی</div>
+ <h2 style="color:#ffe600">یک بخش را برای شروع انتخاب کن</h2>
+ <div id="welcome"></div>
+ <div class="parts">
+  <div class="part-card" onclick="startPart('vm')">
+   <div class="emoji">🖥️</div>
+   <h3>بخش اول: آماده‌سازی VMware</h3>
+   <p>ساخت ماشین مجازی، انتخاب سیستم‌عامل، تنظیم حافظه و دیسک مجازی</p>
+   <button class="btn yellow">شروع بخش اول</button>
+  </div>
+  <div class="part-card" onclick="startPart('win')">
+   <div class="emoji">🪟</div>
+   <h3>بخش دوم: نصب ویندوز ۱۱</h3>
+   <p>بوت از فایل ISO، انتخاب زبان، پارتیشن و انجام مراحل نصب ویندوز</p>
+   <button class="btn green">شروع بخش دوم</button>
+  </div>
+ </div>
+</section>
+
+<section id="lab" class="panel hidden">
+ <div class="topbar">
+  <button class="btn light" onclick="goHome()">⌂ صفحه اصلی</button>
+  <div class="stepnum" id="stepNum"></div>
+  <div class="progress"><span id="progressBar"></span></div>
+ </div>
+ <h2 class="stage-title" id="stageTitle"></h2>
+ <div class="question" id="question"></div>
+ <div id="screen" class="screen"></div>
+ <div id="controls"></div>
+ <div id="feedback"></div>
+ <div class="row" style="justify-content:space-between;margin-top:18px">
+  <button class="btn light" id="backBtn" onclick="previousStep()">مرحله قبل</button>
+  <button class="btn red" onclick="goHome()">خروج از تمرین</button>
+ </div>
+</section>
+
+<div class="footer">این محیط یک شبیه‌ساز آموزشی است و تغییر واقعی در رایانه یا نرم‌افزار VMware ایجاد نمی‌کند.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let student="",part="vm",index=0;
+let selectedMethod="",selectedDisk="";
+let vmState={name:"Windows 11",ram:4096,processors:1,cores:2,disk:80,iso:"",network:"NAT"};
+let winState={language:"فارسی",edition:"Windows 11 Pro",disk:"Drive 0",account:"Student"};
+
+const vmSteps=[
+ {title:"اجرای VMware Workstation",q:"هنرجوی عزیز، برای شروع کار باید نرم‌افزار VMware Workstation را اجرا کنی. پس از باز شدن برنامه، از کدام گزینه برای ساخت یک ماشین مجازی جدید استفاده می‌کنی؟",screen:`<div class="bar">VMware Workstation</div><h3>Welcome to VMware Workstation</h3><p>برای ایجاد یک ماشین مجازی جدید، گزینه مناسب را انتخاب کن.</p><p>New Virtual Machine &nbsp; | &nbsp; Open a Virtual Machine</p>`,options:[["ساخت ماشین مجازی جدید","new"],["باز کردن ماشین قبلی","open"],["خروج از برنامه","exit"]],action:"start"},
+ {title:"انتخاب نوع پیکربندی",q:"برای ساخت ماشین مجازی، پنجره New Virtual Machine Wizard باز شده است. کدام نوع پیکربندی را انتخاب می‌کنی؟",screen:`<h3>New Virtual Machine Wizard</h3><p>Typical: تنظیمات ساده و پیشنهادی</p><p>Custom: تنظیمات پیشرفته و جزئی‌تر</p>`,options:[["Typical (Recommended)","typical"],["Custom (Advanced)","custom"]],action:"type"},
+ {title:"انتخاب منبع نصب ویندوز",q:"اکنون باید مشخص کنی فایل نصب ویندوز از چه طریقی در اختیار ماشین مجازی قرار می‌گیرد. برای استفاده از فایل ISO کدام گزینه مناسب است؟",screen:`<h3>Guest Operating System Installation</h3><p>Installer disc</p><p>Installer disc image file (iso)</p><p>I will install the operating system later</p>`,options:[["فایل ISO","iso"],["دیسک نصب","disc"],["نصب سیستم‌عامل در زمان دیگر","later"]],action:"method"},
+ {title:"معرفی فایل ISO",q:"فایل ISO ویندوز ۱۱ را انتخاب کن. مسیر فایل را در کادر زیر وارد کن و سپس دکمه تأیید را بزن.",screen:`<h3>Installer Disc Image File</h3><p>فایل ISO تصویر دیسک نصب ویندوز است.</p><p>نمونه نام فایل: Win11.iso</p>`,input:"iso",placeholder:"مسیر فایل ISO یا نام فایل را وارد کن",button:"تأیید فایل ISO",action:"iso"},
+ {title:"انتخاب سیستم‌عامل مهمان",q:"در این مرحله باید نوع سیستم‌عامل مهمان را مشخص کنی. برای نصب ویندوز ۱۱ کدام گزینه مناسب‌تر است؟",screen:`<h3>Select a Guest Operating System</h3><p>Microsoft Windows</p><p>Linux</p><p>Other</p>`,options:[["Microsoft Windows","windows"],["Linux","linux"],["Other","other"]],action:"os"},
+ {title:"انتخاب نسخه ویندوز",q:"اکنون نسخه سیستم‌عامل را انتخاب کن. در این تمرین، نسخه ویندوز ۱۱ را انتخاب می‌کنیم.",screen:`<h3>Select a Version</h3><p>Windows 10 x64</p><p>Windows 11 x64</p><p>Windows Server</p>`,options:[["Windows 11 x64","win11"],["Windows 10 x64","win10"],["Windows Server","server"]],action:"version"},
+ {title:"نام‌گذاری ماشین مجازی",q:"برای ماشین مجازی یک نام مناسب وارد کن. می‌توانی همان Windows 11 را انتخاب کنی.",screen:`<h3>Name the Virtual Machine</h3><p>نام ماشین مجازی برای شناسایی آن استفاده می‌شود.</p>`,input:"vmname",placeholder:"Windows 11",button:"ثبت نام ماشین مجازی",action:"name"},
+ {title:"تعیین ظرفیت دیسک مجازی",q:"برای دیسک مجازی ویندوز ۱۱ یک ظرفیت مناسب در نظر بگیر. در این تمرین ظرفیت ۸۰ گیگابایت انتخاب شده است.",screen:`<h3>Specify Disk Capacity</h3><p>Maximum disk size (GB)</p><p>دیسک مجازی، فضای ذخیره‌سازی ماشین مجازی را فراهم می‌کند.</p>`,input:"disksize",placeholder:"80",button:"ثبت ظرفیت دیسک",action:"disk"},
+ {title:"تنظیمات سخت‌افزاری",q:"در این بخش مقدار حافظه RAM، تعداد پردازنده‌ها و تعداد هسته‌ها را مشخص کن. برای این تمرین یک پردازنده با دو هسته در نظر می‌گیریم.",screen:`<h3>Customize Hardware</h3><p>Memory: مقدار حافظه RAM</p><p>Processors: تعداد پردازنده‌ها</p><p>Cores per Processor: تعداد هسته‌های هر پردازنده</p><p>Network Adapter: نوع اتصال شبکه</p>`,custom:true,action:"hardware"},
+ {title:"پایان ساخت ماشین مجازی",q:"تنظیمات ماشین مجازی انجام شده است. با انتخاب دکمه Finish ساخت ماشین مجازی را کامل کن.",screen:`<h3>Ready to Create Virtual Machine</h3><p>نام: Windows 11</p><p>حافظه و دیسک مجازی تنظیم شده‌اند.</p><p>برای تکمیل ساخت، Finish را انتخاب کن.</p>`,options:[["Finish ـ پایان ساخت","finish"]],action:"finish"}
+];
+
+const winSteps=[
+ {title:"شروع بوت از فایل ISO",q:"ماشین مجازی آماده است. برای شروع نصب باید از فایل ISO بوت شود. کدام گزینه را انتخاب می‌کنی؟",screen:`<div class="bar">VMware Virtual Machine</div><h3>Boot Menu</h3><p>CD/DVD Drive</p><p>Hard Drive</p><p>Network Boot</p>`,options:[["CD/DVD Drive","cd"],["Hard Drive","hd"],["Network Boot","net"]],action:"boot"},
+ {title:"تنظیم زبان نصب",q:"صفحه نصب ویندوز باز شده است. زبان مورد نظر را انتخاب کن و ادامه بده.",screen:`<div class="bar">Windows Setup</div><h3>Windows 11 Setup</h3><p>Language to install</p><p>Time and currency format</p><p>Keyboard or input method</p>`,select:[["فارسی","فارسی"],["English (United States)","English"],["العربية","Arabic"]],action:"language"},
+ {title:"شروع نصب ویندوز",q:"پس از بررسی تنظیمات زبان، برای آغاز فرایند نصب ویندوز کدام دکمه را انتخاب می‌کنی؟",screen:`<div class="bar">Windows Setup</div><h3>Install Windows 11</h3><p>برای آغاز نصب سیستم‌عامل روی گزینه Install now کلیک کن.</p>`,options:[["Install now","install"],["Repair your computer","repair"]],action:"install"},
+ {title:"انتخاب نسخه ویندوز",q:"در این مرحله نسخه ویندوز مورد نظر را انتخاب کن. در تمرین ما Windows 11 Pro را انتخاب می‌کنیم.",screen:`<h3>Select the operating system</h3><p>Windows 11 Home</p><p>Windows 11 Pro</p><p>Windows 11 Education</p>`,options:[["Windows 11 Pro","pro"],["Windows 11 Home","home"],["Windows 11 Education","edu"]],action:"edition"},
+ {title:"پذیرش مجوز استفاده",q:"برای ادامه نصب، شرایط مجوز نرم‌افزار را مطالعه و گزینه پذیرش را فعال کن.",screen:`<h3>Applicable notices and license terms</h3><p>برای ادامه فرایند نصب باید شرایط مجوز را بپذیری.</p>`,options:[["پذیرفتن شرایط مجوز","accept"],["نپذیرفتن","decline"]],action:"license"},
+ {title:"انتخاب نوع نصب",q:"اگر قصد نصب تازه ویندوز را داشته باشی، کدام گزینه را انتخاب می‌کنی؟",screen:`<h3>Which type of installation do you want?</h3><p>Upgrade: ارتقای نسخه قبلی</p><p>Custom: نصب سفارشی و تازه</p>`,options:[["Custom: Install Windows only","custom"],["Upgrade","upgrade"]],action:"installtype"},
+ {title:"انتخاب محل نصب",q:"اکنون باید محل نصب ویندوز را انتخاب کنی. در این شبیه‌ساز دیسک مجازی را انتخاب کن.",screen:`<h3>Where do you want to install Windows?</h3><div class="bar">Drive 0 Unallocated Space ـ 80 GB</div><p>دیسک مجازی ماشین در این بخش نمایش داده می‌شود.</p>`,options:[["Drive 0 ـ فضای تخصیص‌نیافته","drive"],["Refresh","refresh"]],action:"target"},
+ {title:"کپی و نصب فایل‌های ویندوز",q:"پس از انتخاب دیسک، فرایند نصب آغاز می‌شود. برای ادامه، دکمه شروع نصب را بزن.",screen:`<h3>Installing Windows 11</h3><p>Copying Windows files</p><p>Getting files ready for installation</p><p>Installing features and updates</p>`,options:[["شروع فرایند نصب","progress"]],action:"progress"},
+ {title:"راه‌اندازی مجدد",q:"نصب ویندوز انجام شده است. اکنون باید ماشین مجازی راه‌اندازی مجدد شود.",screen:`<h3>Windows needs to restart</h3><p>سیستم برای تکمیل نصب دوباره راه‌اندازی می‌شود.</p>`,options:[["Restart now","restart"]],action:"restart"},
+ {title:"تنظیمات اولیه ویندوز",q:"پس از راه‌اندازی، باید تنظیمات اولیه ویندوز را انجام بدهی. کشور یا منطقه را انتخاب کن.",screen:`<h3>Is this the right country or region?</h3><p>تنظیمات اولیه ویندوز ۱۱</p>`,select:[["Iran","Iran"],["Germany","Germany"],["United States","USA"]],action:"region"},
+ {title:"ساخت حساب کاربری",q:"برای ورود به محیط ویندوز، یک نام کاربری برای حساب خودت وارد کن.",screen:`<h3>Let's name your device</h3><p>نام کاربر را وارد کن تا حساب محلی آموزشی ساخته شود.</p>`,input:"account",placeholder:"Student",button:"ساخت حساب کاربری",action:"account"},
+ {title:"پایان نصب ویندوز ۱۱",q:"تبریک! مراحل آموزشی نصب ویندوز ۱۱ به پایان رسیده است. وارد محیط دسکتاپ شو.",screen:`<div class="bar">Windows 11</div><h3>🎉 Welcome to Windows 11</h3><p>نصب ویندوز با موفقیت به پایان رسید.</p><p>محیط دسکتاپ آماده استفاده است.</p>`,options:[["ورود به دسکتاپ","desktop"]],action:"desktop"}
+];
+
+function enterLab(){
+ const n=$("studentName").value.trim();
+ if(n.length<3){$("introMsg").innerHTML='<div class="feedback error">لطفاً نام و نام خانوادگی را کامل وارد کن.</div>';return}
+ student=n;
+ $("intro").classList.add("hidden");
+ $("home").classList.remove("hidden");
+ $("welcome").innerHTML=`<p class="feedback info">هنرجوی عزیز <b>${escapeHTML(student)}</b>، موفق باشی! 🌟</p>`;
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function startPart(p){
+ part=p;index=0;selectedMethod="";selectedDisk="";
+ $("home").classList.add("hidden");$("lab").classList.remove("hidden");render();
+}
+function goHome(){
+ $("lab").classList.add("hidden");$("home").classList.remove("hidden");
+}
+function steps(){return part==="vm"?vmSteps:winSteps}
+function render(){
+ const s=steps()[index];
+ $("stageTitle").textContent=s.title;
+ $("question").textContent=s.q;
+ $("screen").innerHTML=s.screen;
+ $("stepNum").textContent=`مرحله ${index+1} از ${steps().length}`;
+ $("progressBar").style.width=((index+1)/steps().length*100)+"%";
+ $("feedback").innerHTML="";
+ $("backBtn").disabled=index===0;
+ $("backBtn").style.opacity=index===0?".35":"1";
+ let html="";
+ if(s.options){
+  html+='<div class="options">';
+  s.options.forEach(([label,val])=>html+=`<button class="option" onclick="act('${s.action}','${val}')">${label}</button>`);
+  html+='</div>';
+ }
+ if(s.input){
+  const def=s.input==="vmname"?"Windows 11":s.input==="disksize"?"80":"";
+  html+=`<input class="input" id="${s.input}" placeholder="${s.placeholder}" value="${def}">`;
+  html+=`<button class="btn green" onclick="act('${s.action}')">${s.button}</button>`;
+ }
+ if(s.select){
+  html+='<select class="input" id="selectValue">';
+  s.select.forEach(([label,val])=>html+=`<option value="${val}">${label}</option>`);
+  html+='</select><button class="btn yellow" onclick="act(\''+s.action+'\')">تأیید و ادامه</button>';
+ }
+ if(s.custom){
+  html+=`<div class="row">
+  <label>حافظه RAM (MB)</label>
+  <select id="ram" class="input">
+   <option value="2048">2048 MB</option>
+   <option value="4096" selected>4096 MB (4 GB)</option>
+   <option value="8192">8192 MB (8 GB)</option>
+  </select>
+  <label>تعداد پردازنده‌ها (Number of Processors)</label>
+  <select id="processors" class="input">
+   <option value="1" selected>1 پردازنده</option>
+  </select>
+  <label>تعداد هسته‌ها برای هر پردازنده (Cores per Processor)</label>
+  <select id="cores" class="input">
+   <option value="2" selected>2 هسته</option>
+  </select>
+  <label>نوع شبکه</label>
+  <select id="network" class="input">
+   <option value="NAT">NAT</option>
+   <option value="Bridged">Bridged</option>
+   <option value="Host-only">Host-only</option>
+  </select>
+  </div>
+  <div class="feedback info">تنظیم انتخاب‌شده: ۱ پردازنده با ۲ هسته (۱ × ۲)</div>
+  <button class="btn green" onclick="act('hardware')">ثبت تنظیمات سخت‌افزار</button>`;
+ }
+ $("controls").innerHTML=html;
+}
+function showFeedback(msg,type="error"){
+ $("feedback").innerHTML=`<div class="feedback ${type}">${msg}</div>`;
+}
+function next(){
+ if(index<steps().length-1){index++;render()}
+ else{
+  $("controls").innerHTML=`<div class="feedback success">🎉 این بخش با موفقیت به پایان رسید.</div><button class="btn green" onclick="goHome()">بازگشت به صفحه اصلی</button>`;
+ }
+}
+function previousStep(){if(index>0){index--;render()}}
+function act(action,value){
+ if(part==="vm")vmAct(action,value);
+ else winAct(action,value);
+}
+function vmAct(action,value){
+ switch(action){
+ case "start":
+  if(value!=="new"){showFeedback("برای ایجاد ماشین مجازی جدید باید گزینه New Virtual Machine را انتخاب کنی.");return}
+  break;
+ case "type":
+  if(value!=="typical"&&value!=="custom"){showFeedback("یکی از روش‌های پیکربندی ماشین مجازی را انتخاب کن.");return}
+  break;
+ case "method":
+  selectedMethod=value;
+  if(value==="iso"){next();return}
+  if(value==="disc"){showFeedback("در این تمرین از فایل ISO استفاده می‌کنیم. گزینه فایل ISO را انتخاب کن.");return}
+  if(value==="later"){showFeedback("برای ادامه تمرین نصب ویندوز، باید فایل ISO را معرفی کنی.");return}
+  break;
+ case "iso":{
+  const f=$("iso").value.trim();
+  if(!f){showFeedback("ابتدا مسیر یا نام فایل ISO را وارد کن.");return}
+  if(!/\.iso$/i.test(f)){showFeedback("فایل انتخابی باید پسوند ISO داشته باشد؛ مانند Win11.iso.");return}
+  vmState.iso=f;break;
+ }
+ case "os":
+  if(value!=="windows"){showFeedback("برای نصب ویندوز ۱۱ باید Microsoft Windows را انتخاب کنی.");return}
+  break;
+ case "version":
+  if(value!=="win11"){showFeedback("نسخه Windows 11 x64 را انتخاب کن.");return}
+  break;
+ case "name":{
+  const n=$("vmname").value.trim();
+  if(!n){showFeedback("برای ماشین مجازی یک نام وارد کن.");return}
+  vmState.name=n;break;
+ }
+ case "disk":{
+  const size=Number($("disksize").value);
+  if(!Number.isFinite(size)||size<64){showFeedback("برای این تمرین ظرفیت دیسک را حداقل ۶۴ گیگابایت وارد کن.");return}
+  vmState.disk=size;break;
+ }
+ case "hardware":
+  vmState.ram=Number($("ram").value);
+  vmState.processors=Number($("processors").value);
+  vmState.cores=Number($("cores").value);
+  vmState.cpu=vmState.processors*vmState.cores;
+  vmState.network=$("network").value;
+  if(vmState.ram<4096){showFeedback("برای تمرین نصب ویندوز ۱۱، حداقل ۴ گیگابایت RAM در نظر بگیر.");return}
+  if(vmState.processors!==1||vmState.cores!==2){showFeedback("تنظیم پردازنده باید یک پردازنده با دو هسته باشد.");return}
+  break;
+ case "finish":
+  showFeedback(`ماشین مجازی «${escapeHTML(vmState.name)}» ساخته شد. RAM: ${vmState.ram} MB ـ تعداد پردازنده‌ها: ${vmState.processors} ـ تعداد هسته‌ها: ${vmState.cores} ـ دیسک: ${vmState.disk} GB.`, "success");
+  $("controls").innerHTML='<button class="btn green" onclick="next()">رفتن به مرحله بعد</button>';
+  return;
+ }
+ next();
+}
+function winAct(action,value){
+ switch(action){
+ case "boot":
+  if(value!=="cd"){showFeedback("برای اجرای نصب ویندوز باید از CD/DVD Drive یا فایل ISO بوت کنی.");return}
+  break;
+ case "language":
+  winState.language=$("selectValue").value;break;
+ case "install":
+  if(value!=="install"){showFeedback("برای نصب تازه ویندوز، گزینه Install now را انتخاب کن.");return}
+  break;
+ case "edition":
+  if(value!=="pro"){showFeedback("در این تمرین نسخه Windows 11 Pro را انتخاب کن.");return}
+  winState.edition="Windows 11 Pro";break;
+ case "license":
+  if(value!=="accept"){showFeedback("برای ادامه نصب باید شرایط مجوز را بپذیری.");return}
+  break;
+ case "installtype":
+  if(value!=="custom"){showFeedback("برای نصب تازه ویندوز، گزینه Custom را انتخاب کن.");return}
+  break;
+ case "target":
+  if(value!=="drive"){showFeedback("دیسک مجازی Drive 0 را برای نصب انتخاب کن.");return}
+  winState.disk="Drive 0";break;
+ case "progress":
+  showFeedback("فایل‌های ویندوز در حال کپی شدن هستند... این فرایند در محیط واقعی ممکن است چند دقیقه زمان ببرد.","info");
+  $("controls").innerHTML='<div class="progress" style="height:18px"><span id="installBar"></span></div>';
+  let percent=0;
+  const bar=$("installBar");
+  const timer=setInterval(()=>{
+   percent+=10;
+   if(bar)bar.style.width=percent+"%";
+   if(percent>=100){clearInterval(timer);setTimeout(()=>next(),350)}
+  },180);
+  return;
+ case "restart":
+  if(value!=="restart"){showFeedback("برای تکمیل نصب، گزینه Restart now را انتخاب کن.");return}
+  break;
+ case "region":
+  winState.region=$("selectValue").value;break;
+ case "account":{
+  const n=$("account").value.trim();
+  if(n.length<2){showFeedback("یک نام کاربری معتبر وارد کن.");return}
+  winState.account=n;break;
+ }
+ case "desktop":
+  showFeedback(`تبریک ${escapeHTML(student)}! ویندوز ۱۱ با موفقیت نصب شد و وارد دسکتاپ شدی. 🌟👏`,"success");
+  $("controls").innerHTML='<div style="text-align:center;font-size:60px">🪟🎉💙</div><button class="btn green" onclick="goHome()">بازگشت به صفحه اصلی</button>';
+  return;
+ }
+ next();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1474 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آموزش تعاملی ویندوز ۱۱ | نگهداری سیستم</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --navy:#08142e;
+  --navy2:#102650;
+  --blue:#1b4b82;
+  --gold:#f5d68a;
+  --gold2:#c89b48;
+  --glass:rgba(255,255,255,.10);
+  --line:rgba(255,255,255,.22);
+  --text:#f5f7ff;
+  --muted:#b8c7e3;
+  --green:#4bd5a0;
+  --red:#ff6d83;
+  --shadow:0 22px 55px rgba(0,0,0,.38);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(47,117,191,.35),transparent 36%),
+    radial-gradient(ellipse at 85% 80%,rgba(204,153,64,.18),transparent 32%),
+    linear-gradient(135deg,#061027,#10264a 52%,#07142c);
+  position:relative;
+  isolation:isolate;
+  overflow-x:hidden;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+
+button:focus-visible{
+  outline:3px solid #ffe9a9;
+  outline-offset:3px;
+}
+
+/* لوگوی بزرگ ویندوز با جلوه شیشه‌ای سه‌بعدی در پس‌زمینه */
+body::before{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  pointer-events:none;
+  width:min(58vw,620px);
+  aspect-ratio:1;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%) perspective(900px) rotateY(-13deg) rotateX(5deg);
+  opacity:.24;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.8),transparent 28%) 0 0/48% 48% no-repeat,
+    linear-gradient(135deg,#36d979,#13a85c 60%,#087a50) 0 0/48% 48% no-repeat,
+    linear-gradient(135deg,#ffdf55,#ff9f24 60%,#e75c19) 52% 0/48% 48% no-repeat,
+    linear-gradient(135deg,#32b8ff,#0879df 60%,#0647a7) 0 52%/48% 48% no-repeat,
+    linear-gradient(135deg,#ff5a66,#e51d42 60%,#a90d36) 52% 52%/48% 48% no-repeat;
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 25px 35px rgba(0,0,0,.55));
+  border-radius:8px;
+  -webkit-mask:linear-gradient(#000 0 0);
+  mask:linear-gradient(#000 0 0);
+}
+body::after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;
+  width:min(58vw,620px);aspect-ratio:1;left:50%;top:50%;
+  transform:translate(-50%,-50%) perspective(900px) rotateY(-13deg) rotateX(5deg);
+  background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 30%,rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.18);border-radius:10px;
+  box-shadow:inset 0 2px 12px rgba(255,255,255,.16),0 0 65px rgba(41,139,255,.12);
+}
+.sound-toggle{
+  position:fixed;left:16px;top:16px;z-index:1000;
+  width:48px;height:48px;border-radius:16px;
+  display:grid;place-items:center;font-size:23px;color:#fff;
+  border:1px solid rgba(255,255,255,.45);
+  background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(26,64,112,.72));
+  box-shadow:inset 0 1px 2px #ffffff66,0 8px 22px #0005;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.sound-toggle[aria-pressed="true"]{border-color:#64e9b0;box-shadow:0 0 0 2px #42d99a33,0 8px 22px #0005}
+.sound-toggle:focus-visible{outline:3px solid #ffe9a9;outline-offset:3px}
+@media(max-width:600px){.sound-toggle{left:10px;top:10px;width:42px;height:42px;border-radius:13px}body::before,body::after{width:84vw;opacity:.17}}
+
+.background-glow{
+  position:fixed;
+  width:320px;height:320px;
+  border-radius:50%;
+  filter:blur(75px);
+  opacity:.13;
+  pointer-events:none;
+  z-index:0;
+}
+.glow1{background:#42a5ff;top:5%;left:-100px}
+.glow2{background:#f4c76c;bottom:0;right:-100px}
+
+.flower{
+  position:fixed;
+  width:105px;height:105px;
+  z-index:0;
+  pointer-events:none;
+  opacity:.5;
+  filter:drop-shadow(0 8px 9px rgba(0,0,0,.4));
+}
+.flower.left{left:12px;top:130px}
+.flower.right{right:10px;bottom:75px;transform:rotate(20deg) scale(.8)}
+
+.petal{
+  position:absolute;
+  width:29px;height:43px;
+  left:38px;top:8px;
+  border-radius:50% 50% 42% 42%;
+  transform-origin:14px 44px;
+  background:linear-gradient(145deg,#fff4cf,#e6b65e 60%,#986b31);
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:inset 3px 3px 6px rgba(255,255,255,.55),
+             inset -3px -4px 7px rgba(89,52,16,.25);
+}
+.petal:nth-child(2){transform:rotate(45deg)}
+.petal:nth-child(3){transform:rotate(90deg)}
+.petal:nth-child(4){transform:rotate(135deg)}
+.petal:nth-child(5){transform:rotate(180deg)}
+.petal:nth-child(6){transform:rotate(225deg)}
+.petal:nth-child(7){transform:rotate(270deg)}
+.petal:nth-child(8){transform:rotate(315deg)}
+.flower-center{
+  position:absolute;
+  left:37px;top:37px;
+  width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff8d7,#e7b74f 55%,#9a6c24);
+  border:2px solid rgba(255,255,255,.6);
+  box-shadow:0 4px 12px #0007;
+}
+
+.app{
+  position:relative;
+  z-index:1;
+  width:min(1180px,96%);
+  margin:0 auto;
+  padding:22px 0 35px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 18px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+  backdrop-filter:blur(18px);
+  box-shadow:var(--shadow),inset 0 1px 0 #ffffff30;
+}
+
+.brand{
+  display:flex;align-items:center;gap:12px;
+  font-weight:900;
+}
+.brand-icon{
+  width:47px;height:47px;
+  display:grid;place-items:center;
+  border-radius:15px;
+  color:#fff;
+  font-size:25px;
+  background:linear-gradient(145deg,#52b7ff,#1260a7);
+  border:1px solid #ffffff65;
+  box-shadow:inset 3px 3px 8px #ffffff50,
+             inset -4px -5px 9px #001b4d88,
+             0 8px 18px #0005;
+}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}
+
+.badge{
+  border:1px solid #f5d68a70;
+  color:#ffe8ac;
+  padding:8px 13px;
+  border-radius:30px;
+  font-size:12px;
+  background:#f5d68a12;
+  white-space:nowrap;
+}
+
+.hero{
+  text-align:center;
+  padding:38px 12px 25px;
+}
+.hero-logo{
+  display:inline-grid;
+  grid-template-columns:repeat(2,30px);
+  gap:4px;
+  margin-bottom:14px;
+  filter:drop-shadow(0 7px 12px #0007);
+}
+.hero-logo span{
+  width:30px;height:30px;
+  background:linear-gradient(135deg,#7fd7ff,#1680dc);
+  border:1px solid #ffffff90;
+  box-shadow:inset 2px 2px 5px #ffffff70,inset -3px -3px 5px #003a7b66;
+}
+.hero h1{
+  font-size:clamp(24px,4vw,39px);
+  margin:8px 0 12px;
+  line-height:1.8;
+  font-weight:900;
+  background:linear-gradient(90deg,#fff,#f9df9a,#fff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p{
+  color:#d1def4;
+  max-width:720px;
+  margin:0 auto;
+  line-height:2.1;
+  font-size:14px;
+}
+.gold-line{
+  width:140px;height:3px;
+  border-radius:10px;
+  margin:20px auto;
+  background:linear-gradient(90deg,transparent,#f8d78c,transparent);
+}
+
+.screen{display:none;animation:appear .35s ease}
+.screen.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:10px 4px 18px;
+}
+.section-heading h2{font-size:20px;margin:0}
+.section-heading p{font-size:12px;color:var(--muted);margin:5px 0 0}
+
+.module-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+
+.module-card{
+  position:relative;
+  min-height:260px;
+  padding:24px;
+  text-align:right;
+  color:var(--text);
+  overflow:hidden;
+  border:1px solid #ffffff40;
+  border-radius:28px;
+  background:
+    linear-gradient(140deg,rgba(255,255,255,.18),rgba(255,255,255,.045) 52%,rgba(8,22,49,.5));
+  backdrop-filter:blur(18px);
+  box-shadow:0 20px 35px #0004,
+             inset 2px 2px 3px #ffffff25,
+             inset -4px -5px 12px #0003;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.module-card:hover{
+  transform:translateY(-7px);
+  border-color:#f5d68a9c;
+  box-shadow:0 27px 45px #0006,0 0 25px #f5d68a18,inset 2px 2px 4px #ffffff35;
+}
+.module-card:active{transform:translateY(-2px) scale(.99)}
+.module-card::before{
+  content:"";
+  position:absolute;
+  width:180px;height:180px;
+  border-radius:50%;
+  left:-55px;bottom:-80px;
+  background:radial-gradient(circle,#f4d38c26,transparent 70%);
+}
+.module-card::after{
+  content:"";
+  position:absolute;
+  height:180%;width:55px;
+  top:-40%;left:20%;
+  transform:rotate(28deg);
+  background:linear-gradient(90deg,transparent,#ffffff08,transparent);
+  pointer-events:none;
+}
+.card-top{
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:1;
+}
+.card-icon{
+  width:68px;height:68px;
+  border-radius:22px;
+  display:grid;place-items:center;
+  font-size:34px;
+  border:1px solid #ffffff70;
+  background:linear-gradient(145deg,#4a8fc8,#173f70);
+  box-shadow:inset 3px 3px 7px #ffffff55,inset -4px -5px 8px #001b4c88,0 10px 18px #0004;
+}
+.card-icon.gold{
+  background:linear-gradient(145deg,#ffe6a2,#b88632);
+  color:#17294a;
+}
+.card-number{
+  color:#f5d68a;
+  font-size:12px;
+  border:1px solid #f5d68a66;
+  border-radius:25px;
+  padding:6px 10px;
+}
+.module-card h3{
+  font-size:23px;
+  margin:20px 0 9px;
+  position:relative;z-index:1;
+}
+.module-card p{
+  color:#cbd8ed;
+  font-size:13px;
+  line-height:2;
+  min-height:52px;
+  margin:0 0 19px;
+  position:relative;z-index:1;
+}
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;position:relative;z-index:1;
+}
+.open-btn,.primary-btn,.secondary-btn,.back-btn,.tiny-btn{
+  border:1px solid #ffffff4a;
+  border-radius:13px;
+  padding:10px 15px;
+  font-weight:700;
+  transition:.2s;
+}
+.open-btn,.primary-btn{
+  color:#142444;
+  background:linear-gradient(135deg,#fff0c4,#d9ad55);
+  box-shadow:inset 1px 1px 2px #fff9,0 5px 12px #0003;
+}
+.open-btn:hover,.primary-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.arrow{font-size:22px;color:#f6d994}
+
+.info-note{
+  margin-top:23px;
+  padding:15px 18px;
+  border:1px solid #7ebfff50;
+  border-radius:17px;
+  background:linear-gradient(120deg,#2c72a91e,#ffffff06);
+  color:#d8e6fb;
+  line-height:2;
+  font-size:13px;
+}
+.info-note strong{color:#ffe3a0}
+.footer{
+  text-align:center;
+  color:#aebed9;
+  font-size:11px;
+  padding:25px 8px 5px;
+  line-height:2;
+}
+.footer strong{color:#f5d68a}
+
+/* Windows desktop simulation */
+.desktop{
+  position:relative;
+  min-height:650px;
+  overflow:hidden;
+  border:1px solid #ffffff70;
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 75% 25%,#2188c866,transparent 38%),
+    radial-gradient(ellipse at 25% 80%,#1559a466,transparent 40%),
+    linear-gradient(135deg,#0b2454,#07518b 55%,#102c64);
+  box-shadow:var(--shadow),inset 0 1px 0 #ffffff50;
+}
+.desktop-wallpaper{
+  position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    radial-gradient(ellipse at 50% 50%,transparent 0 14%,#48b9ff1c 15% 17%,transparent 18%),
+    linear-gradient(135deg,transparent 49%,#ffffff0c 50%,transparent 51%);
+}
+.win-titlebar{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;
+  padding:12px 16px;
+  background:#081a36b5;
+  border-bottom:1px solid #ffffff30;
+}
+.win-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.win-logo{
+  display:grid;grid-template-columns:repeat(2,9px);gap:2px;
+}
+.win-logo span{width:9px;height:9px;background:#67c9ff}
+.win-controls{display:flex;gap:6px;direction:ltr}
+.win-controls span{
+  width:9px;height:9px;border-radius:50%;
+  background:#ffffff75;
+}
+.win-controls span:last-child{background:#ff7886}
+
+.win-content{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:235px minmax(0,1fr);
+  min-height:590px;
+}
+.win-sidebar{
+  padding:18px 12px;
+  border-left:1px solid #ffffff23;
+  background:#081a35a6;
+}
+.sidebar-title{font-size:12px;color:#a9c8ec;margin:0 8px 14px}
+.side-item{
+  width:100%;
+  display:flex;align-items:center;gap:10px;
+  text-align:right;
+  color:#eaf4ff;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:11px;
+  padding:11px 10px;
+  margin-bottom:5px;
+  font-size:12px;
+}
+.side-item:hover,.side-item.selected{
+  background:linear-gradient(100deg,#5ab8ff35,#ffffff0a);
+  border-color:#8bd3ff3b;
+}
+.side-item .sicon{font-size:17px;width:23px;text-align:center}
+.win-main{
+  padding:23px;
+  min-width:0;
+  background:linear-gradient(140deg,#10264c55,#06152b45);
+}
+.win-main h2{font-size:23px;margin:0 0 7px}
+.win-subtitle{font-size:12px;color:#c3d6f3;line-height:2;margin:0 0 20px}
+.breadcrumb{
+  color:#a8c8ee;font-size:11px;margin-bottom:15px;line-height:2;
+}
+.panel{
+  border:1px solid #ffffff29;
+  border-radius:16px;
+  background:linear-gradient(135deg,#ffffff12,#ffffff05);
+  padding:17px;
+  margin-bottom:14px;
+  box-shadow:inset 0 1px 0 #ffffff12;
+}
+.panel h3{font-size:15px;margin:0 0 9px}
+.panel p{font-size:12px;color:#d1e0f5;line-height:2;margin:7px 0}
+.panel-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
+}
+.small-text{font-size:11px!important;color:#b9cce8!important;line-height:1.9}
+.status{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;padding:6px 10px;border-radius:25px;
+  color:#8bf0c1;background:#29d49a15;border:1px solid #4bd5a050;
+}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.primary-btn{padding:9px 13px;font-size:12px}
+.secondary-btn{
+  color:#eaf3ff;background:#ffffff0c;
+  padding:9px 13px;font-size:12px;
+}
+.secondary-btn:hover,.back-btn:hover{background:#ffffff20}
+.back-btn{
+  color:#fff;
+  background:#ffffff0d;
+  border-color:#ffffff40;
+  padding:8px 13px;font-size:12px;
+}
+.tiny-btn{
+  color:#f3f7ff;background:#ffffff10;padding:6px 9px;font-size:11px;
+}
+.tiny-btn:hover{background:#ffffff25}
+.progress{
+  width:100%;height:8px;background:#ffffff16;border-radius:10px;overflow:hidden;margin:12px 0;
+}
+.progress span{
+  display:block;width:0;height:100%;border-radius:10px;
+  background:linear-gradient(90deg,#46c6ff,#f5d68a);
+  transition:width .5s;
+}
+.message{
+  padding:11px 13px;border-radius:12px;margin-top:12px;
+  font-size:12px;line-height:2;display:none;
+}
+.message.show{display:block;animation:appear .2s}
+.message.success{background:#39d49b16;border:1px solid #39d49b70;color:#a7f6d6}
+.message.warn{background:#ffce6d15;border:1px solid #ffce6d66;color:#ffe3a3}
+.message.error{background:#ff667515;border:1px solid #ff667566;color:#ffc1c8}
+
+.history-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:12px 0;border-bottom:1px solid #ffffff18;
+  font-size:12px;line-height:1.9;
+}
+.history-row:last-child{border-bottom:0}
+.history-row span:last-child{color:#a8eccb;font-size:11px}
+select{
+  color:#f5f7ff;background:#11294e;
+  border:1px solid #ffffff40;border-radius:10px;
+  padding:9px;max-width:100%;
+}
+select option{background:#11294e;color:#fff}
+.field-label{font-size:12px;color:#d9e7fb;display:block;margin:12px 0 6px}
+
+/* Task Manager */
+.tm-app{
+  background:#10151f;
+  border:1px solid #ffffff50;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  color:#f4f6fb;
+}
+.tm-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;padding:16px 20px;
+  background:#171e2b;border-bottom:1px solid #ffffff15;
+}
+.tm-title{display:flex;align-items:center;gap:10px;font-weight:800}
+.tm-icon{
+  width:36px;height:36px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#79c8ff,#2568a9);
+  border-radius:10px;font-size:20px;
+}
+.tm-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tm-body{display:grid;grid-template-columns:205px minmax(0,1fr);min-height:500px}
+.tm-sidebar{padding:13px 9px;background:#151b27;border-left:1px solid #ffffff12}
+.tm-nav{
+  width:100%;text-align:right;display:flex;gap:10px;align-items:center;
+  border:1px solid transparent;background:transparent;color:#d6deeb;
+  padding:11px 12px;border-radius:9px;margin-bottom:3px;font-size:12px;
+}
+.tm-nav:hover,.tm-nav.active{background:#263447;border-color:#ffffff10;color:#fff}
+.tm-nav.active{box-shadow:inset -3px 0 #68bfff}
+.tm-main{padding:22px;min-width:0;overflow:hidden}
+.tm-main h2{font-size:22px;margin:0 0 8px}
+.tm-desc{font-size:12px;color:#aebbd0;line-height:2;margin:0 0 20px}
+.tm-metrics{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px;
+}
+.metric{
+  padding:15px;border:1px solid #ffffff19;border-radius:12px;
+  background:#1b2534;
+}
+.metric .label{font-size:11px;color:#b3c2d7}
+.metric .value{font-size:23px;font-weight:800;margin:8px 0 10px}
+.metric .bar{height:5px;border-radius:6px;background:#ffffff14;overflow:hidden}
+.metric .bar span{display:block;height:100%;border-radius:6px;background:#4ba9ee}
+.metric:nth-child(2) .bar span{background:#b59aff}
+.metric:nth-child(3) .bar span{background:#53d2b0}
+.tm-table-wrap{overflow-x:auto;border:1px solid #ffffff15;border-radius:11px}
+.tm-table{width:100%;border-collapse:collapse;font-size:11px;min-width:490px}
+.tm-table th{
+  color:#aebbd0;background:#1b2534;text-align:right;font-weight:500;
+  padding:12px;border-bottom:1px solid #ffffff17;white-space:nowrap;
+}
+.tm-table td{padding:12px;border-bottom:1px solid #ffffff0e;white-space:nowrap}
+.tm-table tbody tr:hover{background:#ffffff08}
+.tm-table tbody tr:last-child td{border-bottom:0}
+.app-name{display:flex;align-items:center;gap:8px}
+.app-mini{
+  width:25px;height:25px;display:grid;place-items:center;
+  border-radius:6px;background:#ffffff13;font-size:13px;
+}
+.tm-footnote{color:#9eacc2;font-size:11px;line-height:2;margin-top:15px}
+/* نمودار گرافیکی شبیه بخش Performance در Task Manager ویندوز */
+.tm-performance-graphs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
+.tm-performance-graph{padding:14px;border:1px solid #ffffff19;border-radius:13px;background:linear-gradient(145deg,#111a27,#182538);box-shadow:inset 0 1px 0 #ffffff08;min-width:0}
+.tm-graph-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.tm-graph-title{font-size:14px;font-weight:800;color:#dcecff}
+.tm-graph-subtitle{font-size:10px;color:#9eacc2;margin-top:4px}
+.tm-graph-live{font-size:10px;color:#8fe4bd;white-space:nowrap}
+.tm-graph-live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#55d6a2;margin-left:5px;box-shadow:0 0 8px #55d6a288}
+.tm-graph-value{font-size:26px;font-weight:800;color:#75c7ff;direction:ltr;text-align:left;margin-bottom:5px}
+.tm-graph-value small{font-size:11px;color:#aebbd0;font-weight:500}
+.tm-graph-svg{display:block;width:100%;height:170px;overflow:visible}
+.tm-graph-grid{stroke:#a6c2df;stroke-opacity:.14;stroke-width:1}
+.tm-graph-line{fill:none;stroke:#55b8ff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 3px #55b8ff66)}
+.tm-graph-area{fill:url(#cpuGraphFill);opacity:.36}
+.tm-graph-axis{display:flex;justify-content:space-between;color:#91a4bc;font-size:10px;margin-top:2px;direction:ltr}
+.tm-graph-foot{font-size:10px;color:#8fa3bd;margin-top:10px;line-height:1.9}
+.tm-chart{height:100px;display:flex;align-items:flex-end;gap:5px;padding:12px 10px 0;border:1px solid #ffffff12;border-radius:10px;background:#121c2a;margin-top:12px}
+.tm-chart span{flex:1;min-width:3px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#67c4ff,#286db2);opacity:.85;transition:height .3s}
+.tm-chart-caption{display:flex;justify-content:space-between;color:#9eacc2;font-size:10px;margin-top:7px}
+@media(max-width:700px){.tm-graph-svg{height:140px}.tm-graph-head{flex-wrap:wrap}.tm-main{padding:14px}}
+.tm-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tm-info-card{padding:15px;border-radius:12px;background:#1a2432;border:1px solid #ffffff14}
+.tm-info-card strong{display:block;margin-bottom:7px;font-size:13px}
+.tm-info-card p{color:#aebbd0;font-size:11px;line-height:2;margin:0}
+.tm-alert{
+  background:#ffce6d12;border:1px solid #ffce6d45;color:#ffe2a0;
+  border-radius:11px;padding:12px;font-size:11px;line-height:2;margin-top:16px;
+}
+.startup-btn{
+  border:1px solid #ffffff25;background:#263345;color:#fff;
+  border-radius:7px;padding:6px 9px;font-size:11px;
+}
+.startup-btn.off{background:#39232c;border-color:#a84c60;color:#ffb7c2}
+.startup-btn.on{background:#183a31;border-color:#347a65;color:#a8f4d5}
+
+.guide{
+  margin-top:19px;
+  padding:17px;
+  border:1px solid #f5d68a50;
+  border-radius:17px;
+  background:linear-gradient(130deg,#f5d68a10,#ffffff04);
+}
+.guide h3{margin:0 0 10px;font-size:15px;color:#ffe4a6}
+.guide ol{padding-right:22px;margin:0}
+.guide li{font-size:12px;line-height:2.1;color:#d8e5f7;padding-right:3px;margin-bottom:4px}
+.guide strong{color:#fff0c4}
+.bottom-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+
+@media(max-width:760px){
+  .app{width:94%;padding-top:12px}
+  .topbar{padding:11px 12px;border-radius:17px}
+  .brand-icon{width:39px;height:39px}
+  .badge{font-size:10px;padding:6px 9px}
+  .hero{padding-top:26px}
+  .module-grid{gap:12px}
+  .module-card{padding:16px;min-height:250px;border-radius:21px}
+  .card-icon{width:54px;height:54px;font-size:27px;border-radius:17px}
+  .module-card h3{font-size:17px;margin-top:17px}
+  .module-card p{font-size:11px;line-height:1.9}
+  .open-btn{font-size:11px;padding:8px 10px}
+  .win-content{grid-template-columns:1fr}
+  .win-sidebar{border-left:0;border-bottom:1px solid #ffffff20;padding:9px;display:flex;gap:5px;overflow-x:auto}
+  .sidebar-title{display:none}
+  .side-item{width:auto;min-width:max-content;margin:0;padding:9px;font-size:11px}
+  .side-item .sicon{width:auto}
+  .win-main{padding:16px}
+  .win-main h2{font-size:20px}
+  .desktop{min-height:0}
+  .tm-body{grid-template-columns:1fr}
+  .tm-sidebar{display:flex;gap:5px;overflow-x:auto;border-left:0;border-bottom:1px solid #ffffff12;padding:8px}
+  .tm-nav{width:auto;min-width:max-content;margin:0;padding:9px;font-size:11px}
+  .tm-main{padding:15px}
+  .tm-metrics{gap:7px}
+  .metric{padding:10px}
+  .metric .value{font-size:18px}
+  .tm-cards{grid-template-columns:1fr}
+  .flower{opacity:.25;transform:scale(.7)}
+}
+@media(max-width:420px){
+  .brand{font-size:12px}
+  .brand small{font-size:9px}
+  .badge{max-width:115px;white-space:normal;text-align:center}
+  .module-grid{gap:9px}
+  .module-card{padding:12px;min-height:240px}
+  .module-card h3{font-size:15px}
+  .card-number{font-size:10px;padding:5px 7px}
+  .module-card p{min-height:68px}
+  .card-footer{align-items:flex-start}
+  .open-btn{padding:8px 7px}
+  .tm-metrics{grid-template-columns:1fr}
+  .tm-metrics .metric{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px}
+  .metric .value{margin:0}
+  .metric .bar{grid-column:1/-1}
+}
+
+
+/* پوستهٔ کریستالی رنگی؛ بدون تغییر در ساختار یا عملکرد آموزشی */
+:root{
+  --crystal-green:#00f5a0;
+  --crystal-red:#ff1744;
+  --crystal-yellow:#ffe600;
+  --crystal-blue:#00b7ff;
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(0,245,160,.34),transparent 31%),
+    radial-gradient(ellipse at 92% 14%,rgba(255,23,68,.30),transparent 30%),
+    radial-gradient(ellipse at 82% 88%,rgba(255,230,0,.23),transparent 28%),
+    radial-gradient(ellipse at 18% 85%,rgba(0,183,255,.32),transparent 33%),
+    linear-gradient(135deg,#030817 0%,#071a3b 35%,#11102f 68%,#031a2b 100%);
+}
+/* درخشش رنگی و شیشه‌ای روی لوگوی پس‌زمینه */
+body::before{
+  opacity:.38;
+  filter:drop-shadow(0 24px 32px rgba(0,0,0,.55)) drop-shadow(0 0 25px rgba(0,183,255,.18));
+}
+body::after{
+  border:1px solid rgba(255,255,255,.30);
+  background:linear-gradient(135deg,rgba(255,255,255,.25),rgba(0,183,255,.07) 32%,rgba(255,23,68,.06) 62%,rgba(255,230,0,.08));
+  box-shadow:inset 0 2px 18px rgba(255,255,255,.22),inset 0 -8px 22px rgba(0,183,255,.08),0 0 70px rgba(0,183,255,.18);
+  backdrop-filter:blur(1px);
+}
+.background-glow{filter:blur(88px);opacity:.24}
+.glow1{background:#00b7ff}
+.glow2{background:#ff1744}
+/* کارت‌ها و پنل‌ها: شفاف، براق و با لبه‌های رنگی */
+.module-card,.window,.tm-window,.panel,.section-card{
+  border-color:rgba(255,255,255,.23);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 42%,rgba(0,183,255,.045));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.19),inset 0 -1px 0 rgba(0,183,255,.10),0 18px 40px rgba(0,0,0,.28);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.module-card::before{
+  background:linear-gradient(110deg,rgba(0,245,160,.0),rgba(0,245,160,.18),rgba(0,183,255,.18),rgba(255,23,68,.13),rgba(255,230,0,.15),transparent);
+}
+/* دکمه‌های اصلی: گرادینت زندهٔ آبی، سبز، زرد و قرمز با ظاهر کریستالی */
+.open-btn,.primary-btn{
+  color:#07152a;
+  border:1px solid rgba(255,255,255,.78);
+  background:linear-gradient(120deg,#00f5a0 0%,#00d5ff 28%,#ffe600 57%,#ff7a18 77%,#ff1744 100%);
+  background-size:220% 220%;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.8),inset 0 -3px 7px rgba(4,25,60,.20),0 7px 20px rgba(0,183,255,.22),0 3px 9px rgba(0,0,0,.28);
+  text-shadow:0 1px 0 rgba(255,255,255,.32);
+}
+.secondary-btn,.back-btn,.tiny-btn{
+  color:#fff;
+  border:1px solid rgba(255,255,255,.46);
+  background:linear-gradient(125deg,rgba(0,183,255,.78),rgba(30,71,160,.78) 38%,rgba(119,47,173,.76) 68%,rgba(255,23,68,.72));
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.42),0 6px 16px rgba(0,0,0,.25);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.open-btn:hover,.primary-btn:hover,.secondary-btn:hover,.back-btn:hover,.tiny-btn:hover{
+  filter:brightness(1.14) saturate(1.2);transform:translateY(-2px);
+}
+button:active{transform:translateY(1px) scale(.985)}
+.sound-toggle{
+  color:#fff;
+  border:1px solid rgba(255,255,255,.75);
+  background:linear-gradient(135deg,rgba(0,245,160,.88),rgba(0,183,255,.9) 34%,rgba(93,58,210,.88) 65%,rgba(255,23,68,.88));
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.55),0 8px 25px rgba(0,183,255,.30);
+}
+.sound-toggle[aria-pressed="true"]{border-color:#00f5a0;box-shadow:0 0 0 2px rgba(0,245,160,.35),inset 0 2px 4px rgba(255,255,255,.55),0 8px 25px rgba(0,183,255,.30)}
+.badge{border-color:rgba(0,245,160,.5);background:linear-gradient(120deg,rgba(0,183,255,.18),rgba(255,23,68,.13),rgba(255,230,0,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.info-note{border-color:rgba(0,183,255,.42);background:linear-gradient(120deg,rgba(0,245,160,.10),rgba(0,183,255,.10),rgba(255,23,68,.08),rgba(255,230,0,.07))}
+@media(prefers-reduced-motion:no-preference){
+ .open-btn,.primary-btn{animation:crystalShift 8s ease-in-out infinite}
+ @keyframes crystalShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+}
+
+
+/* راهنمای آموزشی ورود به Task Manager - افزوده‌شده بدون تغییر بخش‌های قبلی */
+.tm-launch-guide{margin:0 0 18px;padding:22px;border:1px solid #ffffff38;border-radius:20px;background:linear-gradient(135deg,rgba(14,35,62,.94),rgba(28,39,65,.88),rgba(20,62,69,.78));box-shadow:0 18px 45px #0004,inset 0 1px 0 #ffffff28;backdrop-filter:blur(18px);color:#f5f8ff}
+.tm-launch-guide h3{font-size:clamp(18px,2.5vw,24px);margin:0 0 8px;color:#fff}
+.tm-launch-guide .guide-intro{color:#d6e7ff;line-height:2;margin:0 0 18px;font-size:13px}
+.tm-launch-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tm-launch-method{border:1px solid #ffffff28;border-radius:15px;padding:16px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:inset 0 1px 0 #ffffff12;min-width:0}
+.tm-launch-method h4{margin:0 0 12px;font-size:15px;color:#fff;display:flex;gap:9px;align-items:center}
+.tm-method-number{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#38bdf8,#6366f1);font-weight:900;color:white;flex:none}
+.tm-key-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;direction:ltr;margin:15px 0}
+.tm-key{min-width:47px;padding:9px 12px;text-align:center;border-radius:8px;border:1px solid #ffffff4d;background:linear-gradient(180deg,#f8fbff,#b9c8d9);color:#172033;font-weight:900;font-size:13px;box-shadow:0 3px 0 #66758a,0 5px 12px #0004}
+.tm-plus{color:#d9e8ff;font-weight:900;font-size:18px}
+.tm-guide-step{display:flex;gap:9px;align-items:flex-start;color:#dce8f8;font-size:12px;line-height:2}
+.tm-guide-step .step-dot{background:#40d6a2;color:#082a25;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none;font-weight:900;margin-top:2px}
+.tm-win-menu-demo{margin:13px 0 4px;max-width:340px;padding:10px;border-radius:12px;background:rgba(17,24,39,.96);border:1px solid #ffffff30;box-shadow:0 8px 22px #0004}
+.tm-win-menu-head{font-size:11px;color:#9fb3cc;padding:5px 9px 10px;border-bottom:1px solid #ffffff18;margin-bottom:5px}
+.tm-win-menu-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;color:#e8effa;font-size:12px}
+.tm-win-menu-item.selected{background:#2c4058;outline:1px solid #ffffff12}
+.tm-win-menu-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:7px;background:linear-gradient(145deg,#6dd5ed,#4776c5);color:#fff;font-weight:900;flex:none}
+.tm-win-menu-hint{font-size:10px;color:#a8bdd7;margin-right:auto}
+.tm-launch-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:15px;border-top:1px solid #ffffff22}
+.tm-launch-footer p{font-size:11px;color:#d6e7ff;line-height:1.9;margin:0;flex:1;min-width:180px}
+.tm-launch-btn{border:0;border-radius:12px;padding:12px 20px;color:#08251e;font-weight:900;background:linear-gradient(135deg,#6df5b2,#25c989,#15a8b7);box-shadow:0 7px 20px #18c88a40;cursor:pointer}
+.tm-launch-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:650px){.tm-launch-methods{grid-template-columns:1fr}.tm-launch-guide{padding:15px}.tm-launch-footer{align-items:stretch}.tm-launch-btn{width:100%}}
+
+</style>
+</head>
+
+<body>
+<button class="sound-toggle" id="soundToggle" type="button" aria-label="قطع صدا" aria-pressed="true" title="قطع یا وصل کردن صدای دکمه‌ها">🔊</button>
+<div class="background-glow glow1"></div>
+<div class="background-glow glow2"></div>
+
+<div class="flower left" aria-hidden="true">
+  <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
+  <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
+  <i class="flower-center"></i>
+</div>
+<div class="flower right" aria-hidden="true">
+  <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
+  <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
+  <i class="flower-center"></i>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        آموزش تعاملی ویندوز ۱۱
+        <small>کتاب نگهداری سیستم | واحد یادگیری ۲ | پودمان اول</small>
+      </div>
+    </div>
+    <div class="badge">محیط آموزشی تعاملی</div>
+  </header>
+
+  <!-- صفحه اصلی -->
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="hero-logo" aria-label="Windows 11">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <h1>به دنیای تعاملی ویندوز ۱۱ خوش آمدید</h1>
+      <p>
+        در این محیط آموزشی، تنظیمات به‌روزرسانی ویندوز و ابزار مدیریت وظایف را
+        در یک رابط شبیه‌سازی‌شده تمرین کنید. برای شروع، یکی از بخش‌های زیر را انتخاب کنید.
+      </p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>انتخاب بخش آموزشی</h2>
+        <p>برای ورود به محیط شبیه‌سازی‌شده، روی کارت موردنظر کلیک کنید.</p>
+      </div>
+      <span class="badge">Windows 11</span>
+    </div>
+
+    <div class="module-grid">
+      <button class="module-card" onclick="openUpdate()" aria-label="ورود به Windows Update">
+        <div class="card-top">
+          <div class="card-icon gold">⟳</div>
+          <span class="card-number">بخش ۰۱</span>
+        </div>
+        <h3>Windows Update</h3>
+        <p>
+          بررسی به‌روزرسانی‌ها، دریافت آپدیت‌ها، مشاهده تاریخچه و آشنایی با
+          تنظیمات سرویس به‌روزرسانی ویندوز.
+        </p>
+        <div class="card-footer">
+          <span class="open-btn">ورود به محیط ←</span>
+          <span class="arrow">❖</span>
+        </div>
+      </button>
+
+      <button class="module-card" onclick="openTaskManager()" aria-label="ورود به Task Manager">
+        <div class="card-top">
+          <div class="card-icon">▥</div>
+          <span class="card-number">بخش ۰۲</span>
+        </div>
+        <h3>Task Manager</h3>
+        <p>
+          بررسی برنامه‌های در حال اجرا، مصرف CPU و RAM، عملکرد دیسک،
+          برنامه‌های شروع ویندوز و سرویس‌ها.
+        </p>
+        <div class="card-footer">
+          <span class="open-btn">ورود به محیط ←</span>
+          <span class="arrow">❖</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="info-note">
+      <strong>نکته آموزشی:</strong>
+      این برنامه یک شبیه‌ساز آموزشی است. دکمه‌ها و تنظیمات داخل آن برای تمرین طراحی شده‌اند
+      و تنظیمات واقعی ویندوز رایانه شما را تغییر نمی‌دهند.
+    </div>
+  </section>
+
+  <!-- محیط Windows Update -->
+  <section id="updateScreen" class="screen">
+    <div class="section-heading">
+      <div>
+        <h2>تمرین تعاملی Windows Update</h2>
+        <p>محیطی شبیه به تنظیمات ویندوز ۱۱</p>
+      </div>
+      <button class="back-btn" onclick="goHome()">⌂ بازگشت به صفحه اصلی</button>
+    </div>
+
+    <div class="desktop">
+      <div class="desktop-wallpaper"></div>
+      <div class="win-titlebar">
+        <div class="win-title">
+          <span class="win-logo"><span></span><span></span><span></span><span></span></span>
+          تنظیمات (Settings)
+        </div>
+        <div class="win-controls"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="win-content">
+        <aside class="win-sidebar">
+          <p class="sidebar-title">تنظیمات سیستم</p>
+          <button class="side-item" onclick="showUpdatePage('home')"><span class="sicon">⌂</span>صفحه اصلی</button>
+          <button class="side-item" onclick="showUpdatePage('system')"><span class="sicon">▣</span>System</button>
+          <button class="side-item" onclick="showUpdatePage('network')"><span class="sicon">⌁</span>Network & Internet</button>
+          <button class="side-item" onclick="showUpdatePage('apps')"><span class="sicon">▦</span>Apps</button>
+          <button class="side-item" onclick="showUpdatePage('personal')"><span class="sicon">◐</span>Personalization</button>
+          <button class="side-item selected" onclick="showUpdatePage('update')"><span class="sicon">⟳</span>Windows Update</button>
+        </aside>
+
+        <main class="win-main" id="updateMain">
+          <div class="breadcrumb">Settings &nbsp;›&nbsp; Windows Update</div>
+          <h2>Windows Update</h2>
+          <p class="win-subtitle">ویندوز را به‌روز نگه دارید تا از قابلیت‌ها و اصلاحات امنیتی جدید بهره‌مند شوید.</p>
+
+          <div class="panel">
+            <div class="panel-row">
+              <div>
+                <h3>وضعیت به‌روزرسانی</h3>
+                <p>آخرین بررسی: امروز -- در این شبیه‌ساز</p>
+              </div>
+              <span class="status" id="updateStatus">سیستم آماده بررسی است</span>
+            </div>
+            <div class="progress" id="updateProgress" style="display:none"><span id="updateBar"></span></div>
+            <div class="panel-row" style="margin-top:12px">
+              <p class="small-text" id="updateHint">برای بررسی نسخه‌های جدید، دکمه زیر را انتخاب کنید.</p>
+              <button class="primary-btn" onclick="checkUpdates()">Check for updates</button>
+            </div>
+            <div id="updateMessage" class="message"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-row">
+              <div>
+                <h3>Update history</h3>
+                <p>مشاهده به‌روزرسانی‌هایی که قبلاً نصب شده‌اند.</p>
+              </div>
+              <button class="secondary-btn" onclick="showUpdatePage('history')">View update history</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Pause updates</h3>
+            <p>در صورت نیاز، می‌توان به‌روزرسانی‌ها را برای مدت محدودی متوقف کرد. زمان‌بندی و گزینه‌های موجود ممکن است با نسخه ویندوز متفاوت باشد.</p>
+            <div class="panel-row">
+              <span class="small-text">مدت توقف (نمایشی)</span>
+              <select id="pauseDuration">
+                <option value="1">۱ هفته</option>
+                <option value="2">۲ هفته</option>
+                <option value="4">۴ هفته</option>
+                <option value="5">۵ هفته</option>
+              </select>
+              <button class="secondary-btn" onclick="pauseUpdates()">Pause updates</button>
+            </div>
+            <div id="pauseMessage" class="message"></div>
+          </div>
+
+          <div class="guide">
+            <h3>راهنمای یادگیری</h3>
+            <ol>
+              <li>در ویندوز واقعی، وارد <strong>Settings</strong> شوید.</li>
+              <li>از منوی سمت چپ، <strong>Windows Update</strong> را انتخاب کنید.</li>
+              <li>برای بررسی به‌روزرسانی‌ها، روی <strong>Check for updates</strong> کلیک کنید.</li>
+              <li>اگر آپدیتی در دسترس باشد، ممکن است گزینه <strong>Download &amp; install</strong> نمایش داده شود.</li>
+              <li>برای مشاهده سابقه، وارد <strong>Update history</strong> شوید.</li>
+            </ol>
+          </div>
+
+          <div class="bottom-actions">
+            <button class="secondary-btn" onclick="showUpdatePage('service')">آموزش سرویس Windows Update</button>
+            <button class="back-btn" onclick="goHome()">بازگشت به صفحه اصلی</button>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- محیط Task Manager -->
+  <section id="taskScreen" class="screen">
+    <div class="section-heading">
+      <div>
+        <h2>تمرین تعاملی Task Manager</h2>
+        <p>مدیریت برنامه‌ها و مشاهده عملکرد سیستم</p>
+      </div>
+      <button class="back-btn" onclick="goHome()">⌂ بازگشت به صفحه اصلی</button>
+    </div>
+
+    <div id="tmLaunchGuide" class="tm-launch-guide">
+      <h3>چگونه Task Manager را در ویندوز ۱۱ باز کنیم؟</h3>
+      <p class="guide-intro">قبل از شروع تمرین، یکی از دو روش استاندارد زیر را یاد بگیرید. هر دو روش شما را به پنجرهٔ Task Manager می‌رسانند.</p>
+      <div class="tm-launch-methods">
+        <article class="tm-launch-method">
+          <h4><span class="tm-method-number">۱</span> استفاده از کلیدهای ترکیبی</h4>
+          <div class="tm-guide-step"><span class="step-dot">۱</span><span>این سه کلید را هم‌زمان فشار دهید:</span></div>
+          <div class="tm-key-row"><span class="tm-key">Ctrl</span><span class="tm-plus">+</span><span class="tm-key">Shift</span><span class="tm-plus">+</span><span class="tm-key">Esc</span></div>
+          <div class="tm-guide-step"><span class="step-dot">۲</span><span>پنجرهٔ <b dir="ltr">Task Manager</b> مستقیماً باز می‌شود.</span></div>
+        </article>
+        <article class="tm-launch-method">
+          <h4><span class="tm-method-number">۲</span> استفاده از منوی کلیک راست ویندوز</h4>
+          <div class="tm-guide-step"><span class="step-dot">۱</span><span>روی دکمهٔ <b>شروع (Start)</b> یا آیکن ویندوز در نوار وظیفه کلیک راست کنید.</span></div>
+          <div class="tm-win-menu-demo" aria-label="نمونه نمایشی منوی کلیک راست دکمه شروع ویندوز ۱۱">
+            <div class="tm-win-menu-head">منوی دسترسی سریع ویندوز ۱۱ · نمونهٔ آموزشی</div>
+            <div class="tm-win-menu-item"><span class="tm-win-menu-icon">⚙</span><span>Settings</span></div>
+            <div class="tm-win-menu-item selected"><span class="tm-win-menu-icon">▥</span><b dir="ltr">Task Manager</b><span class="tm-win-menu-hint">مدیریت وظایف</span></div>
+          </div>
+          <div class="tm-guide-step"><span class="step-dot">۲</span><span>از منوی بازشده، گزینهٔ <b dir="ltr">Task Manager</b> را انتخاب کنید.</span></div>
+        </article>
+      </div>
+      <div class="tm-launch-footer">
+        <p>در این شبیه‌ساز، با زدن دکمهٔ زیر وارد محیط تمرینی می‌شوید. در رایانهٔ واقعی، یکی از دو روش بالا را انجام دهید.</p>
+        <button class="tm-launch-btn" onclick="startTaskManagerPractice()">شروع تمرین Task Manager ←</button>
+      </div>
+    </div>
+
+    <div class="tm-app" id="tmAppWindow" hidden>
+      <div class="tm-top">
+        <div class="tm-title"><span class="tm-icon">▥</span> Task Manager</div>
+        <div class="tm-actions">
+          <button class="secondary-btn" onclick="tmRefresh()">⟳ به‌روزرسانی نمایشی</button>
+          <button class="secondary-btn" onclick="goHome()">✕ خروج</button>
+        </div>
+      </div>
+
+      <div class="tm-body">
+        <aside class="tm-sidebar">
+          <button class="tm-nav active" data-tm="Processes" onclick="showTM('Processes')">▤ Processes</button>
+          <button class="tm-nav" data-tm="Performance" onclick="showTM('Performance')">◩ Performance</button>
+          <button class="tm-nav" data-tm="App history" onclick="showTM('App history')">◷ App history</button>
+          <button class="tm-nav" data-tm="Startup apps" onclick="showTM('Startup apps')">⏻ Startup apps</button>
+          <button class="tm-nav" data-tm="Users" onclick="showTM('Users')">♙ Users</button>
+          <button class="tm-nav" data-tm="Details" onclick="showTM('Details')">☷ Details</button>
+          <button class="tm-nav" data-tm="Services" onclick="showTM('Services')">⚙ Services</button>
+        </aside>
+        <main class="tm-main" id="tmMain"></main>
+      </div>
+    </div>
+
+    <div class="info-note">
+      <strong>توجه:</strong>
+      درصدهای CPU، RAM، Disk و مقادیر جدول‌ها ساختگی و آموزشی هستند؛ این محیط به سخت‌افزار واقعی شما دسترسی ندارد.
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>طراح: بهاره حدادزاده</strong> | هنرآموز کامپیوتر
+    <br>کتاب نگهداری سیستم | واحد یادگیری ۲ | پودمان اول
+  </footer>
+</div>
+
+<script>
+
+/* صدای کوتاه دکمه‌ها با Web Audio؛ بدون نیاز به فایل صوتی جداگانه */
+let uiSoundEnabled = true;
+let uiAudioContext = null;
+function playButtonSound(){
+  if(!uiSoundEnabled) return;
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    if(!uiAudioContext) uiAudioContext = new AudioCtx();
+    if(uiAudioContext.state === "suspended") uiAudioContext.resume();
+    const osc = uiAudioContext.createOscillator();
+    const gain = uiAudioContext.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, uiAudioContext.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(440, uiAudioContext.currentTime + 0.07);
+    gain.gain.setValueAtTime(0.0001, uiAudioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.12, uiAudioContext.currentTime + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, uiAudioContext.currentTime + 0.10);
+    osc.connect(gain); gain.connect(uiAudioContext.destination);
+    osc.start(); osc.stop(uiAudioContext.currentTime + 0.11);
+  }catch(e){ /* در مرورگرهای ناسازگار، عملکرد آموزشی بدون صدا ادامه می‌یابد */ }
+}
+const soundToggle = document.getElementById("soundToggle");
+soundToggle.addEventListener("click", function(){
+  uiSoundEnabled = !uiSoundEnabled;
+  this.textContent = uiSoundEnabled ? "🔊" : "🔇";
+  this.setAttribute("aria-pressed", String(uiSoundEnabled));
+  this.setAttribute("aria-label", uiSoundEnabled ? "قطع صدا" : "فعال کردن صدا");
+  this.title = uiSoundEnabled ? "قطع صدای دکمه‌ها" : "فعال کردن صدای دکمه‌ها";
+  if(uiSoundEnabled) playButtonSound();
+});
+document.addEventListener("click", function(e){
+  const button = e.target.closest("button");
+  if(button && button.id !== "soundToggle" && !button.disabled) playButtonSound();
+});
+
+const screens = ["home","updateScreen","taskScreen"];
+
+function showScreen(id){
+  screens.forEach(s=>document.getElementById(s).classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function goHome(){showScreen("home")}
+function openUpdate(){
+  showScreen("updateScreen");
+  showUpdatePage("update");
+}
+function openTaskManager(){
+  showScreen("taskScreen");
+  document.getElementById("tmLaunchGuide").hidden=false;
+  document.getElementById("tmAppWindow").hidden=true;
+}
+function startTaskManagerPractice(){
+  document.getElementById("tmLaunchGuide").hidden=true;
+  document.getElementById("tmAppWindow").hidden=false;
+  showTM("Processes");
+}
+
+/* Windows Update simulation */
+function showUpdatePage(page){
+  const main=document.getElementById("updateMain");
+  document.querySelectorAll(".win-sidebar .side-item").forEach(b=>b.classList.remove("selected"));
+  const labels={
+    home:"صفحه اصلی",
+    system:"System",
+    network:"Network & Internet",
+    apps:"Apps",
+    personal:"Personalization",
+    update:"Windows Update"
+  };
+  const clicked=[...document.querySelectorAll(".win-sidebar .side-item")]
+    .find(b=>b.textContent.trim().includes(labels[page]||"___"));
+  if(clicked)clicked.classList.add("selected");
+
+  if(page==="history"){
+    main.innerHTML=`
+      <div class="breadcrumb">Settings › Windows Update › Update history</div>
+      <h2>Update history</h2>
+      <p class="win-subtitle">در این صفحه می‌توانید سابقه نصب به‌روزرسانی‌ها را بررسی کنید.</p>
+      <div class="panel">
+        <h3>Quality Updates</h3>
+        <div class="history-row"><span>به‌روزرسانی امنیتی نمونه</span><span>Successfully installed</span></div>
+        <div class="history-row"><span>به‌روزرسانی تجمعی نمونه</span><span>Successfully installed</span></div>
+      </div>
+      <div class="panel">
+        <h3>Driver Updates</h3>
+        <div class="history-row"><span>درایور نمونه</span><span>Successfully installed</span></div>
+        <p class="small-text">موارد بالا صرفاً نمونه آموزشی هستند و سابقه واقعی رایانه شما نیستند.</p>
+      </div>
+      <div class="bottom-actions"><button class="primary-btn" onclick="showUpdatePage('update')">بازگشت به Windows Update</button></div>`;
+  }else if(page==="service"){
+    main.innerHTML=`
+      <div class="breadcrumb">آموزش › Services › Windows Update</div>
+      <h2>مدیریت سرویس Windows Update</h2>
+      <p class="win-subtitle">این بخش مراحل مشاهده تنظیمات سرویس به‌روزرسانی را آموزش می‌دهد.</p>
+      <div class="panel">
+        <h3>مراحل ورود به Services</h3>
+        <ol style="padding-right:22px;line-height:2.2;font-size:12px">
+          <li>کلیدهای <strong>Win + R</strong> را هم‌زمان فشار دهید.</li>
+          <li>عبارت <strong>services.msc</strong> را وارد کنید و Enter بزنید.</li>
+          <li>در فهرست سرویس‌ها، <strong>Windows Update</strong> را پیدا کنید.</li>
+          <li>روی آن دوبار کلیک کنید تا پنجره Properties باز شود.</li>
+          <li>در بخش <strong>Startup type</strong> گزینه موردنظر را مشاهده کنید.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>شبیه‌سازی تنظیمات سرویس</h3>
+        <label class="field-label" for="startupType">Startup type</label>
+        <select id="startupType" style="width:100%">
+          <option value="Automatic">Automatic</option>
+          <option value="Manual">Manual</option>
+          <option value="Disabled">Disabled</option>
+        </select>
+        <label class="field-label" for="serviceStatus">Service status</label>
+        <select id="serviceStatus" style="width:100%">
+          <option value="Running">Running</option>
+          <option value="Stopped">Stopped</option>
+        </select>
+        <div class="bottom-actions">
+          <button class="primary-btn" onclick="simulateService()">اعمال نمایشی تنظیمات</button>
+          <button class="secondary-btn" onclick="showUpdatePage('update')">بازگشت</button>
+        </div>
+        <div id="serviceMessage" class="message"></div>
+      </div>
+      <div class="message show warn">
+        <strong>نکته مهم:</strong> غیرفعال کردن سرویس Windows Update می‌تواند مانع دریافت خودکار به‌روزرسانی‌ها شود و خطرهای امنیتی ایجاد کند. معمولاً بهتر است از گزینه Pause updates برای توقف موقت استفاده شود. تنظیمات این صفحه فقط شبیه‌سازی است.
+      </div>`;
+  }else if(page==="update"){
+    main.innerHTML=`
+      <div class="breadcrumb">Settings › Windows Update</div>
+      <h2>Windows Update</h2>
+      <p class="win-subtitle">ویندوز را به‌روز نگه دارید تا از قابلیت‌ها و اصلاحات امنیتی جدید بهره‌مند شوید.</p>
+      <div class="panel">
+        <div class="panel-row">
+          <div><h3>وضعیت به‌روزرسانی</h3><p>آخرین بررسی: امروز -- در این شبیه‌ساز</p></div>
+          <span class="status" id="updateStatus">سیستم آماده بررسی است</span>
+        </div>
+        <div class="progress" id="updateProgress" style="display:none"><span id="updateBar"></span></div>
+        <div class="panel-row" style="margin-top:12px">
+          <p class="small-text" id="updateHint">برای بررسی نسخه‌های جدید، دکمه زیر را انتخاب کنید.</p>
+          <button class="primary-btn" onclick="checkUpdates()">Check for updates</button>
+        </div>
+        <div id="updateMessage" class="message"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-row">
+          <div><h3>Update history</h3><p>مشاهده به‌روزرسانی‌هایی که قبلاً نصب شده‌اند.</p></div>
+          <button class="secondary-btn" onclick="showUpdatePage('history')">View update history</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Pause updates</h3>
+        <p>در صورت نیاز، می‌توان به‌روزرسانی‌ها را برای مدت محدودی متوقف کرد. زمان‌بندی و گزینه‌های موجود ممکن است با نسخه ویندوز متفاوت باشد.</p>
+        <div class="panel-row">
+          <span class="small-text">مدت توقف (نمایشی)</span>
+          <select id="pauseDuration"><option value="1">۱ هفته</option><option value="2">۲ هفته</option><option value="4">۴ هفته</option><option value="5">۵ هفته</option></select>
+          <button class="secondary-btn" onclick="pauseUpdates()">Pause updates</button>
+        </div>
+        <div id="pauseMessage" class="message"></div>
+      </div>
+      <div class="guide">
+        <h3>راهنمای یادگیری</h3>
+        <ol>
+          <li>در ویندوز واقعی، وارد <strong>Settings</strong> شوید.</li>
+          <li>از منوی سمت چپ، <strong>Windows Update</strong> را انتخاب کنید.</li>
+          <li>برای بررسی به‌روزرسانی‌ها، روی <strong>Check for updates</strong> کلیک کنید.</li>
+          <li>اگر آپدیتی در دسترس باشد، ممکن است گزینه <strong>Download &amp; install</strong> نمایش داده شود.</li>
+          <li>برای مشاهده سابقه، وارد <strong>Update history</strong> شوید.</li>
+        </ol>
+      </div>
+      <div class="bottom-actions">
+        <button class="secondary-btn" onclick="showUpdatePage('service')">آموزش سرویس Windows Update</button>
+        <button class="back-btn" onclick="goHome()">بازگشت به صفحه اصلی</button>
+      </div>`;
+  }else{
+    const data={
+      home:["صفحه اصلی تنظیمات","در ویندوز واقعی، از منوی Start وارد Settings شوید و بخش موردنیاز را انتخاب کنید."],
+      system:["System","در بخش System می‌توانید تنظیمات نمایشگر، صدا، اعلان‌ها، برق و فضای ذخیره‌سازی را پیدا کنید."],
+      network:["Network & Internet","در این بخش می‌توانید وضعیت Wi-Fi، اترنت و اتصال شبکه را بررسی کنید."],
+      apps:["Apps","این بخش برای مشاهده برنامه‌های نصب‌شده و تنظیمات مربوط به آن‌ها کاربرد دارد."],
+      personal:["Personalization","در این بخش می‌توانید پس‌زمینه، رنگ‌ها و ظاهر ویندوز را تغییر دهید."]
+    };
+    const item=data[page]||data.home;
+    main.innerHTML=`
+      <div class="breadcrumb">Settings › ${item[0]}</div>
+      <h2>${item[0]}</h2>
+      <p class="win-subtitle">${item[1]}</p>
+      <div class="panel"><h3>تمرین آموزشی</h3><p>${item[1]}</p><p class="small-text">این صفحه نمایشی است. برای تمرین موضوع اصلی، گزینه Windows Update را از منوی سمت راست انتخاب کنید.</p></div>
+      <div class="bottom-actions"><button class="primary-btn" onclick="showUpdatePage('update')">رفتن به Windows Update</button></div>`;
+  }
+}
+
+function checkUpdates(){
+  const status=document.getElementById("updateStatus");
+  const progress=document.getElementById("updateProgress");
+  const bar=document.getElementById("updateBar");
+  const message=document.getElementById("updateMessage");
+  const hint=document.getElementById("updateHint");
+  if(!status||!progress||!bar||!message)return;
+  status.textContent="در حال بررسی...";
+  hint.textContent="لطفاً کمی صبر کنید.";
+  progress.style.display="block";
+  bar.style.width="0";
+  message.className="message";
+  let value=0;
+  const timer=setInterval(()=>{
+    value+=20;
+    bar.style.width=value+"%";
+    if(value>=100){
+      clearInterval(timer);
+      status.textContent="بررسی کامل شد";
+      hint.textContent="نتیجه بررسی نمایشی آماده است.";
+      message.className="message show success";
+      message.textContent="بررسی شبیه‌سازی شد. در این نمونه، سیستم به‌روز است و به‌روزرسانی جدیدی نمایش داده نمی‌شود.";
+    }
+  },220);
+}
+
+function pauseUpdates(){
+  const duration=document.getElementById("pauseDuration");
+  const message=document.getElementById("pauseMessage");
+  if(!duration||!message)return;
+  const names={"1":"۱ هفته","2":"۲ هفته","4":"۴ هفته","5":"۵ هفته"};
+  message.className="message show warn";
+  message.textContent="در شبیه‌ساز، توقف به‌روزرسانی برای "+names[duration.value]+" انتخاب شد. هیچ تغییری در ویندوز واقعی اعمال نشده است.";
+}
+
+function simulateService(){
+  const type=document.getElementById("startupType").value;
+  const state=document.getElementById("serviceStatus").value;
+  const message=document.getElementById("serviceMessage");
+  message.className="message show "+(type==="Disabled"?"warn":"success");
+  if(type==="Disabled"){
+    message.textContent="تنظیم نمایشی: Startup type روی Disabled و وضعیت سرویس روی "+state+" قرار دارد. این حالت می‌تواند دریافت خودکار به‌روزرسانی‌ها را متوقف کند؛ غیرفعال‌کردن دائمی توصیه نمی‌شود.";
+  }else{
+    message.textContent="تنظیم نمایشی ذخیره شد: Startup type = "+type+" و Service status = "+state+". هیچ تغییری در سرویس واقعی ویندوز ایجاد نشده است.";
+  }
+}
+
+/* Task Manager simulation */
+const tmPages=["Processes","Performance","App history","Startup apps","Users","Details","Services"];
+let tmRefreshCount=0;
+
+function showTM(page){
+  document.querySelectorAll(".tm-nav").forEach(b=>{
+    b.classList.toggle("active",b.dataset.tm===page);
+  });
+  const main=document.getElementById("tmMain");
+  const pages={
+    "Processes":renderProcesses,
+    "Performance":renderPerformance,
+    "App history":renderHistory,
+    "Startup apps":renderStartup,
+    "Users":renderUsers,
+    "Details":renderDetails,
+    "Services":renderServices
+  };
+  (pages[page]||renderProcesses)(main);
+}
+
+function metricCard(label,value,percent){
+  return `<div class="metric"><div class="label">${label}</div><div class="value">${value}</div><div class="bar"><span style="width:${percent}%"></span></div></div>`;
+}
+
+function renderProcesses(main){
+  main.innerHTML=`
+    <h2>Processes</h2>
+    <p class="tm-desc">برنامه‌ها و فرایندهای در حال اجرا و میزان استفاده آن‌ها از منابع سیستم.</p>
+    <div class="tm-metrics">
+      ${metricCard("CPU","${(9+tmRefreshCount%7)}%",9+tmRefreshCount%7)}
+      ${metricCard("Memory","${(48+tmRefreshCount%5)}%",48+tmRefreshCount%5)}
+      ${metricCard("Disk","${(3+tmRefreshCount%8)}%",3+tmRefreshCount%8)}
+    </div>
+    <div class="tm-table-wrap">
+      <table class="tm-table">
+        <thead><tr><th>Name</th><th>CPU</th><th>Memory</th><th>Disk</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><span class="app-name"><span class="app-mini">🌐</span>Browser</span></td><td>2.4%</td><td>420 MB</td><td>0.1 MB/s</td><td>Running</td></tr>
+          <tr><td><span class="app-name"><span class="app-mini">📁</span>File Explorer</span></td><td>0.5%</td><td>110 MB</td><td>0 MB/s</td><td>Running</td></tr>
+          <tr><td><span class="app-name"><span class="app-mini">🎵</span>Music Player</span></td><td>1.1%</td><td>86 MB</td><td>0 MB/s</td><td>Running</td></tr>
+          <tr><td><span class="app-name"><span class="app-mini">⚙</span>Settings</span></td><td>0.3%</td><td>72 MB</td><td>0 MB/s</td><td>Running</td></tr>
+          <tr><td><span class="app-name"><span class="app-mini">▦</span>System</span></td><td>1.8%</td><td>180 MB</td><td>0.2 MB/s</td><td>Running</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tm-footnote">مقادیر بالا ساختگی و صرفاً برای یادگیری نحوه خواندن ستون‌ها هستند.</p>
+    <div class="tm-alert">برای بستن یک برنامه در ویندوز واقعی، آن را انتخاب کرده و روی End task کلیک کنید. بستن فرایندهای سیستمی ناشناس ممکن است باعث ناپایداری ویندوز شود.</div>`;
+}
+
+function renderPerformance(main){
+  main.innerHTML=`
+    <h2>Performance</h2>
+    <p class="tm-desc">در این قسمت می‌توان عملکرد پردازنده، حافظه، دیسک و شبکه را بررسی کرد.</p>
+    <div class="tm-metrics">
+      ${metricCard("CPU","${9+tmRefreshCount%7}%",9+tmRefreshCount%7)}
+      ${metricCard("Memory","${48+tmRefreshCount%5}%",48+tmRefreshCount%5)}
+      ${metricCard("Disk 0","${3+tmRefreshCount%8}%",3+tmRefreshCount%8)}
+    </div>
+    <div class="tm-cards">
+      <div class="tm-info-card"><strong>CPU -- پردازنده</strong><p>Usage: ${9+tmRefreshCount%7}%<br>Speed: 2.40 GHz<br>Processes: 126</p></div>
+      <div class="tm-info-card"><strong>Memory -- حافظه RAM</strong><p>In use: 7.6 GB<br>Available: 8.4 GB<br>Committed: 9.1 / 24 GB</p></div>
+      <div class="tm-info-card"><strong>Disk 0 -- حافظه ذخیره‌سازی</strong><p>Type: SSD<br>Active time: ${3+tmRefreshCount%8}%<br>Read speed: 0.4 MB/s</p></div>
+      <div class="tm-info-card"><strong>Wi-Fi / Network</strong><p>Send: 0.2 Mbps<br>Receive: 1.4 Mbps<br>Connection: Connected</p></div>
+    </div>
+    <div class="tm-performance-graphs">
+      <section class="tm-performance-graph" aria-label="نمودار گرافیکی استفاده از پردازنده">
+        <div class="tm-graph-head">
+          <div><div class="tm-graph-title">CPU · پردازنده</div><div class="tm-graph-subtitle">Usage history · 60 seconds</div></div>
+          <div class="tm-graph-live">نمایش زندهٔ شبیه‌سازی‌شده</div>
+        </div>
+        <div class="tm-graph-value">${9+tmRefreshCount%7}<small> % استفاده</small></div>
+        <svg class="tm-graph-svg" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="نمودار خطی مصرف پردازنده در ۶۰ ثانیه گذشته">
+          <defs><linearGradient id="cpuGraphFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#55b8ff" stop-opacity=".8"/><stop offset="100%" stop-color="#55b8ff" stop-opacity="0"/></linearGradient></defs>
+          <g class="tm-graph-grid">
+            <path d="M0 15H600 M0 55H600 M0 95H600 M0 135H600 M0 175H600"/>
+            <path d="M0 15V175 M100 15V175 M200 15V175 M300 15V175 M400 15V175 M500 15V175 M600 15V175"/>
+          </g>
+          <path class="tm-graph-area" d="M0 175 ${Array.from({length:61},(_,i)=>{const x=i*10;const v=22+((i*37+tmRefreshCount*19)%47)+Math.sin(i*0.72)*12;return `L${x} ${Math.max(18,Math.min(160,175-v*2.1)).toFixed(1)}`}).join(" ")} L600 175 Z"/>
+          <path class="tm-graph-line" d="${Array.from({length:61},(_,i)=>{const x=i*10;const v=22+((i*37+tmRefreshCount*19)%47)+Math.sin(i*0.72)*12;return `${i===0?'M':'L'}${x} ${Math.max(18,Math.min(160,175-v*2.1)).toFixed(1)}`}).join(" ")}"/>
+        </svg>
+        <div class="tm-graph-axis"><span>60 seconds ago</span><span>30 seconds</span><span>Now</span></div>
+        <div class="tm-graph-foot">مانند نمودار Performance در ویندوز، خطوط شبکه و تغییرات مصرف پردازنده در طول زمان نمایش داده می‌شود.</div>
+      </section>
+      <section class="tm-performance-graph" aria-label="نمودار نمونه فعالیت حافظه و دیسک">
+        <div class="tm-graph-head"><div><div class="tm-graph-title">Disk 0 (C:) · SSD</div><div class="tm-graph-subtitle">Active time</div></div><div class="tm-graph-live">فعالیت دیسک</div></div>
+        <div class="tm-graph-value" style="color:#70dfbf">${3+tmRefreshCount%8}<small> % زمان فعال</small></div>
+        <div class="tm-chart">${Array.from({length:48},(_,i)=>`<span style="height:${8+((i*13+tmRefreshCount*7)%43)}%;background:linear-gradient(180deg,#70dfbf,#258b82)"></span>`).join("")}</div>
+        <div class="tm-chart-caption"><span>۶۰ ثانیه گذشته</span><span>اکنون</span></div>
+      </section>
+    </div>
+    <p class="tm-footnote">اعداد و نمودارها نمونه‌های آموزشی و شبیه‌سازی‌شده‌اند؛ این صفحه به سخت‌افزار واقعی رایانه دسترسی ندارد.</p>`;
+}
+
+function renderHistory(main){
+  main.innerHTML=`
+    <h2>App history</h2>
+    <p class="tm-desc">این بخش در ویندوز می‌تواند میزان مصرف منابع برخی برنامه‌ها را در طول زمان نشان دهد.</p>
+    <div class="tm-table-wrap"><table class="tm-table">
+      <thead><tr><th>Name</th><th>CPU time</th><th>Network</th></tr></thead>
+      <tbody>
+        <tr><td>Browser</td><td>00:08:42</td><td>142 MB</td></tr>
+        <tr><td>Mail</td><td>00:02:10</td><td>18 MB</td></tr>
+        <tr><td>Maps</td><td>00:00:48</td><td>6 MB</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tm-footnote">داده‌های این جدول نمونه آموزشی هستند.</p>`;
+}
+
+function renderStartup(main){
+  main.innerHTML=`
+    <h2>Startup apps</h2>
+    <p class="tm-desc">برنامه‌هایی که هنگام ورود کاربر به ویندوز به‌صورت خودکار اجرا می‌شوند.</p>
+    <div class="tm-table-wrap"><table class="tm-table">
+      <thead><tr><th>Name</th><th>Publisher</th><th>Startup impact</th><th>Status</th><th>تمرین</th></tr></thead>
+      <tbody>
+        <tr><td>Cloud Sync</td><td>Example Co.</td><td>High</td><td id="startup-state-0">Enabled</td><td><button class="startup-btn on" onclick="toggleStartup(0,this)">Disable</button></td></tr>
+        <tr><td>Music App</td><td>Example Co.</td><td>Low</td><td id="startup-state-1">Enabled</td><td><button class="startup-btn on" onclick="toggleStartup(1,this)">Disable</button></td></tr>
+        <tr><td>Security Helper</td><td>Example Co.</td><td>Medium</td><td id="startup-state-2">Enabled</td><td><button class="startup-btn on" onclick="toggleStartup(2,this)">Disable</button></td></tr>
+      </tbody>
+    </table></div>
+    <div class="tm-alert">این دکمه‌ها فقط وضعیت نمایشی را تغییر می‌دهند. در ویندوز واقعی، غیرفعال‌کردن برنامه‌های غیرضروری می‌تواند زمان شروع سیستم را کاهش دهد؛ برنامه‌های امنیتی را بدون آگاهی غیرفعال نکنید.</div>`;
+}
+
+function toggleStartup(index,button){
+  const state=document.getElementById("startup-state-"+index);
+  const disable=button.textContent.trim()==="Disable";
+  state.textContent=disable?"Disabled":"Enabled";
+  button.textContent=disable?"Enable":"Disable";
+  button.classList.toggle("off",disable);
+  button.classList.toggle("on",!disable);
+}
+
+function renderUsers(main){
+  main.innerHTML=`
+    <h2>Users</h2>
+    <p class="tm-desc">مشاهده کاربران واردشده به سیستم و میزان مصرف منابع آن‌ها.</p>
+    <div class="tm-info-card"><strong>👤 Student</strong><p>Status: Active<br>CPU: 2.1%<br>Memory: 620 MB</p></div>
+    <p class="tm-footnote">نام کاربر و اطلاعات بالا ساختگی هستند.</p>`;
+}
+
+function renderDetails(main){
+  main.innerHTML=`
+    <h2>Details</h2>
+    <p class="tm-desc">نمایش جزئیات فرایندها، از جمله نام فرایند، شناسه PID و میزان مصرف منابع.</p>
+    <div class="tm-table-wrap"><table class="tm-table">
+      <thead><tr><th>Name</th><th>PID</th><th>Status</th><th>User name</th><th>CPU</th></tr></thead>
+      <tbody>
+        <tr><td>explorer.exe</td><td>2450</td><td>Running</td><td>Student</td><td>0.5%</td></tr>
+        <tr><td>browser.exe</td><td>3168</td><td>Running</td><td>Student</td><td>2.4%</td></tr>
+        <tr><td>settings.exe</td><td>4021</td><td>Running</td><td>Student</td><td>0.3%</td></tr>
+        <tr><td>example.exe</td><td>5180</td><td>Running</td><td>Student</td><td>0.1%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tm-footnote">PID یعنی شناسه فرایند. مقادیر بالا برای تمرین ساخته شده‌اند.</p>`;
+}
+
+function renderServices(main){
+  main.innerHTML=`
+    <h2>Services</h2>
+    <p class="tm-desc">سرویس‌ها فرایندهای پس‌زمینه‌ای هستند که امکانات مختلف ویندوز را فراهم می‌کنند.</p>
+    <div class="tm-table-wrap"><table class="tm-table">
+      <thead><tr><th>Name</th><th>Description</th><th>Status</th><th>Startup type</th></tr></thead>
+      <tbody>
+        <tr><td>Windows Update</td><td>Windows updates</td><td>Running</td><td>Manual</td></tr>
+        <tr><td>Print Spooler</td><td>Printing tasks</td><td>Running</td><td>Automatic</td></tr>
+        <tr><td>Audio Service</td><td>Audio management</td><td>Running</td><td>Automatic</td></tr>
+        <tr><td>Example Service</td><td>Sample background task</td><td>Stopped</td><td>Manual</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tm-alert">برای مشاهده و مدیریت دقیق سرویس‌ها در ویندوز واقعی، می‌توانید از ابزار Services استفاده کنید. تغییر وضعیت سرویس‌های سیستمی بدون آگاهی توصیه نمی‌شود.</div>`;
+}
+
+function tmRefresh(){
+  tmRefreshCount++;
+  const active=document.querySelector(".tm-nav.active");
+  showTM(active?active.dataset.tm:"Processes");
+}
+
+/* Keyboard shortcut: Escape returns to the home screen */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if(document.getElementById("updateScreen").classList.contains("active")||
+       document.getElementById("taskScreen").classList.contains("active")){
+      goHome();
+    }
+  }
+});
+
+showTM("Processes");
+</script>
+</body>
+</html>

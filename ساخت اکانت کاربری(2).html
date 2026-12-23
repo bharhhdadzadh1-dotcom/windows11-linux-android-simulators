@@ -1,0 +1,1416 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون عملی ساخت حساب کاربری | Windows 11</title>
+
+<style>
+:root {
+    --bg: #080d1a;
+    --panel: rgba(23, 34, 57, .88);
+    --panel-light: rgba(255,255,255,.07);
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --cyan: #67e8f9;
+    --green: #4ade80;
+    --red: #fb7185;
+    --text: #f1f5f9;
+    --muted: #aab7ca;
+    --border: rgba(255,255,255,.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Tahoma, "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 15% 15%, rgba(37,99,235,.27), transparent 34%),
+        radial-gradient(circle at 85% 80%, rgba(147,51,234,.24), transparent 36%),
+        linear-gradient(135deg, #070b15, #111b31 55%, #0a1020);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.glass {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    box-shadow: 0 25px 80px rgba(0,0,0,.38);
+    backdrop-filter: blur(24px);
+    border-radius: 24px;
+}
+
+.start-card {
+    width: min(540px, 100%);
+    padding: 36px;
+    text-align: center;
+}
+
+.logo {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 5px;
+    transform: perspective(200px) rotateY(-8deg);
+}
+
+.logo span {
+    background: linear-gradient(135deg, #60a5fa, #2563eb);
+    box-shadow: 0 0 24px rgba(59,130,246,.2);
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1.6;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #67e8f9, #60a5fa, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+.form-group {
+    text-align: right;
+    margin: 18px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    color: #dbeafe;
+}
+
+input, select {
+    width: 100%;
+    border: 1px solid rgba(148,163,184,.25);
+    border-radius: 12px;
+    background: rgba(7,13,27,.75);
+    color: white;
+    padding: 14px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(96,165,250,.14);
+}
+
+select option {
+    background: #111827;
+}
+
+.primary-btn, .secondary-btn {
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 20px;
+    transition: .2s;
+}
+
+.primary-btn {
+    color: #07111f;
+    font-weight: bold;
+    background: linear-gradient(110deg, #67e8f9, #60a5fa 55%, #a78bfa);
+    box-shadow: 0 8px 25px rgba(96,165,250,.18);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.secondary-btn {
+    color: white;
+    background: rgba(255,255,255,.08);
+    border: 1px solid var(--border);
+}
+
+.full {
+    width: 100%;
+}
+
+.designer {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.designer strong {
+    color: #c4b5fd;
+}
+
+/* محیط شبیه‌سازی ویندوز */
+
+.desktop-screen {
+    display: block;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(37,99,235,.3), transparent 40%),
+        linear-gradient(135deg, #101b35, #070b16 75%);
+}
+
+.desktop {
+    min-height: calc(100vh - 58px);
+    padding: 24px;
+    position: relative;
+}
+
+.desktop-heading {
+    margin: 20px 0 8px;
+    font-size: clamp(24px, 4vw, 38px);
+}
+
+.desktop-caption {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+.desktop-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100px;
+    margin-top: 35px;
+}
+
+.desktop-icon {
+    border: 1px solid transparent;
+    background: transparent;
+    color: white;
+    border-radius: 10px;
+    padding: 10px 5px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.desktop-icon:hover {
+    background: rgba(255,255,255,.1);
+    border-color: var(--border);
+}
+
+.desktop-icon .emoji {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: rgba(9,15,29,.86);
+    border-top: 1px solid rgba(255,255,255,.1);
+    backdrop-filter: blur(20px);
+    z-index: 20;
+}
+
+.task-icon {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: white;
+    font-size: 22px;
+}
+
+.task-icon:hover {
+    background: rgba(255,255,255,.12);
+}
+
+.task-icon.windows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    padding: 11px;
+}
+
+.task-icon.windows span {
+    background: #60a5fa;
+}
+
+.clock {
+    position: absolute;
+    right: 20px;
+    font-size: 11px;
+    color: #dbeafe;
+    direction: ltr;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.start-menu {
+    position: fixed;
+    z-index: 30;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(450px, calc(100% - 24px));
+    padding: 24px;
+    background: rgba(22,32,52,.97);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.5);
+}
+
+.start-menu h3 {
+    margin-bottom: 18px;
+}
+
+.start-apps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.start-app {
+    background: rgba(255,255,255,.05);
+    border: 1px solid transparent;
+    color: white;
+    padding: 14px 8px;
+    border-radius: 12px;
+}
+
+.start-app:hover {
+    background: rgba(96,165,250,.13);
+    border-color: rgba(96,165,250,.4);
+}
+
+.start-app span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.window {
+    position: relative;
+    width: min(1050px, 100%);
+    min-height: 570px;
+    margin: 10px auto 85px;
+    overflow: hidden;
+    background: rgba(18,27,44,.97);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 18px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.5);
+}
+
+.window-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 18px;
+    background: rgba(255,255,255,.035);
+    border-bottom: 1px solid var(--border);
+}
+
+.window-title {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.window-controls span {
+    width: 10px;
+    height: 10px;
+    background: #64748b;
+    border-radius: 50%;
+}
+
+.window-controls span:last-child {
+    background: #fb7185;
+}
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 520px;
+}
+
+.settings-sidebar {
+    padding: 22px 14px;
+    background: rgba(255,255,255,.025);
+    border-left: 1px solid var(--border);
+}
+
+.settings-user {
+    padding: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    color: #0b1220;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.settings-search {
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+.settings-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.settings-nav button {
+    color: #dbeafe;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    padding: 12px 10px;
+    text-align: right;
+    font-size: 12px;
+}
+
+.settings-nav button:hover,
+.settings-nav button.active {
+    background: rgba(96,165,250,.13);
+    border-color: rgba(96,165,250,.2);
+}
+
+.settings-content {
+    padding: 28px;
+    min-width: 0;
+}
+
+.settings-content h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.settings-content > p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 13px;
+}
+
+.account-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    margin: 22px 0;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.035);
+    border-radius: 16px;
+}
+
+.account-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    background: linear-gradient(135deg, #334155, #64748b);
+}
+
+.account-card h3 {
+    margin-bottom: 7px;
+}
+
+.account-card p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.settings-section {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.025);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+.settings-section h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.settings-section p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.section-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-row .primary-btn {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 11px 15px;
+}
+
+.step-hint {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(96,165,250,.08);
+    border: 1px solid rgba(96,165,250,.22);
+    color: #bfdbfe;
+    font-size: 12px;
+    line-height: 2;
+    margin: 18px 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+.form-grid .form-group {
+    margin: 10px 0;
+}
+
+.form-grid .wide {
+    grid-column: 1 / -1;
+}
+
+.check-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0;
+    font-size: 12px;
+    color: #dbeafe;
+}
+
+.check-row input {
+    width: auto;
+    accent-color: #60a5fa;
+}
+
+.feedback {
+    margin-top: 15px;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.feedback.success {
+    color: #bbf7d0;
+    border: 1px solid rgba(74,222,128,.3);
+    background: rgba(34,197,94,.09);
+}
+
+.feedback.error {
+    color: #fecdd3;
+    border: 1px solid rgba(251,113,133,.3);
+    background: rgba(251,113,133,.09);
+}
+
+.exam-panel {
+    width: min(1050px, 100%);
+    margin: 0 auto 85px;
+    padding: 20px;
+    background: rgba(10,16,30,.9);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.exam-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.exam-top h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.progress-track {
+    height: 7px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.08);
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #67e8f9, #60a5fa, #a78bfa);
+    transition: width .3s;
+}
+
+.task-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px;
+}
+
+.task-chip {
+    font-size: 11px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.task-chip.done {
+    color: #bbf7d0;
+    border-color: rgba(74,222,128,.3);
+    background: rgba(74,222,128,.08);
+}
+
+.result-card {
+    width: min(650px, 100%);
+    padding: 35px;
+    text-align: center;
+}
+
+.result-score {
+    font-size: 60px;
+    font-weight: bold;
+    margin: 15px 0;
+    background: linear-gradient(90deg, #67e8f9, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.result-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.result-box {
+    background: rgba(255,255,255,.05);
+    border: 1px solid var(--border);
+    padding: 15px 8px;
+    border-radius: 12px;
+}
+
+.result-box strong {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.result-box span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.toast {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    padding: 13px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(15,23,42,.96);
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+    font-size: 13px;
+    max-width: calc(100% - 30px);
+}
+
+@media (max-width: 760px) {
+    .screen {
+        padding: 12px;
+    }
+
+    .start-card, .result-card {
+        padding: 24px 18px;
+    }
+
+    .desktop {
+        padding: 14px;
+    }
+
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-sidebar {
+        border-left: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 12px;
+    }
+
+    .settings-user {
+        margin-bottom: 8px;
+    }
+
+    .settings-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .settings-content {
+        padding: 18px 14px;
+    }
+
+    .window {
+        margin-top: 0;
+        min-height: 0;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid .wide {
+        grid-column: auto;
+    }
+
+    .section-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .clock {
+        display: none;
+    }
+
+    .result-details {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحه شروع -->
+<section id="welcomeScreen" class="screen">
+    <div class="start-card glass">
+        <div class="logo" aria-label="Windows logo">
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <h1>آزمون عملی <span class="gradient-text">Windows 11</span></h1>
+        <p class="subtitle">
+            تمرین تعاملی ساخت حساب کاربری در ویندوز ۱۱<br>
+            ویژه هنرجویان پایه دهم رشته شبکه و نرم‌افزار
+        </p>
+
+        <div class="form-group">
+            <label for="firstName">نام هنرجو</label>
+            <input id="firstName" type="text" placeholder="نام خود را وارد کنید" autocomplete="given-name">
+        </div>
+
+        <div class="form-group">
+            <label for="lastName">نام خانوادگی هنرجو</label>
+            <input id="lastName" type="text" placeholder="نام خانوادگی خود را وارد کنید" autocomplete="family-name">
+        </div>
+
+        <button class="primary-btn full" onclick="startExam()">ورود به محیط ویندوز ←</button>
+
+        <div class="designer">
+            <strong>طراح: بهاره حدادزاده</strong><br>
+            هنرآموز کامپیوتر
+        </div>
+    </div>
+</section>
+
+<!-- دسکتاپ شبیه‌سازی‌شده -->
+<section id="desktopScreen" class="desktop-screen hidden">
+    <div class="desktop">
+        <div class="desktop-icons">
+            <button class="desktop-icon" onclick="openSettings()">
+                <span class="emoji">⚙️</span>
+                Settings
+            </button>
+            <button class="desktop-icon" onclick="showToast('برای انجام آزمون، برنامه Settings را باز کنید.')">
+                <span class="emoji">🗑️</span>
+                Recycle Bin
+            </button>
+            <button class="desktop-icon" onclick="showToast('این بخش در شبیه‌سازی آموزشی غیرفعال است.')">
+                <span class="emoji">📁</span>
+                Files
+            </button>
+        </div>
+
+        <h1 class="desktop-heading">Welcome to <span class="gradient-text">Windows 11</span></h1>
+        <p class="desktop-caption">
+            محیط تمرینی هنرجویان شبکه و نرم‌افزار<br>
+            برای شروع، از منوی Start یا آیکون Settings استفاده کنید.
+        </p>
+
+        <div id="settingsWindow" class="window hidden">
+            <div class="window-titlebar">
+                <div class="window-title">
+                    <span>⚙️</span>
+                    <span>Settings</span>
+                </div>
+                <div class="window-controls"><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="settings-layout">
+                <aside class="settings-sidebar">
+                    <div class="settings-user">
+                        <div class="avatar" id="sidebarAvatar">?</div>
+                        <div>
+                            <strong id="sidebarName">هنرجو</strong>
+                            <div style="font-size:11px;color:var(--muted);margin-top:5px;">Local account</div>
+                        </div>
+                    </div>
+
+                    <input class="settings-search" type="text" placeholder="Find a setting" oninput="searchSettings(this.value)">
+
+                    <nav class="settings-nav">
+                        <button onclick="showSettingsPage('system',this)">🖥️ سیستم</button>
+                        <button onclick="showSettingsPage('bluetooth',this)">📶 بلوتوث و دستگاه‌ها</button>
+                        <button onclick="showSettingsPage('network',this)">🌐 شبکه و اینترنت</button>
+                        <button onclick="showSettingsPage('personalization',this)">🎨 شخصی‌سازی</button>
+                        <button onclick="showSettingsPage('apps',this)">📦 برنامه‌ها</button>
+                        <button onclick="showSettingsPage('accounts',this)" class="active">👤 حساب‌های کاربری</button>
+                        <button onclick="showSettingsPage('time',this)">🕒 زمان و زبان</button>
+                        <button onclick="showSettingsPage('privacy',this)">🔒 حریم خصوصی</button>
+                    </nav>
+                </aside>
+
+                <main class="settings-content" id="settingsContent">
+                    <!-- محتوا با جاوااسکریپت نمایش داده می‌شود -->
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <div class="taskbar">
+        <button class="task-icon windows" aria-label="Start" onclick="toggleStartMenu()">
+            <span></span><span></span><span></span><span></span>
+        </button>
+        <button class="task-icon" title="Search" onclick="showToast('برای تمرین حساب کاربری، Settings را باز کنید.')">🔍</button>
+        <button class="task-icon" title="Settings" onclick="openSettings()">⚙️</button>
+        <div class="clock" id="clock">10:00<br>2026/10/16</div>
+    </div>
+
+    <div id="startMenu" class="start-menu hidden">
+        <h3>Start</h3>
+        <div class="start-apps">
+            <button class="start-app" onclick="openSettings()"><span>⚙️</span>Settings</button>
+            <button class="start-app" onclick="showToast('جست‌وجو در این شبیه‌سازی نمایشی است.')"><span>🔍</span>Search</button>
+            <button class="start-app" onclick="showToast('این برنامه برای آزمون لازم نیست.')"><span>📁</span>File Explorer</button>
+            <button class="start-app" onclick="showSettingsPage('accounts')"><span>👤</span>Accounts</button>
+            <button class="start-app" onclick="showToast('برنامه آموزشی ویندوز ۱۱')"><span>🌐</span>Browser</button>
+            <button class="start-app" onclick="showToast('برای ادامه، Settings را انتخاب کنید.')"><span>📚</span>Help</button>
+        </div>
+    </div>
+
+    <!-- پنل مأموریت آزمون -->
+    <div class="exam-panel">
+        <div class="exam-top">
+            <h3>🎯 مأموریت عملی: ساخت حساب کاربری جدید</h3>
+            <span id="progressText" style="font-size:12px;color:var(--muted)">۰ از ۵ مرحله</span>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <div class="task-list" id="taskList"></div>
+        <p style="font-size:12px;color:var(--muted);line-height:2;margin-bottom:0">
+            راهنما: وارد Settings شوید، بخش Accounts را پیدا کنید و مراحل ساخت حساب را کامل کنید.
+            امتیاز بر اساس انجام درست مراحل محاسبه می‌شود.
+        </p>
+        <div style="margin-top:16px">
+            <button class="primary-btn" onclick="finishExam()">پایان آزمون و مشاهده نتیجه</button>
+        </div>
+    </div>
+</section>
+
+<!-- صفحه نتیجه -->
+<section id="resultScreen" class="screen hidden">
+    <div class="result-card glass">
+        <div class="logo">
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <h1>نتیجه آزمون</h1>
+        <p id="resultName" class="subtitle"></p>
+        <div id="scoreText" class="result-score">۰٪</div>
+        <p id="resultMessage" class="subtitle"></p>
+
+        <div class="result-details">
+            <div class="result-box">
+                <strong id="completedCount">۰</strong>
+                <span>مراحل انجام‌شده</span>
+            </div>
+            <div class="result-box">
+                <strong id="totalCount">۵</strong>
+                <span>کل مراحل</span>
+            </div>
+            <div class="result-box">
+                <strong id="gradeText">۰</strong>
+                <span>امتیاز از ۲۰</span>
+            </div>
+        </div>
+
+        <button class="primary-btn full" onclick="location.reload()">شروع مجدد آزمون</button>
+        <div class="designer">
+            <strong>طراح: بهاره حدادزاده</strong><br>
+            هنرآموز کامپیوتر
+        </div>
+    </div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+"use strict";
+
+let studentFullName = "";
+let completedTasks = new Set();
+let createdAccount = null;
+let toastTimer = null;
+
+const tasks = [
+    "باز کردن Settings",
+    "ورود به Accounts",
+    "پیدا کردن Other users",
+    "باز کردن فرم ساخت حساب",
+    "ساخت حساب کاربری جدید"
+];
+
+function startExam() {
+    const first = document.getElementById("firstName").value.trim();
+    const last = document.getElementById("lastName").value.trim();
+
+    if (!first || !last) {
+        alert("لطفاً نام و نام خانوادگی خود را وارد کنید.");
+        return;
+    }
+
+    studentFullName = first + " " + last;
+
+    document.getElementById("sidebarName").textContent = studentFullName;
+    document.getElementById("sidebarAvatar").textContent = first.charAt(0);
+
+    document.getElementById("welcomeScreen").classList.add("hidden");
+    document.getElementById("desktopScreen").classList.remove("hidden");
+
+    renderTaskList();
+    updateClock();
+    setInterval(updateClock, 30000);
+    showSettingsPage("home");
+}
+
+function updateClock() {
+    const now = new Date();
+    const time = now.toLocaleTimeString("en-GB", {hour:"2-digit",minute:"2-digit"});
+    const date = now.toLocaleDateString("en-CA");
+    document.getElementById("clock").innerHTML = time + "<br>" + date;
+}
+
+function openSettings() {
+    document.getElementById("startMenu").classList.add("hidden");
+    document.getElementById("settingsWindow").classList.remove("hidden");
+    completedTasks.add(0);
+    updateProgress();
+    showSettingsPage("home");
+}
+
+function toggleStartMenu() {
+    document.getElementById("startMenu").classList.toggle("hidden");
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+}
+
+function renderTaskList() {
+    const list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        const chip = document.createElement("span");
+        chip.className = "task-chip" + (completedTasks.has(index) ? " done" : "");
+        chip.textContent = (completedTasks.has(index) ? "✓ " : "○ ") + task;
+        list.appendChild(chip);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    const count = completedTasks.size;
+    document.getElementById("progressText").textContent =
+        count.toLocaleString("fa-IR") + " از " + tasks.length.toLocaleString("fa-IR") + " مرحله";
+
+    document.getElementById("progressBar").style.width =
+        (count / tasks.length * 100) + "%";
+
+    renderTaskListWithoutProgress();
+}
+
+function renderTaskListWithoutProgress() {
+    const list = document.getElementById("taskList");
+    if (!list) return;
+
+    const chips = list.querySelectorAll(".task-chip");
+    if (chips.length !== tasks.length) {
+        list.innerHTML = "";
+        tasks.forEach((task, index) => {
+            const chip = document.createElement("span");
+            chip.className = "task-chip";
+            list.appendChild(chip);
+        });
+    }
+
+    list.querySelectorAll(".task-chip").forEach((chip, index) => {
+        chip.className = "task-chip" + (completedTasks.has(index) ? " done" : "");
+        chip.textContent = (completedTasks.has(index) ? "✓ " : "○ ") + tasks[index];
+    });
+}
+
+function showSettingsPage(page, button) {
+    document.getElementById("settingsWindow").classList.remove("hidden");
+    document.getElementById("startMenu").classList.add("hidden");
+
+    if (button) {
+        document.querySelectorAll(".settings-nav button").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll(".settings-nav button").forEach(b => b.classList.remove("active"));
+        const accountButton = [...document.querySelectorAll(".settings-nav button")]
+            .find(b => b.textContent.includes("حساب‌های کاربری"));
+        if (page === "accounts" && accountButton) accountButton.classList.add("active");
+    }
+
+    const content = document.getElementById("settingsContent");
+
+    if (page === "home") {
+        content.innerHTML = `
+            <h2>Settings</h2>
+            <p>تنظیمات ویندوز ۱۱ را مدیریت کنید. برای انجام مأموریت، بخش حساب‌های کاربری را باز کنید.</p>
+            <div class="account-card">
+                <div class="account-avatar">⚙️</div>
+                <div>
+                    <h3>Windows Settings</h3>
+                    <p>System settings and account management</p>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>شروع تمرین</h3>
+                <p>در نوار کناری روی «حساب‌های کاربری» (Accounts) کلیک کنید. سپس گزینه Other users را پیدا کنید.</p>
+                <button class="primary-btn" onclick="showSettingsPage('accounts')">رفتن به Accounts ←</button>
+            </div>`;
+        return;
+    }
+
+    if (page === "accounts") {
+        completedTasks.add(1);
+        updateProgress();
+
+        content.innerHTML = `
+            <h2>Accounts</h2>
+            <p>حساب‌های کاربری، اطلاعات شخصی، ورود به ویندوز و دسترسی سایر کاربران را مدیریت کنید.</p>
+
+            <div class="account-card">
+                <div class="account-avatar">👤</div>
+                <div>
+                    <h3>${escapeHTML(studentFullName)}</h3>
+                    <p>Local account · Current simulated user</p>
+                    <p>حساب کاربری هنرجو در محیط شبیه‌سازی‌شده</p>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Your info</h3>
+                <p>اطلاعات حساب فعلی، تصویر پروفایل و جزئیات ورود را مشاهده کنید.</p>
+                <div class="section-row">
+                    <div>
+                        <strong style="font-size:13px">Your info</strong>
+                        <p style="margin-bottom:0">اطلاعات حساب کاربری شما</p>
+                    </div>
+                    <button class="secondary-btn" onclick="showSettingsPage('yourinfo')">Open</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Other users</h3>
+                <p>برای اضافه کردن حساب کاربری جدید به این رایانه از این قسمت استفاده کنید.</p>
+                <div class="section-row">
+                    <div>
+                        <strong style="font-size:13px">Add other user</strong>
+                        <p style="margin-bottom:0">افزودن کاربر دیگر به این دستگاه</p>
+                    </div>
+                    <button class="primary-btn" onclick="openOtherUsers()">Open</button>
+                </div>
+            </div>
+
+            <div class="step-hint">
+                نکته آموزشی: در نسخه‌های جدید ویندوز ۱۱، ساخت کاربر دیگر معمولاً از مسیر
+                <b>Settings → Accounts → Other users</b> انجام می‌شود.
+                گزینه <b>Your info</b> برای مشاهده و مدیریت اطلاعات حساب فعلی است.
+            </div>`;
+        return;
+    }
+
+    if (page === "yourinfo") {
+        content.innerHTML = `
+            <h2>Your info</h2>
+            <p>اطلاعات حساب فعلی در این بخش نمایش داده می‌شود.</p>
+            <div class="account-card">
+                <div class="account-avatar">👤</div>
+                <div>
+                    <h3>${escapeHTML(studentFullName)}</h3>
+                    <p>Local account</p>
+                    <p>این محیط آموزشی است و اطلاعات حساب واقعی ویندوز را تغییر نمی‌دهد.</p>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>Account settings</h3>
+                <p>برای ساخت حساب جدید، به بخش Other users برگردید.</p>
+                <button class="primary-btn" onclick="openOtherUsers()">رفتن به Other users ←</button>
+            </div>`;
+        return;
+    }
+
+    if (page === "otherusers") {
+        renderOtherUsers();
+        return;
+    }
+
+    const pages = {
+        system: ["System", "تنظیمات صفحه‌نمایش، صدا، اعلان‌ها و انرژی."],
+        bluetooth: ["Bluetooth & devices", "مدیریت دستگاه‌های متصل و بلوتوث."],
+        network: ["Network & internet", "مدیریت اتصال شبکه و اینترنت."],
+        personalization: ["Personalization", "تنظیم پس‌زمینه، رنگ‌ها و ظاهر ویندوز."],
+        apps: ["Apps", "مدیریت برنامه‌های نصب‌شده."],
+        time: ["Time & language", "تنظیم تاریخ، ساعت و زبان."],
+        privacy: ["Privacy & security", "مدیریت حریم خصوصی و امنیت."]
+    };
+
+    if (pages[page]) {
+        content.innerHTML = `
+            <h2>${pages[page][0]}</h2>
+            <p>${pages[page][1]}</p>
+            <div class="settings-section">
+                <h3>بخش نمایشی</h3>
+                <p>برای انجام مأموریت این آزمون، بخش Accounts را انتخاب کنید.</p>
+                <button class="primary-btn" onclick="showSettingsPage('accounts')">رفتن به Accounts ←</button>
+            </div>`;
+    }
+}
+
+function openOtherUsers() {
+    completedTasks.add(2);
+    updateProgress();
+    showSettingsPage("otherusers");
+}
+
+function renderOtherUsers() {
+    const content = document.getElementById("settingsContent");
+
+    content.innerHTML = `
+        <h2>Other users</h2>
+        <p>برای این دستگاه می‌توانید حساب کاربری جدید اضافه کنید.</p>
+
+        <div class="settings-section">
+            <h3>Other users</h3>
+            <p>افرادی که از این دستگاه استفاده می‌کنند می‌توانند حساب کاربری جداگانه داشته باشند.</p>
+            <div class="section-row">
+                <div>
+                    <strong style="font-size:13px">Add account</strong>
+                    <p style="margin-bottom:0">افزودن حساب کاربری جدید</p>
+                </div>
+                <button class="primary-btn" onclick="openAddAccountForm()">Add account</button>
+            </div>
+        </div>
+
+        <div id="createdAccountArea">
+            ${renderCreatedAccount()}
+        </div>
+
+        <div class="step-hint">
+            در ویندوز واقعی، دکمه Add account ممکن است ابتدا ورود به حساب Microsoft را پیشنهاد کند.
+            برای ساخت حساب محلی، گزینه‌های مربوط به نداشتن اطلاعات ورود و افزودن کاربر بدون حساب Microsoft را دنبال کنید.
+        </div>`;
+}
+
+function renderCreatedAccount() {
+    if (!createdAccount) {
+        return `
+            <div class="settings-section">
+                <h3>Other users</h3>
+                <p>هنوز حساب جدیدی در این شبیه‌سازی ساخته نشده است.</p>
+            </div>`;
+    }
+
+    return `
+        <div class="account-card">
+            <div class="account-avatar">👤</div>
+            <div>
+                <h3>${escapeHTML(createdAccount.username)}</h3>
+                <p>Local account · ${createdAccount.type === "admin" ? "Administrator" : "Standard User"}</p>
+                <p>حساب آزمایشی با موفقیت ایجاد شد.</p>
+            </div>
+        </div>`;
+}
+
+function openAddAccountForm() {
+    completedTasks.add(3);
+    updateProgress();
+
+    const content = document.getElementById("settingsContent");
+
+    content.innerHTML = `
+        <h2>Add a user</h2>
+        <p>در این تمرین، اطلاعات لازم برای ایجاد یک حساب محلی را وارد کنید.</p>
+
+        <div class="step-hint">
+            تمرین: یک نام کاربری معتبر انتخاب کنید، رمز عبور و تأیید آن را وارد کنید و نوع حساب را مشخص کنید.
+            اطلاعات فقط در همین صفحه تمرینی استفاده می‌شوند.
+        </div>
+
+        <div class="settings-section">
+            <h3>Create a local account</h3>
+            <div class="form-grid">
+                <div class="form-group wide">
+                    <label for="newUsername">User name / نام کاربری</label>
+                    <input id="newUsername" type="text" placeholder="مثلاً student01" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">Password / رمز عبور</label>
+                    <input id="newPassword" type="password" placeholder="حداقل ۴ نویسه" autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password / تأیید رمز</label>
+                    <input id="confirmPassword" type="password" placeholder="رمز را دوباره وارد کنید" autocomplete="new-password">
+                </div>
+
+                <div class="form-group wide">
+                    <label for="accountType">Account type / نوع حساب</label>
+                    <select id="accountType">
+                        <option value="standard">Standard User -- کاربر استاندارد</option>
+                        <option value="admin">Administrator -- مدیر سیستم</option>
+                    </select>
+                </div>
+            </div>
+
+            <label class="check-row">
+                <input type="checkbox" id="showPassword" onchange="togglePasswords(this.checked)">
+                نمایش رمزهای عبور
+            </label>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px">
+                <button class="primary-btn" onclick="createLocalAccount()">Next / ایجاد حساب</button>
+                <button class="secondary-btn" onclick="showSettingsPage('otherusers')">بازگشت</button>
+            </div>
+
+            <div id="accountFeedback" aria-live="polite"></div>
+        </div>`;
+}
+
+function togglePasswords(show) {
+    const type = show ? "text" : "password";
+    const password = document.getElementById("newPassword");
+    const confirm = document.getElementById("confirmPassword");
+
+    if (password) password.type = type;
+    if (confirm) confirm.type = type;
+}
+
+function createLocalAccount() {
+    const username = document.getElementById("newUsername").value.trim();
+    const password = document.getElementById("newPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+    const type = document.getElementById("accountType").value;
+    const feedback = document.getElementById("accountFeedback");
+
+    function error(message) {
+        feedback.className = "feedback error";
+        feedback.textContent = message;
+    }
+
+    if (!username) {
+        error("لطفاً نام کاربری را وارد کنید.");
+        return;
+    }
+
+    if (username.length < 3) {
+        error("نام کاربری باید دست‌کم ۳ نویسه داشته باشد.");
+        return;
+    }
+
+    if (/[\\/:*?"<>|]/.test(username)) {
+        error("نام کاربری شامل نویسه غیرمجاز است. از / \\ : * ? \" < > | استفاده نکنید.");
+        return;
+    }
+
+    if (!password || password.length < 4) {
+        error("برای این تمرین، رمز عبور باید دست‌کم ۴ نویسه داشته باشد.");
+        return;
+    }
+
+    if (password !== confirm) {
+        error("رمز عبور و تأیید آن یکسان نیستند.");
+        return;
+    }
+
+    createdAccount = {
+        username: username,
+        type: type
+    };
+
+    completedTasks.add(4);
+    updateProgress();
+
+    feedback.className = "feedback success";
+    feedback.textContent = "آفرین! حساب آزمایشی «" + username + "» با موفقیت ایجاد شد. این حساب فقط در محیط شبیه‌سازی وجود دارد.";
+
+    setTimeout(() => {
+        showSettingsPage("otherusers");
+        showToast("حساب آزمایشی ساخته شد. می‌توانید نتیجه آزمون را مشاهده کنید.");
+    }, 1100);
+}
+
+function searchSettings(value) {
+    const query = value.trim().toLowerCase();
+
+    if (!query) return;
+
+    const matches = [
+        {terms:["account","accounts","حساب","کاربر"], page:"accounts"},
+        {terms:["your info","info","اطلاعات"], page:"yourinfo"},
+        {terms:["other users","other","کاربران دیگر"], page:"otherusers"},
+        {terms:["system","سیستم"], page:"system"},
+        {terms:["network","شبکه","internet","اینترنت"], page:"network"}
+    ];
+
+    for (const item of matches) {
+        if (item.terms.some(term => term.includes(query) || query.includes(term))) {
+            showSettingsPage(item.page);
+            return;
+        }
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function finishExam() {
+    const count = completedTasks.size;
+    const percent = Math.round((count / tasks.length) * 100);
+    const grade = Math.round((count / tasks.length) * 20 * 10) / 10;
+
+    document.getElementById("desktopScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    document.getElementById("resultName").textContent = "هنرجو: " + studentFullName;
+    document.getElementById("scoreText").textContent = percent.toLocaleString("fa-IR") + "٪";
+    document.getElementById("completedCount").textContent = count.toLocaleString("fa-IR");
+    document.getElementById("totalCount").textContent = tasks.length.toLocaleString("fa-IR");
+    document.getElementById("gradeText").textContent = grade.toLocaleString("fa-IR");
+
+    let message = "";
+
+    if (count === tasks.length) {
+        message = "عالی بود! همه مراحل را با موفقیت انجام دادی، مهندس آینده 🌟";
+    } else if (count >= 3) {
+        message = "خوب پیش رفتی! مراحل باقی‌مانده را هم تمرین کن تا کاملاً مسلط شوی.";
+    } else {
+        message = "شروع خوبی بود. مسیر Settings → Accounts → Other users را دوباره تمرین کن.";
+    }
+
+    document.getElementById("resultMessage").textContent = message;
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        document.getElementById("startMenu").classList.add("hidden");
+    }
+});
+</script>
+
+</body>
+</html>

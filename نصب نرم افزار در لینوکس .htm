@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شبیه‌ساز نصب نرم‌افزار در لینوکس (Debian)</title>
+<style>
+:root{--ac:#22d3ee;--acd:#0891b2;--bg0:#060a18;--bg1:#0b1230;--tx:#eaf0ff;--mut:#9fb0d6;--ln:rgba(140,170,255,.2);--ok:#34d399;--bad:#fb7185;--ease:cubic-bezier(.2,.8,.2,1);box-sizing:border-box}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:Vazirmatn,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif;color:var(--tx);line-height:1.75;background:radial-gradient(900px 520px at 90% -10%,rgba(34,211,238,.2),transparent 60%),radial-gradient(800px 520px at 0% 105%,rgba(168,85,247,.2),transparent 60%),linear-gradient(180deg,var(--bg0),var(--bg1)) fixed;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(120,160,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 78%)}
+#app{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:14px 14px calc(26px + env(safe-area-inset-bottom,0px))}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--ln);border-top:2px solid var(--ac);border-radius:20px;box-shadow:0 20px 44px rgba(0,0,0,.4);backdrop-filter:blur(10px);padding:18px}
+h1{margin:4px 0;font-size:clamp(1.4rem,5vw,2.1rem);font-weight:900;line-height:1.5;background:linear-gradient(90deg,#fff,#22d3ee 45%,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eye{font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--ac);direction:ltr;text-align:right}
+.sub{color:var(--mut);margin:0}
+bdi.en,.en{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.92em;unicode-bidi:isolate}
+/* buttons */
+.bt{--c1:#67e8f9;--c2:#0891b2;border:1px solid rgba(255,255,255,.2);border-radius:14px;cursor:pointer;font:800 .95rem inherit;color:#06121f;padding:10px 18px;min-height:44px;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 6px 0 rgba(0,0,0,.28),0 12px 20px rgba(0,0,0,.35);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.bt:hover{transform:translateY(-1px)}.bt:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 2px 0 rgba(0,0,0,.28)}
+.bt.g{--c1:#6ee7b7;--c2:#059669}.bt.y{--c1:#fde68a;--c2:#d97706}.bt.p{--c1:#c4b5fd;--c2:#7c3aed;color:#fff}.bt.r{--c1:#fda4af;--c2:#e11d48;color:#fff}.bt.k{--c1:#2a3350;--c2:#0b1020;color:#fff}
+.bt:focus-visible,.mc:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* home */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.mc{--ac:#22d3ee;--c1:#67e8f9;--c2:#0891b2;text-align:right;cursor:pointer;border:1px solid var(--ln);border-top:3px solid var(--ac);border-radius:20px;padding:16px;color:var(--tx);font:inherit;background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 22%,transparent),rgba(255,255,255,.03));box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .2s var(--ease),box-shadow .2s;display:flex;flex-direction:column;gap:6px}
+.mc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1px var(--ac)}
+.mc .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.mc b{font-size:1.05rem}.mc small{color:var(--mut);font-size:.82rem;line-height:1.7}.mc .go{margin-top:auto;font-weight:800;color:var(--ac)}
+.tb{width:100%;border-collapse:collapse;font-size:.88rem}.tb th,.tb td{padding:8px 10px;border-bottom:1px solid var(--ln);text-align:right}.tb th{color:var(--ac)}
+.cry{display:block;width:max-content;max-width:100%;margin:22px auto 4px;padding:8px 26px;border-radius:999px;font-weight:900;font-size:.9rem;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(34,211,238,.25) 35%,rgba(236,72,153,.3) 65%,rgba(251,191,36,.35));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 2px 3px rgba(255,255,255,.8),inset 0 -5px 10px rgba(168,85,247,.4),0 8px 22px rgba(0,0,0,.45),0 0 26px rgba(34,211,238,.35);backdrop-filter:blur(8px);text-shadow:0 0 10px rgba(34,211,238,.9);background-size:200% 100%;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200% 0}}
+/* lab */
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.hd h2{margin:0;font-size:1.2rem;flex:1;min-width:140px}
+.pb{height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;flex:1 1 100%}.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#fbbf24);border-radius:6px;transition:width .5s var(--ease)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:14px;align-items:start}
+.coach{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;border:1px solid var(--ac);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 20%,transparent),rgba(255,255,255,.04))}.coach.sh{animation:shk .4s}
+.coach .pg{font-size:34px;line-height:1}.coach p{margin:0 0 6px}.coach .why{font-size:.85rem;color:var(--mut)}.coach .ar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.coach .bt{min-height:38px;padding:6px 12px;font-size:.82rem}
+@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:6px;max-height:420px;overflow:auto}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.04);font-size:.86rem;line-height:1.6}
+.steps li::before{content:counter(s,persian);flex:0 0 auto;min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;background:rgba(255,255,255,.1)}
+.steps li.d{opacity:.7}.steps li.d::before{content:'✔';background:var(--ok);color:#052}.steps li.c{border-color:var(--ac);background:rgba(255,255,255,.09)}.steps li.c::before{background:var(--ac);color:#06121f}
+.fin{margin-top:10px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(52,211,153,.25),rgba(34,211,238,.15));border:1px solid var(--ok);text-align:center}
+.zm{display:flex;gap:6px;align-items:center;margin:0 0 8px}.zm .bt{min-height:34px;padding:2px 12px}
+.sw{overflow:auto;border-radius:14px;direction:ltr;background:#000;box-shadow:0 0 0 6px #0a1022,0 0 0 7px var(--ln),0 24px 50px rgba(0,0,0,.5);-webkit-overflow-scrolling:touch}
+.sim{width:800px;height:520px;transform-origin:0 0;position:relative;overflow:hidden;font:13px/1.35 Cantarell,'Segoe UI',Tahoma,sans-serif;color:#222;direction:ltr;text-align:left;background:radial-gradient(circle at 70% 30%,#27508a,#101a3a 60%,#070b1a)}
+@media(max-width:1000px){.lab{grid-template-columns:minmax(0,1fr)}.lab>*{min-width:0}.grid4{grid-template-columns:1fr 1fr}.steps{max-height:none}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}#app{padding:10px}.glass{padding:14px}}
+@counter-style persian{system:fixed;symbols:'۱' '۲' '۳' '۴' '۵' '۶' '۷' '۸' '۹' '۱۰' '۱۱' '۱۲' '۱۳' '۱۴' '۱۵' '۱۶' '۱۷' '۱۸' '۱۹' '۲۰';fallback:decimal}
+/* simulated debian gnome */
+.sim *{box-sizing:border-box}.sim button,.sim input{font:inherit}
+.wp{position:absolute;inset:0;opacity:.5}
+.tbar{position:absolute;top:0;left:0;right:0;height:28px;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:30;font-size:13px}.tbar b{cursor:pointer;padding:2px 12px;border-radius:14px;font-weight:600}.tbar b.on,.tbar b:hover{background:#ffffff30}.tbar .appn{position:absolute;left:112px;opacity:.9}
+.win{position:absolute;left:44px;top:42px;width:712px;height:454px;background:#fafafa;border-radius:10px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;z-index:5}
+.wh{height:36px;background:linear-gradient(#ebebeb,#dcdcdc);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:700;flex:0 0 auto;border-bottom:1px solid #c4c4c4}.wh .x{opacity:.6;cursor:default}
+.smenu{display:flex;gap:2px;background:#f0f0f0;border-bottom:1px solid #d4d4d4;padding:2px 6px;position:relative}.smenu span{padding:3px 10px;border-radius:5px;cursor:pointer}.smenu span:hover{background:#dfe9fb}
+.stool{display:flex;gap:4px;padding:5px 8px;background:#f6f6f6;border-bottom:1px solid #d4d4d4}.stool i{font-style:normal;text-align:center;font-size:20px;padding:3px 10px;border-radius:7px;cursor:pointer;line-height:1.1}.stool i small{display:block;font-size:10px;color:#444}.stool i:hover{background:#e3eaf8}.stool i.off{opacity:.4}
+.sbody{display:flex;flex:1;min-height:0}.sbody nav{width:150px;background:#eef0f5;padding:6px;border-right:1px solid #d4d4d4;font-size:12px}.sbody nav div{padding:5px 8px;border-radius:6px}.sbody nav .on{background:#cfe0ff;font-weight:700}
+.slist{flex:1;overflow:hidden}.slist table{width:100%;border-collapse:collapse;font-size:12px}.slist th{background:#ececec;text-align:left;padding:3px 8px;border-bottom:1px solid #ccc;font-weight:600}.slist td{padding:3px 8px;border-bottom:1px solid #eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}.slist tr.sel td{background:#3584e4;color:#fff}.slist tr{cursor:pointer}
+.sq{display:inline-block;width:13px;height:13px;border:1.5px solid #888;border-radius:3px;vertical-align:-2px}.sq.m{background:#26a269;border-color:#26a269}.sq.i{background:#e8f6ee;border-color:#26a269;position:relative}.sq.i::after{content:'✔';position:absolute;left:1px;top:-3px;font-size:11px;color:#26a269}
+.sfoot{padding:3px 10px;background:#eee;border-top:1px solid #ccc;font-size:11px;color:#555}
+.mnu{position:absolute;top:30px;background:#fff;border:1px solid #bbb;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:4px;min-width:210px;z-index:8}.mnu div{padding:5px 12px;border-radius:5px;cursor:pointer;white-space:nowrap}.mnu div:hover{background:#3584e4;color:#fff}.mnu .dis{opacity:.4}
+.swh{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#f2f2f2;border-bottom:1px solid #d4d4d4;position:relative}.swh i{font-style:normal;font-size:19px;cursor:pointer;padding:2px 8px;border-radius:7px}.swh i:hover{background:#dfe9fb}.swh .tabs{flex:1;display:flex;justify-content:center;gap:6px}.swh .tabs span{padding:3px 14px;border-radius:14px}.swh .tabs .on{background:#dbe5f7;font-weight:700}
+.swb{flex:1;overflow:hidden;padding:14px;background:#fff}.er{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;color:#555;text-align:center}.er b{font-size:20px;color:#333}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #ddd;border-radius:10px;cursor:pointer;background:#fafafa}.tile .ai{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:#e8eefc}.tile small{display:block;color:#666}
+.srch{display:flex;gap:6px;padding:6px 12px;background:#f7f7f7;border-bottom:1px solid #ddd}.srch input{flex:1;padding:6px 10px;border:1px solid #bbb;border-radius:8px}
+.app{display:flex;gap:16px;align-items:flex-start}.app .big{width:90px;height:90px;border-radius:22px;display:grid;place-items:center;font-size:48px;background:#fdeee0}
+.pgb{height:10px;border-radius:6px;background:#e0e0e0;overflow:hidden;width:260px}.pgb i{display:block;height:100%;width:0;background:#3584e4;animation:pgw var(--t,2s) linear forwards}@keyframes pgw{to{width:100%}}
+.ffb{display:flex;gap:6px;padding:6px 10px;background:#ececf2;border-bottom:1px solid #cfcfd8;align-items:center}.ffb input{flex:1;padding:6px 12px;border-radius:16px;border:1px solid #bbb;background:#fff}.ffb i{font-style:normal;padding:2px 8px;cursor:pointer}
+.pg{flex:1;overflow:hidden;background:#fff;padding:20px;text-align:center}.gbtn{display:inline-block;margin-top:12px;padding:10px 26px;border-radius:24px;background:#1a73e8;color:#fff;font-weight:700;cursor:pointer;border:0}
+.fmb{display:flex;flex:1;min-height:0}.fmb nav{width:140px;background:#eceff5;padding:8px;font-size:12px}.fmb nav div{padding:5px 8px;border-radius:6px}.fmb nav .on{background:#cfe0ff;font-weight:700}.fm{flex:1;padding:12px}.fr{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;cursor:pointer}.fr:hover{background:#e8eefc}.fr.sel{background:#cfe0ff;outline:2px solid #3584e4;color:#173b70}
+.ovw{position:absolute;inset:28px 0 0;z-index:20;background:rgba(5,10,30,.86);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;padding-top:14px;color:#fff}
+.ovw .sr{background:#ffffff25;border-radius:18px;padding:4px 34px;margin-bottom:10px}.wsp{display:flex;gap:12px}.wsp i{width:180px;height:100px;border-radius:8px;background:linear-gradient(135deg,#27508a,#101a3a);box-shadow:0 0 0 3px #3584e4;display:block}
+.agr{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:6px 24px;width:100%;text-align:center;font-size:12px}.agr div{cursor:pointer;padding:6px;border-radius:10px}.agr div:hover{background:#ffffff20}.agr span{display:block;font-size:34px}
+.dash{margin-top:auto;margin-bottom:10px;display:flex;gap:8px;padding:8px 12px;background:#222c;border-radius:20px}.dash button{font-size:28px;width:50px;height:50px;border:0;border-radius:13px;background:#ffffff22;cursor:pointer;color:#fff}.dash button:hover{background:#ffffff40}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:center;justify-content:center}
+.dlg{background:#fafafa;border-radius:12px;box-shadow:0 14px 50px rgba(0,0,0,.7);width:440px;max-width:94%;padding:16px;color:#222;display:flex;flex-direction:column;gap:10px}.dlg h4{margin:0;font-size:15px}.dlg p{margin:0}.dlg .bts{display:flex;justify-content:flex-end;gap:8px}
+.dlg .gb{padding:6px 16px;border-radius:8px;border:1px solid #bbb;background:#eee;cursor:pointer;color:#222}.dlg .gb.pri{background:#3584e4;color:#fff;border-color:#3584e4}.dlg .gb.dis{opacity:.45;pointer-events:none}
+.dlg input[type=password],.dlg input[type=text]{padding:7px 10px;border:1px solid #bbb;border-radius:8px;width:100%}
+.dlg .lst{border:1px solid #ccc;border-radius:8px;max-height:150px;overflow:hidden;background:#fff}.dlg .lst div{padding:5px 10px;cursor:pointer}.dlg .lst div:hover{background:#e8f0fd}.dlg .lst .on{background:#3584e4;color:#fff}
+.dd{border:1px solid #bbb;border-radius:8px;padding:5px 10px;background:#fff;cursor:pointer;display:flex;justify-content:space-between}
+.tgt{outline:3px solid #ffd60a!important;outline-offset:2px;box-shadow:0 0 0 7px rgba(255,214,10,.4)!important;animation:tg 1.1s ease-in-out infinite;position:relative}@keyframes tg{50%{box-shadow:0 0 0 12px rgba(255,214,10,.12)!important}}
+.rd{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid #ccc;border-radius:8px;cursor:pointer;background:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== v2: warm 3D miniature boxes, crystal label, prerequisite boxes, responsive ===== */
+.coach{position:relative;border:0;border-radius:24px;padding:16px;background:linear-gradient(150deg,#ffb74d 0%,#ff7a3d 52%,#ff4d6d 100%);box-shadow:0 8px 0 #a63a12,0 16px 26px rgba(0,0,0,.4),inset 0 3px 0 rgba(255,255,255,.55),inset 0 -6px 10px rgba(120,30,0,.25);color:#fff}
+.coach::before{content:'';z-index:0;pointer-events:none;position:absolute;left:12px;right:12px;top:6px;height:34%;border-radius:18px 18px 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0));pointer-events:none}
+.coach p{font-size:1.1rem;font-weight:800;line-height:1.9;color:#fff;text-shadow:0 1px 0 #b3400a,0 2px 0 #a63a12,0 3px 0 #8f300c,0 6px 8px rgba(0,0,0,.35)}
+.coach .why{color:#fff6e0;font-weight:700;font-size:.92rem;text-shadow:0 1px 0 #8f300c,0 2px 3px rgba(0,0,0,.4)}.coach #hnt{color:#fff3a0}.coach .eye{color:#ffe9b0;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.coach .pg{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#ffe0b2);box-shadow:inset 0 -4px 6px rgba(160,70,0,.3),0 4px 0 #a63a12,0 8px 12px rgba(0,0,0,.35);font-size:30px}
+.nb{margin:12px 0;padding:14px 16px;border-radius:22px;background:linear-gradient(150deg,#ffe58a,#ffbd2e 55%,#ff9100);color:#4a1f00;font-weight:800;line-height:1.9;box-shadow:0 7px 0 #a85b00,0 14px 22px rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.7);text-shadow:0 1px 0 rgba(255,255,255,.75),0 2px 2px rgba(120,60,0,.3)}.nb .en{background:#4a1f00;color:#ffe9a8;padding:1px 8px;border-radius:8px;text-shadow:none;font-weight:700;word-break:break-all}
+.steps li{position:relative;overflow:hidden;border:0;border-radius:18px;padding:10px 12px;color:#fff;font-weight:800;font-size:.95rem;line-height:1.75;background:linear-gradient(145deg,#ffa94d,#f76707);text-shadow:0 1px 0 rgba(110,35,0,.9),0 2px 0 rgba(110,35,0,.55),0 3px 4px rgba(0,0,0,.35);box-shadow:0 5px 0 rgba(0,0,0,.28),0 10px 14px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 8px rgba(0,0,0,.15)}
+.steps li:nth-child(5n+2){background:linear-gradient(145deg,#ff8787,#e03131)}.steps li:nth-child(5n+3){background:linear-gradient(145deg,#f783ac,#d6336c)}.steps li:nth-child(5n+4){background:linear-gradient(145deg,#ffa8a8,#e8590c)}.steps li:nth-child(5n+5){background:linear-gradient(145deg,#ffc078,#d9480f)}
+.steps li::after{content:'';position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent);pointer-events:none}
+.steps li::before{position:relative;z-index:1;background:#fff;color:#7a2a00;text-shadow:none;box-shadow:inset 0 -2px 3px rgba(0,0,0,.2),0 2px 0 rgba(0,0,0,.25)}
+.steps li.d{opacity:.7;filter:saturate(.85)}.steps li.d::before{background:#fff;color:#0a8f4a}
+.steps li.c{opacity:1;transform:scale(1.02);box-shadow:0 5px 0 rgba(0,0,0,.3),0 0 0 3px #fff,0 0 24px rgba(255,214,10,.85),inset 0 2px 0 rgba(255,255,255,.55)}.steps li.c::before{background:#fff;color:#c2410c}
+.cry{position:relative;overflow:hidden;padding:11px 36px;font-size:1.05rem;font-weight:900;color:#fff;background:linear-gradient(115deg,#ff3d9a 0%,#ff9f1c 22%,#ffe14d 38%,#19e6d1 58%,#2a7bff 78%,#9b4dff 100%);border:2px solid rgba(255,255,255,.9);border-radius:999px;box-shadow:inset 0 3px 5px rgba(255,255,255,.95),inset 0 -7px 12px rgba(0,0,0,.28),0 8px 0 rgba(60,20,120,.45),0 16px 30px rgba(0,0,0,.5),0 0 34px rgba(255,79,163,.55),0 0 56px rgba(25,230,209,.4);text-shadow:0 1px 0 rgba(0,0,0,.5),0 0 12px rgba(255,255,255,.9);animation:none;backdrop-filter:none}
+.cry::before{content:'';position:absolute;top:0;bottom:0;width:34%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:swp 3.2s ease-in-out infinite}
+.cry::after{content:'';position:absolute;left:8%;right:8%;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0))}
+@keyframes swp{0%{left:-50%}60%,100%{left:130%}}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.cb{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:22px;border:2px solid transparent;background:linear-gradient(160deg,rgba(14,22,58,.9),rgba(8,14,40,.9)) padding-box,linear-gradient(135deg,#19e6d1,#7a5cff,#ff4fa3,#ffd23f) border-box;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 28px rgba(34,211,238,.18),inset 0 1px 0 rgba(255,255,255,.2);overflow:hidden}
+.cb::before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);pointer-events:none}
+.cb::after{content:'';position:absolute;left:0;right:0;top:0;height:40%;background:linear-gradient(180deg,rgba(255,255,255,.1),transparent);pointer-events:none}
+.cb .ib{flex:0 0 auto;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#19e6d1,#7a5cff);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 8px 16px rgba(0,0,0,.4)}
+.cb .t{font-size:1.06rem;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}.cb p{margin:4px 0;color:#c9d6f5;font-size:.9rem}
+.dg{display:inline-block;font:800 1.8rem ui-monospace,Consolas,monospace;letter-spacing:.08em;color:#7dfff0;text-shadow:0 0 12px rgba(25,230,209,.9);direction:ltr}.dg.ok{font-size:1.15rem;color:#7dffa6;text-shadow:0 0 10px rgba(52,211,153,.9)}
+.tip{color:#ffe08a!important;font-size:.84rem!important}
+.mtip{display:none;margin-top:8px;padding:8px 12px;border-radius:14px;background:rgba(255,214,10,.14);border:1px solid #fbbf24;color:#ffe9a8;font-size:.85rem}
+@media(max-width:700px){.pre{grid-template-columns:1fr}.mtip{display:block}.coach p{font-size:1rem}.cb{padding:12px}.dg{font-size:1.5rem}.steps li{font-size:.9rem}h1{font-size:1.5rem}.hd h2{font-size:1.05rem}}
+@media(min-width:701px) and (max-width:1000px){.grid4{grid-template-columns:1fr 1fr}.pre{grid-template-columns:1fr 1fr}}
+html,body{max-width:100%}.coach,.steps,.glass,.cb,.nb{max-width:100%;word-wrap:break-word}
+.coach>*{position:relative;z-index:1}.coach .ar{position:relative;z-index:2}
+.lab>*{min-width:0}.sw{max-width:100%;width:100%}.lab aside{min-width:0}#app{overflow-x:hidden}.glass{min-width:0}
+.sw{max-width:100%;width:100%}.lab>div,.lab>aside{min-width:0;max-width:100%}
+
+/* ===== v3: mobile-first sizing, bigger Debian screen, compact text ===== */
+.lab{grid-template-columns:minmax(0,1fr) 320px}aside,.lab>div{min-width:0}.sw{min-width:0;max-width:100%}
+.coach{padding:12px 14px;gap:10px}.coach p{font-size:1rem;line-height:1.75}.coach .why{font-size:.84rem}.coach .pg{width:46px;height:46px;font-size:24px}
+.steps li{font-size:.86rem;padding:8px 10px;line-height:1.65}.nb{font-size:.88rem;padding:11px 13px;line-height:1.8}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}.cdt summary{color:#ffe08a;font-size:.82rem;font-weight:800}.cdt summary::before{content:'▸ '}.cdt[open] summary::before{content:'▾ '}
+#stp>summary{padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--ln);margin-bottom:8px}#stp>summary::before{content:'▸ '}#stp[open]>summary::before{content:'▾ '}
+details.cmp>summary{cursor:pointer}details.cmp:not([open])>summary::before{content:'▸ '}details.cmp[open]>summary::before{content:'▾ '}
+.cb .cx{min-width:0;flex:1}
+@media(max-width:1000px){.lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ #app{padding:8px 8px calc(16px + env(safe-area-inset-bottom,0px))}.glass{padding:10px;border-radius:16px}
+ h1{font-size:1.2rem;margin:2px 0;line-height:1.45}.eye{font-size:9px}.sub{font-size:.78rem}
+ .pre{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+ .cb{flex-direction:column;gap:6px;padding:10px;border-radius:16px}.cb .ib{width:36px;height:36px;font-size:19px;border-radius:12px}.cb .t{font-size:.76rem;line-height:1.5}.dg{font-size:1.1rem}.dg.ok{font-size:.78rem}#ld{font-size:.6rem!important}.cdt summary{font-size:.7rem}.cb p{font-size:.72rem}
+ .grid4{grid-template-columns:1fr 1fr!important;gap:8px;margin:8px 0}.mc{padding:10px;gap:4px;border-radius:16px;align-items:flex-start}.mc .ic{width:36px;height:36px;font-size:19px;border-radius:12px}.mc b{font-size:.82rem;line-height:1.4}.mc small{display:none}.mc .go{font-size:.72rem}
+ .cry{margin:10px auto 2px;padding:7px 22px;font-size:.82rem}
+ .hd{gap:6px;margin-bottom:6px}.hd h2{font-size:.92rem;min-width:0}.hd .bt{min-height:34px;padding:3px 12px;font-size:.78rem}
+ .coach{padding:9px 10px;border-radius:16px;gap:8px}.coach .pg{width:34px;height:34px;font-size:18px}.coach p{font-size:.86rem;line-height:1.65;margin:0 0 2px}.coach .why{font-size:.72rem}.coach .eye{font-size:9px}.coach .ar .bt{min-height:30px;font-size:.72rem;padding:3px 10px}
+ .nb{font-size:.74rem;padding:8px 10px;line-height:1.65;margin:8px 0}.zm{margin:6px 0}.zm .bt{min-height:30px;font-size:.72rem;padding:2px 10px}
+ .steps li{font-size:.76rem;padding:6px 9px}.mtip{font-size:.72rem;padding:6px 10px}
+}
+</style></head><body><main id="app"></main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),FA=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const R=s=>String(s).replace(/~/g,'\u200c').replace(/\{\{(.*?)\}\}/g,'<bdi dir="ltr" class="en">$1</bdi>');
+const APPN={syn:'Synaptic Package Manager',sw:'Software',ff:'Firefox',fm:'Files',swi:'Software Install',idle:'IDLE Shell 3.11.2'};
+let CLK=null;const nowStr=()=>new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).replace(',','');
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const CAT=[['idle','3.11.2-1','IDLE for Python using Tkinter (metapackage)'],['idle-python3.11','3.11.2-6','IDLE for Python using Tkinter'],['idle3','3.11.2-1','IDLE for Python 3 (metapackage)'],['idlestat','0.8-1','CPU power state statistics']];
+const SRV=['mirror.arvancloud.ir','mirrors.pardisco.co','mirror.iranserver.com','repo.iut.ac.ir'];
+const CTR=['Germany','France','Finland','Iran','Italy','Japan','Netherlands','Poland','Sweden','United States'];
+// ---------- tutorials ----------
+const S=(a,t,h,w,need)=>({a:Array.isArray(a)?a:[a],t,h,w,need});
+const OPEN=[S('activities','روی دکمهٔ {{Activities}} (بالا سمت چپ) کلیک کن.','دکمه در گوشهٔ بالا سمت چپ صفحه است.','با آن «نمای کلی» و نوار {{Dash}} باز می~شود.'),S('showapps','روی آیکون {{Show Applications}} (نُه نقطه) در نوار پایین بزن تا همهٔ برنامه~ها دیده شوند.','آخرین آیکون سمت راست نوار پایین.')];
+const MODES={
+syn:{t:'نصب با Synaptic',ic:'📦',ac:'#22d3ee',c1:'#67e8f9',c2:'#0891b2',sub:'روش گرافیکی کامل؛ مثال: نصب محیط برنامه~نویسی پایتون ({{IDLE}})',use:'وقتی می~خواهی روی بسته~ها و وابستگی~ها کنترل کامل داشته باشی.',steps:[...OPEN,
+ S('app:synaptic','برنامهٔ {{Synaptic Package Manager}} را پیدا و اجرا کن.','در فهرست برنامه~ها دنبال آیکون جعبهٔ بسته~بندی~شده بگرد.'),
+ S('authok','پنجرهٔ {{Authentication Required}} باز شد. رمز کاربر را بنویس و {{Authenticate}} را بزن.','رمز دلخواه را بنویس (یا «پر کردن خودکار» را بزن).','مدیریت بسته~ها نیاز به دسترسی بالا دارد.',()=>ST.pw.length>0),
+ S('syn:reload','روی {{Reload}} بزن تا فهرست بسته~ها از مخزن ({{Repository}}) به~روز شود.','نخستین آیکون نوار ابزار.','بدون Reload ممکن است بسته~های جدید یا درست پیدا نشوند.'),
+ S('syn:search','روی {{Search}} بزن.','آخرین آیکون نوار ابزار (ذره~بین).'),
+ S('syn:dosearch','در کادر {{Find}} عبارت {{idle}} را بنویس و {{Search}} را بزن.','عبارت idle را تایپ کن.','نتایج شامل idle ، idle-python3.11 ، idle3 و idlestat است.',()=>ST.q.toLowerCase().includes('idle')),
+ S('syn:row','در نتایج روی ردیف {{idle}} (IDLE for Python using Tkinter) کلیک کن تا انتخاب شود.','ردیف اول فهرست.'),
+ S('syn:pkgmenu','از نوار منوی بالا روی {{Package}} بزن.'),
+ S('syn:markinst','گزینهٔ {{Mark for Installation}} را بزن.'),
+ S('syn:markok','پنجرهٔ {{Mark additional required changes?}} بسته~های پیش~نیاز را نشان می~دهد (blt، fonts-mathjax، idle-python3.11، libjs-mathjax، libtcl8.6، libtk8.6، python3-tk). {{Mark}} را بزن.','','هر برنامه برای اجرا به برنامه~های دیگری نیاز دارد؛ این همان «وابستگی» است.'),
+ S('syn:apply','حالا روی {{Apply}} بزن تا تغییرات اعمال شوند.','سومین آیکون نوار ابزار (تیک سبز).'),
+ S('syn:applyok','خلاصهٔ تغییرات را ببین و دوباره {{Apply}} را بزن.'),
+ S('syn:done','پس از دانلود و نصب، پیام موفقیت را ببین و {{Close}} را بزن.'),
+ S('activities','برای اجرای برنامه، دوباره {{Activities}} را بزن.'),
+ S('showapps','روی {{Show Applications}} بزن.'),
+ S('app:idle','برنامهٔ {{IDLE (using Python 3.11)}} را پیدا و اجرا کن.','آیکون مار پایتون 🐍'),
+ S('idle:run','در {{IDLE}} دستور {{print("Hello World")}} را بنویس و Enter بزن.','','',()=>/print/.test(ST.idle))]},
+sw:{t:'نصب با Software',ic:'🛍️',ac:'#34d399',c1:'#6ee7b7',c2:'#059669',sub:'فروشگاه گرافیکی ساده؛ مثال: نصب بازی {{Sudoku}} از دستهٔ {{Play}}',use:'برای نصب سریع و ساده برنامه~ها و بازی~ها.',steps:[
+ S('activities','روی دکمهٔ {{Activities}} (بالا سمت چپ) کلیک کن.'),
+ S('app:software','در نوار {{Dash}} روی آیکون {{Software}} (فروشگاه) بزن.','آیکون کیف خرید.'),
+ S('sw:cat','در صفحهٔ {{Explore}} روی دستهٔ {{Play}} (بازی~ها) بزن.','دستهٔ سوم در نوار دسته~ها.'),
+ S('sw:result','بازی {{Sudoku}} را پیدا کن و روی آن کلیک کن.','معمای عددی ۹×۹.'),
+ S('sw:install','صفحهٔ برنامه باز شد. روی {{Install}} بزن.'),
+ S('authok','رمز کاربر را بنویس و {{Authenticate}} را بزن.','','',()=>ST.pw.length>0),
+ S('sw:open','پس از نصب، دکمهٔ {{Open}} ظاهر می~شود؛ آن را بزن تا بازی اجرا شود.')]},
+chrome:{t:'نصب Chrome از مرورگر',ic:'🌐',ac:'#fbbf24',c1:'#fde68a',c2:'#d97706',sub:'دانلود نسخهٔ {{Debian}} (فایل {{.deb}}) از سایت رسمی و نصب با Software Install',use:'وقتی برنامه در مخزن نیست (مثل Google Chrome).',note:'<b>نکتهٔ مهم:</b> برای دبیان حتماً نسخهٔ <b>Debian</b> یعنی فایل {{.deb}} (۶۴ بیتی) را دانلود و نصب کن؛ فایل {{.rpm}} مخصوص Fedora و openSUSE است و روی دبیان نصب نمی~شود.<br><b>مثال:</b> {{google-chrome-stable_current_amd64.deb}} ← با Software Install نصب می~شود؛ یا در ترمینال: {{sudo apt install ./google-chrome-stable_current_amd64.deb}}',steps:[
+ S('activities','روی دکمهٔ {{Activities}} کلیک کن.'),
+ S('app:firefox','مرورگر {{Firefox}} را اجرا کن.'),
+ S('ff:go','در نوار آدرس {{google.com/chrome}} را بنویس و Enter بزن.','','',()=>/google\.com\/chrome|chrome/i.test(ST.url)),
+ S('ff:dl','روی {{Download Chrome}} بزن.'),
+ S('ff:pkg','نسخهٔ دبیان را انتخاب کن: {{64 bit .deb (For Debian/Ubuntu)}}.','فایل rpm. برای دبیان نیست.','دبیان با فایل~های {{.deb}} کار می~کند؛ انتخاب نسخهٔ اشتباه نصب را ناموفق می~کند.'),
+ S('ff:accept','{{Accept and Install}} را بزن.'),
+ S('ff:save','در پنجرهٔ Firefox گزینهٔ {{Save File}} را انتخاب کن.'),
+ S('ff:saveok','{{OK}} را بزن تا دانلود شروع شود.'),
+ S('activities','دوباره {{Activities}} را بزن.'),
+ S('app:files','برنامهٔ {{Files}} را باز کن (پوشهٔ Downloads نمایش داده می~شود).'),
+ S('fm:ctx','روی فایل {{google-chrome-stable_current_amd64.deb}} راست~کلیک کن (در موبایل: لمس کن).'),
+ S('fm:ows','گزینهٔ {{Open With Software Install}} را بزن.'),
+ S('swi:install','در پنجرهٔ {{Software Install}} روی {{Install}} بزن.'),
+ S('authok','رمز کاربر را بنویس و {{Authenticate}} را بزن.','','',()=>ST.pw.length>0),
+ S('swi:launch','پس از نصب، دکمهٔ {{Launch}} ظاهر می~شود؛ آن را بزن.')]},
+fix:{t:'حل مشکل: سرور ایران',ic:'🛠️',ac:'#f472b6',c1:'#f9a8d4',c2:'#db2777',sub:'اگر برنامه پیدا یا لود نمی~شود: مخزن را روی سرور ایران بگذار',use:'وقتی در Software یا Synaptic برنامه~ها لود نمی~شوند.',fixOnly:true}};
+const REPO=(pre)=>[S('repo:dl','در پنجرهٔ {{Software & Updates}} روی {{Download from}} بزن.'),S('repo:other','گزینهٔ {{Other…}} را انتخاب کن.'),S('repo:iran','در فهرست کشورها {{Iran}} را بزن.'),S('repo:srv','یکی از سرورهای ایران را انتخاب کن.'),S(['repo:best','repo:choose'],'دو راه داری: {{Select Best Server}} (تست خودکار و انتخاب سریع~ترین) یا {{Choose Server}} (انتخاب مستقیم سرور). یکی را بزن.','هر کدام را بزنی درست است.','سرور ایران سرعت دانلود را بسیار بیشتر می~کند.'),S('repo:close','{{Close}} را بزن.')];
+MODES.fixsw={t:'حل مشکل از طریق Software',fix:1,ac:'#f472b6',steps:[S('activities','روی {{Activities}} بزن.'),S('app:software','برنامهٔ {{Software}} را باز کن؛ پیام خطا می~بینی: برنامه~ها لود نمی~شوند.'),S('sw:menu','روی منوی ☰ (بالا سمت راست پنجره) بزن.'),S('repo:open','گزینهٔ {{Software Repositories}} را بزن.'),...REPO(),S('repo:reload','پیام «اطلاعات قدیمی است» آمد؛ {{Reload}} را بزن تا فهرست دوباره دریافت شود.','','مشکل با این کار حل می~شود.')]};
+MODES.fixsyn={t:'حل مشکل از طریق Synaptic',fix:1,ac:'#f472b6',steps:[...OPEN,S('app:synaptic','{{Synaptic Package Manager}} را اجرا کن.'),S('authok','رمز را بنویس و {{Authenticate}} را بزن.','','',()=>ST.pw.length>0),S('syn:reload','{{Reload}} را بزن؛ خطای دانلود می~بینی.','','این همان مشکل است: سرور پیش~فرض از ایران در دسترس نیست.'),S('errok','پیام خطا را بخوان و {{OK}} را بزن.'),S('syn:settings','از نوار منوی بالا (سمت راست) روی {{Settings}} بزن.'),S('repo:open','گزینهٔ {{Repositories}} را بزن.'),...REPO(),S('syn:reload','حالا دوباره {{Reload}} را بزن؛ مشکل باید حل شود.','','')]};
+// ---------- state ----------
+let MODE=null,ST={},CUR=0,ZM=1,PRACTICE=false,BUSY=false;
+const cur=()=>MODES[MODE].steps[CUR];
+function fresh(m){return{ov:0,win:null,dlg:null,menu:null,pw:'',q:'',swq:'',url:'',after:null,problem:!!MODES[m].fix,fixed:false,reloaded:false,sel:null,marked:false,applied:false,swpage:'home',swsearch:false,installed:false,ffpage:'home',pkg:false,dl:false,fmsel:false,dd:false,country:null,srv:null,tested:false,prog:null,msg:null,toast:''}}
+// ---------- sim rendering ----------
+const wallpaper=`<svg class="wp" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d70a53"/><stop offset="1" stop-color="#7a0a35"/></linearGradient></defs><path d="M520 90c-95 5-150 82-132 160 18 80 108 112 175 78 62-32 78-116 28-166-43-43-120-40-150 8-28 45-6 98 40 110 40 10 78-18 78-56" fill="none" stroke="url(#dg)" stroke-width="14" stroke-linecap="round"/></svg>`;
+const DASH=[['firefox','🦊'],['fm','📁'],['software','🛍️'],['term','⌨️']];
+const APPGRID_UNUSED=[['firefox','🦊','Firefox ESR'],['fm','📁','Files'],['software','🛍️','Software'],['synaptic','📦','Synaptic Package Manager'],['term','⌨️','Terminal'],['calc','🧮','Calculator'],['settings','⚙️','Settings'],['writer','📝','Writer'],...(ST.vlc?[['vlc','🔶','VLC media player']]:[]),...(ST.gimp?[['gimp','🐶','GIMP']]:[]),...(ST.chromeIn?[['chrome','🟡','Google Chrome']]:[])];
+function topbar(){return `<div class="tbar"><b data-a="activities" class="${ST.ov?'on':''}">Activities</b>${ST.win?`<span class="appn">${APPN[ST.win]}</span>`:''}<span>${nowStr()}</span><span>🖧 🔊 🔋 ⏻ ▾</span></div>`}
+function overview(){if(!ST.ov)return '';const ag=[['firefox','🦊','Firefox ESR'],['fm','📁','Files'],['software','🛍️','Software'],['synaptic','📦','Synaptic Package Manager'],['term','⌨️','Terminal'],['calc','🧮','Calculator'],['settings','⚙️','Settings'],['writer','📝','Writer']];if(ST.idleIn)ag.push(['idle','🐍','IDLE (using Python 3.11)']);if(ST.sudokuIn)ag.push(['sudoku','🔢','Sudoku']);if(ST.chromeIn)ag.push(['chrome','🟡','Google Chrome']);
+return `<div class="ovw"><div class="sr">🔍 Type to search</div>${ST.ov==2?`<div class="agr">${ag.map(a=>`<div data-a="${a[0]=='fm'?'app:files':'app:'+a[0]}"><span>${a[1]}</span>${a[2]}</div>`).join('')}</div>`:`<div class="wsp"><i></i><i></i></div>`}<div class="dash">${DASH.map(a=>`<button data-a="${a[0]=='fm'?'app:files':'app:'+a[0]}">${a[1]}</button>`).join('')}<button data-a="showapps">⋯</button></div></div>`}
+const WN=(t,b)=>`<div class="win"><div class="wh"><span></span><b>${t}</b><span class="x">✕</span></div>${b}</div>`;
+function synaptic(){const q=ST.q.toLowerCase();let rows;
+ if(!q)rows=[['adduser','3.134','add and remove users and groups'],['apt','2.6.1','commandline package manager'],['base-files','12.4','Debian base system files'],['bash','5.2.15','GNU Bourne Again SHell'],['coreutils','9.1','GNU core utilities'],['dpkg','1.21','Debian package management system']].map(r=>`<tr data-a="x:row"><td><span class="sq i"></span></td><td>${r[0]}</td><td>${r[1]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+ else if(ST.problem&&!ST.fixed)rows=`<tr><td colspan="5" style="padding:14px;color:#555">No packages found (فهرست بسته~ها دریافت نشده است)</td></tr>`;
+ else rows=CAT.filter(c=>c[0].includes(q)).map(c=>{const mk=ST.marked&&(c[0]=='idle'||c[0]=='idle-python3.11'),ins=ST.installed&&(c[0]=='idle'||c[0]=='idle-python3.11');return `<tr data-a="${c[0]=='idle'?'syn:row':'x:row'}" class="${ST.sel==c[0]?'sel':''}"><td><span class="sq ${ins?'i':mk?'m':''}"></span></td><td>${c[0]}</td><td>${ins?c[1]:''}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`}).join('');
+ const menu=ST.menu=='pkg'?`<div class="mnu" style="left:150px"><div>Properties</div><div class="${ST.sel?'':'dis'}" data-a="syn:markinst">Mark for Installation</div><div class="dis">Mark for Reinstallation</div><div class="dis">Mark for Upgrade</div><div class="dis">Mark for Removal</div></div>`:ST.menu=='set'?`<div class="mnu" style="left:214px"><div>Preferences</div><div data-a="repo:open">Repositories</div><div>Fetch Package Download Information…</div></div>`:'';
+ const foot=ST.problem&&!ST.fixed&&ST.reloaded?'0 packages listed':(q?'103 packages listed, 2318 installed, 0 broken. ':'63504 packages listed, 2318 installed, 0 broken. ')+(ST.marked?'9 to install/upgrade, 0 to remove':'0 to install/upgrade, 0 to remove');
+ return WN('Synaptic Package Manager',`<div class="smenu"><span>File</span><span>Edit</span><span data-a="syn:pkgmenu">Package</span><span data-a="syn:settings">Settings</span><span>Help</span>${menu}</div><div class="stool"><i data-a="syn:reload">🔄<small>Reload</small></i><i data-a="x:upg">⬆️<small>Mark All Upgrades</small></i><i data-a="syn:apply" class="${ST.marked?'':'off'}">✅<small>Apply</small></i><i data-a="x:prop">ℹ️<small>Properties</small></i><i data-a="syn:search">🔍<small>Search</small></i></div><div class="sbody"><nav><div class="${q?'':'on'}">All</div><div>Sections</div><div>Status</div><div>Origin</div><div>Custom Filters</div><div class="${q?'on':''}">Search Results</div><div>Architecture</div></nav><div class="slist"><table><tr><th>S</th><th>Package</th><th>Installed Version</th><th>Latest Version</th><th>Description</th></tr>${rows}</table></div></div><div class="sfoot">${foot}</div>`)}
+function software(){const err=ST.problem&&!ST.fixed;let body;
+ const cats=['Create','Work','Play','Socialize','Learn','Develop','Use'];
+ if(err)body=`<div class="er"><div style="font-size:54px">😕</div><b>Unable to load software</b><span>برنامه~ها لود نشدند؛ اینترنت یا سرور نرم~افزار (Software Repositories) را بررسی کنید.</span></div>`;
+ else if(ST.swpage=='app')body=`<div class="app"><div class="big">🔢</div><div><h3 style="margin:0">Sudoku</h3><div style="color:#666;margin:2px 0 10px">Test your logic skills in this number grid puzzle</div>${ST.prog=='sw'?`<div class="pgb" style="--t:2.2s"><i></i></div><small>Downloading & installing…</small>`:ST.sudokuIn?`<button data-a="sw:open" style="padding:8px 26px;border-radius:8px;border:0;background:#26a269;color:#fff;cursor:pointer;font-weight:700">Open</button>`:`<button data-a="sw:install" style="padding:8px 26px;border-radius:8px;border:0;background:#3584e4;color:#fff;cursor:pointer;font-weight:700">Install</button>`}</div></div><p style="color:#555;margin-top:18px">Play the popular Japanese logic puzzle game. Fill every row, column and 3×3 box with the digits 1–9.</p>`;
+ else if(ST.swpage=='cat')body=`<h4 style="margin:0 0 8px">Play</h4><div class="tiles">${[['🔢','Sudoku','Install','sw:result'],['♟️','Chess','Installed','x:tile'],['💣','Mines','Installed','x:tile'],['🀄','Mahjongg','Install','x:tile'],['🔦','Lights Off','Installed','x:tile'],['🧩','Quadrapassel','Install','x:tile']].map(t=>`<div class="tile" data-a="${t[3]}"><div class="ai">${t[0]}</div><div><b>${t[1]}</b><small>${t[2]}</small></div></div>`).join('')}</div>`;
+ else body=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${cats.map(c=>`<span data-a="${c=='Play'?'sw:cat':'x:cat'}" style="padding:4px 14px;border-radius:16px;border:1px solid #ccc;background:#f4f4f4;cursor:pointer">${c}</span>`).join('')}</div><h4 style="margin:0 0 8px">Explore</h4><div class="tiles">${[['🌐','Firefox'],['📝','Writer'],['🎬','Videos'],['🎵','Rhythmbox'],['🖼️','Shotwell'],['📅','Calendar']].map(t=>`<div class="tile" data-a="x:tile"><div class="ai">${t[0]}</div><div><b>${t[1]}</b><small>Installed</small></div></div>`).join('')}</div>`;
+ const menu=ST.menu=='sw'?`<div class="mnu" style="right:10px;left:auto;top:40px"><div class="dis">Update Preferences</div><div data-a="repo:open">Software Repositories</div><div class="dis">About Software</div></div>`:'';
+ return WN('Software',`<div class="swh"><i data-a="x:tile">🔍</i><div class="tabs"><span class="on">Explore</span><span>Installed</span><span>Updates</span></div><i data-a="sw:menu">☰</i>${menu}</div><div class="swb">${body}</div>`)}
+function idle(){return WN('IDLE Shell 3.11.2',`<div class="smenu"><span>File</span><span>Edit</span><span>Shell</span><span>Debug</span><span>Options</span><span>Window</span><span>Help</span></div><div style="flex:1;background:#fff;padding:10px;font:13px/1.55 'Courier New',monospace;overflow:hidden"><div>Python 3.11.2 (main, Mar 13 2023, 12:18:29) [GCC 12.2.0] on linux</div><div>Type "help", "copyright", "credits" or "license()" for more information.</div><div style="color:#c0392b">&gt;&gt;&gt; ${ST.ran?'<span style="color:#222">print("Hello World")</span>':`<input data-in="idle" value="${esc(ST.idle||'')}" style="border:0;outline:0;width:70%;font:inherit;color:#222;background:transparent" placeholder="print(&quot;Hello World&quot;)">`}</div>${ST.ran?'<div style="color:#1a52c4">Hello World</div><div style="color:#c0392b">&gt;&gt;&gt; </div>':''}</div>`)}
+function firefox(){let pg;
+ if(ST.ffpage=='chrome')pg=`<div style="font-size:30px;font-weight:700;color:#1a73e8">Chrome</div><p>Get the Google Chrome browser</p><button class="gbtn" data-a="ff:dl">Download Chrome</button>`;
+ else pg=`<div style="font-size:40px">🦊</div><h2 style="margin:4px">Firefox</h2><p style="color:#666">آدرس را بالا بنویس: google.com/chrome</p>`;
+ return WN('Mozilla Firefox',`<div class="ffb"><i>◀</i><i>▶</i><i>⟳</i><input data-in="url" value="${ST.url}" placeholder="Search or enter address"><i data-a="ff:go">➜</i></div><div class="pg">${pg}</div>`)}
+function files(){const f=ST.dl?`<div class="fr ${ST.fmsel?'sel':''}" data-a="fm:ctx" title="برای انتخاب فایل کلیک کن">📦 <span>google-chrome-stable_current_amd64.deb</span><small style="margin-left:auto;color:#666">104 MB</small></div>`:'';
+ const m=ST.menu=='fm'?`<div class="mnu" style="left:190px;top:130px"><div>Open</div><div data-a="fm:ows">Open With Software Install</div><div class="dis">Copy</div><div class="dis">Move to Trash</div></div>`:'';
+ return WN('Files',`<div class="fmb"><nav><div>Recent</div><div>Home</div><div>Documents</div><div class="on">Downloads</div><div>Pictures</div><div>Trash</div></nav><div class="fm">${f||'<div style="color:#777">Folder is Empty</div>'}${m}</div></div>`)}
+function swi(){return WN('Software Install',`<div class="swb"><div class="app"><div class="big" style="background:#fff3c4">🟡</div><div><h3 style="margin:0">Google Chrome</h3><div style="color:#666;margin:2px 0 10px">Fast, secure browser · google-chrome-stable_current_amd64.deb</div>${ST.prog=='swi'?`<div class="pgb" style="--t:2.4s"><i></i></div><small>Installing…</small>`:ST.chromeIn?`<button data-a="swi:launch" style="padding:8px 26px;border-radius:8px;border:0;background:#26a269;color:#fff;cursor:pointer;font-weight:700">Launch</button>`:`<button data-a="swi:install" style="padding:8px 26px;border-radius:8px;border:0;background:#3584e4;color:#fff;cursor:pointer;font-weight:700">Install</button>`}</div></div></div>`)}
+function splash(t,ic){return `<div class="win" style="left:200px;top:120px;width:400px;height:240px;align-items:center;justify-content:center;gap:8px;background:#222;color:#fff"><div style="font-size:64px">${ic}</div><b style="font-size:20px">${t}</b><span style="color:#8f8">✔ برنامه نصب و اجرا شد</span></div>`}
+function dialog(){const d=ST.dlg;if(!d)return '';let b='';
+ if(d=='auth')b=`<h4>Authentication Required</h4><p>Authentication is required to install or remove software (user1)</p><input type="password" data-in="pw" value="${ST.pw}" placeholder="Password"><div class="bts"><button class="gb">Cancel</button><button class="gb pri" data-a="authok">Authenticate</button></div>`;
+ else if(d=='prog')b=`<h4>${ST.prog_t}</h4><div class="pgb" style="--t:${ST.prog_s}s;width:100%"><i></i></div><small>${ST.prog_x||''}</small>`;
+ else if(d=='find')b=`<h4>Find</h4><input type="text" data-in="q" value="${ST.q}" placeholder="Search"><div class="bts"><button class="gb">Cancel</button><button class="gb pri" data-a="syn:dosearch">Search</button></div>`;
+ else if(d=='deps')b=`<h4>Mark additional required changes?</h4><p>The chosen action also affects other packages. The following packages are required in order to proceed:</p><div class="lst" style="max-height:170px"><div>▾ To be installed</div><div style="padding-left:24px">blt</div><div style="padding-left:24px">fonts-mathjax</div><div style="padding-left:24px">idle-python3.11</div><div style="padding-left:24px">libjs-mathjax</div><div style="padding-left:24px">libtcl8.6</div><div style="padding-left:24px">libtk8.6</div><div style="padding-left:24px">python3-tk</div><div style="padding-left:24px">tk8.6-blt2.5</div></div><div class="bts"><button class="gb">Cancel</button><button class="gb pri" data-a="syn:markok">Mark</button></div>`;
+ else if(d=='sum')b=`<h4>Apply the following changes?</h4><p>This is your last chance to look through the list of marked changes before they are applied.</p><div class="lst"><div>▸ To be installed</div></div><small>Summary: 9 packages will be installed (idle, idle-python3.11, blt, fonts-mathjax, libjs-mathjax, libtcl8.6, libtk8.6, python3-tk, tk8.6-blt2.5). 14.3 MB will be downloaded.</small><div class="bts"><button class="gb">Cancel</button><button class="gb pri" data-a="syn:applyok">Apply</button></div>`;
+ else if(d=='done')b=`<h4>Changes applied</h4><p>Your changes have been successfully applied.</p><div class="bts"><button class="gb pri" data-a="syn:done">Close</button></div>`;
+ else if(d=='err')b=`<h4>Failed to fetch</h4><p style="color:#b00">Temporary failure resolving 'deb.debian.org' — Some index files failed to download.</p><div class="bts"><button class="gb pri" data-a="errok">OK</button></div>`;
+ else if(d=='repo'){const dd=ST.dd?`<div class="lst" style="position:absolute;width:300px;z-index:3;margin-top:2px"><div data-a="x:dd">Main server</div><div data-a="x:dd">Server for Germany</div><div data-a="repo:other">Other…</div></div>`:'';b=`<h4>Software &amp; Updates</h4><div style="display:flex;gap:6px;color:#666"><span style="border-bottom:2px solid #3584e4;color:#222">Debian Software</span><span>Other Software</span><span>Updates</span></div><label>Download from:</label><div style="position:relative"><div class="dd" data-a="repo:dl"><span>${ST.srv?ST.srv:'Main server'}</span><span>▾</span></div>${dd}</div><div class="bts"><button class="gb">Revert</button><button class="gb pri" data-a="repo:close">Close</button></div>`}
+ else if(d=='chooser'){const sub=ST.country=='Iran'?SRV.map(s=>`<div data-a="repo:srv" class="${ST.srv==s?'on':''}" style="padding-left:26px">${s}</div>`).join(''):'';b=`<h4>Choose a Download Server</h4><div class="lst" style="max-height:190px">${CTR.map(c=>`<div data-a="${c=='Iran'?'repo:iran':'x:ctr'}" class="${ST.country==c?'on':''}">▸ ${c}</div>${c=='Iran'?sub:''}`).join('')}</div><div class="bts"><button class="gb" data-a="repo:best">Select Best Server</button><button class="gb pri ${ST.srv?'':'dis'}" data-a="repo:choose">Choose Server</button></div>`}
+ else if(d=='reloadask')b=`<h4>The information about available software is out-of-date</h4><p>You need to reload the information about available software to install or upgrade from newly added or changed sources.</p><div class="bts"><button class="gb">Close</button><button class="gb pri" data-a="repo:reload">Reload</button></div>`;
+ else if(d=='ffpkg')b=`<h4>Download Chrome for Linux</h4><div class="rd" data-a="ff:pkg"><input type="radio" ${ST.pkg?'checked':''}> 64 bit .deb (For Debian/Ubuntu)</div><div class="rd" data-a="x:pkg"><input type="radio"> 64 bit .rpm (For Fedora/openSUSE)</div><div class="bts"><button class="gb">Cancel</button><button class="gb pri ${ST.pkg?'':'dis'}" data-a="ff:accept">Accept and Install</button></div>`;
+ else if(d=='ffsave')b=`<h4>You have chosen to open: google-chrome-stable_current_amd64.deb</h4><div class="rd" data-a="x:open"><input type="radio"> Open with Software Install</div><div class="rd" data-a="ff:save"><input type="radio" ${ST.saveSel?'checked':''}> Save File</div><div class="bts"><button class="gb">Cancel</button><button class="gb pri ${ST.saveSel?'':'dis'}" data-a="ff:saveok">OK</button></div>`;
+ return `<div class="dim"><div class="dlg">${b}</div></div>`}
+function sim(){let w='';if(ST.win=='syn')w=synaptic();else if(ST.win=='idle')w=idle();else if(ST.win=='sw')w=software();else if(ST.win=='ff')w=firefox();else if(ST.win=='fm')w=files();else if(ST.win=='swi')w=swi();else if(ST.win=='splash')w=splash(ST.splash[0],ST.splash[1]);
+ return `<div class="sim" id="sim">${wallpaper}${topbar()}${w}${overview()}${dialog()}</div>`}
+// ---------- engine ----------
+const KEYAC={swq:'sw:dosearch',url:'ff:go',q:'syn:dosearch',pw:'authok',idle:'idle:run'};
+function PROG(t,s,x,cb){BUSY=true;ST.dlg='prog';ST.prog_t=t;ST.prog_s=s;ST.prog_x=x;draw();setTimeout(()=>{BUSY=false;ST.dlg=null;cb();draw()},s*1000)}
+function adv(){CUR++;draw()}
+const ACT={
+ 'activities':()=>{ST.ov=ST.ov?0:1;ST.menu=null;return 1},
+ 'showapps':()=>{ST.ov=2;return 1},
+ 'app:synaptic':()=>{ST.ov=0;ST.dlg='auth';ST.after='syn';return 1},
+ 'app:software':()=>{ST.ov=0;ST.win='sw';return 1},
+ 'app:firefox':()=>{ST.ov=0;ST.win='ff';return 1},
+ 'app:files':()=>{ST.ov=0;ST.win='fm';return 1},
+ 'app:fm':()=>{ST.ov=0;ST.win='fm';return 1},
+ 'authok':()=>{ST.dlg=null;const a=ST.after;if(a=='syn'){ST.win='syn';return 1}
+   if(a=='sw'){PROG('Installing Sudoku…',2.2,'Downloading and installing',()=>{ST.sudokuIn=true;ST.prog=null;adv()});ST.prog='sw';return 0}
+   if(a=='swi'){ST.prog='swi';PROG('Installing Google Chrome…',2.4,'Downloading and installing',()=>{ST.chromeIn=true;ST.prog=null;adv()});return 0}return 1},
+ 'syn:reload':()=>{if(ST.problem&&!ST.fixed){ST.reloaded=true;PROG('Downloading Package Information',1.6,'Failed to fetch…',()=>{ST.dlg='err';adv()});return 0}
+   PROG('Downloading Package Information',1.8,'Reading package lists…',()=>{ST.reloaded=true;if(ST.problem)ST.fixed=true;adv()});return 0},
+ 'errok':()=>{ST.dlg=null;return 1},
+ 'syn:search':()=>{ST.dlg='find';return 1},
+ 'syn:dosearch':()=>{ST.dlg=null;return 1},
+ 'syn:row':()=>{ST.sel='idle';return 1},
+ 'syn:pkgmenu':()=>{ST.menu='pkg';return 1},
+ 'syn:markinst':()=>{ST.menu=null;ST.dlg='deps';return 1},
+ 'syn:markok':()=>{ST.dlg=null;ST.marked=true;return 1},
+ 'syn:apply':()=>{ST.dlg='sum';return 1},
+ 'syn:applyok':()=>{ST.dlg=null;PROG('Applying changes',3,'Downloading and installing idle-python3.11 …',()=>{ST.marked=false;ST.installed=true;ST.idleIn=true;ST.dlg='done';adv()});return 0},
+ 'syn:done':()=>{ST.dlg=null;return 1},
+ 'syn:settings':()=>{ST.menu='set';return 1},
+ 'sw:menu':()=>{ST.menu='sw';return 1},
+ 'repo:open':()=>{ST.menu=null;ST.dlg='repo';return 1},
+ 'repo:dl':()=>{ST.dd=!ST.dd;return 1},
+ 'repo:other':()=>{ST.dd=false;ST.dlg='chooser';return 1},
+ 'repo:iran':()=>{ST.country='Iran';return 1},
+ 'repo:srv':()=>{ST.srv=SRV[0];return 1},
+ 'repo:best':()=>{PROG('Testing servers…',2.4,'mirror.arvancloud.ir • 38 ms   mirrors.pardisco.co • 52 ms   repo.iut.ac.ir • 91 ms',()=>{ST.srv=SRV[0];ST.dlg='repo';adv()});return 0},
+ 'repo:choose':()=>{ST.dlg='repo';return 1},
+ 'repo:close':()=>{ST.dlg=null;if(ST.win=='sw'){ST.dlg='reloadask'}return 1},
+ 'repo:reload':()=>{PROG('Reloading software information',2,'Contacting '+(ST.srv||SRV[0]),()=>{ST.fixed=true;adv()});return 0},
+ 'sw:cat':()=>{ST.swpage='cat';return 1},
+ 'app:idle':()=>{ST.ov=0;ST.win='idle';return 1},
+ 'idle:run':()=>{ST.ran=true;return 1},
+ 'sw:searchbtn':()=>{ST.swsearch=true;return 1},
+ 'sw:dosearch':()=>{ST.swpage='search';return 1},
+ 'sw:result':()=>{ST.swpage='app';return 1},
+ 'sw:install':()=>{ST.dlg='auth';ST.after='sw';ST.pw='';return 1},
+ 'sw:open':()=>{ST.win='splash';ST.splash=['Sudoku','🔢'];return 1},
+ 'ff:go':()=>{ST.ffpage='chrome';return 1},
+ 'ff:dl':()=>{ST.dlg='ffpkg';return 1},
+ 'ff:pkg':()=>{ST.pkg=true;return 1},
+ 'ff:accept':()=>{ST.dlg='ffsave';return 1},
+ 'ff:save':()=>{ST.saveSel=true;return 1},
+ 'ff:saveok':()=>{ST.dlg=null;PROG('Downloading…',1.8,'google-chrome-stable_current_amd64.deb',()=>{ST.dl=true;adv()});return 0},
+ 'fm:ctx':()=>{ST.fmsel=true;ST.menu='fm';return 1},
+ 'fm:ows':()=>{if(!ST.fmsel)return 1;ST.menu=null;ST.win='swi';return 1},
+ 'swi:install':()=>{ST.dlg='auth';ST.after='swi';ST.pw='';return 1},
+ 'swi:launch':()=>{ST.win='splash';ST.splash=['Google Chrome','🟡'];return 1}};
+function click(e){if(BUSY)return;const t=e.target.closest('[data-a]');if(!t)return;const k=t.dataset.a,st=cur();if(!st)return;
+ if(st.a.includes(k)){if(st.need&&!st.need()){hint('ابتدا مقدار لازم را وارد کن: '+R(st.t).replace(/<[^>]+>/g,''));return}if(ACT[k]()){adv()}else draw()}
+ else if(k=='x:dd'||k=='x:ctr'||k=='x:pkg'||k=='x:open'){hint('این گزینه درست نیست. '+R(st.t).replace(/<[^>]+>/g,''))}
+ else{hint('الان نوبت این کار نیست: '+R(st.t).replace(/<[^>]+>/g,''))}}
+function hint(m){const c=$('.coach');if(c){c.classList.remove('sh');void c.offsetWidth;c.classList.add('sh')}ST.toast=m;const w=$('#hnt');if(w)w.textContent=m}
+function fit(){const sw=$('.sw'),s=$('#sim');if(!sw||!s)return;const W=innerWidth,w=sw.clientWidth;let k;if(W<700)k=.84*ZM;else k=Math.max(.6,Math.min(1.5,w/800))*ZM;s.style.transform=`scale(${k})`;const bx=sw.firstElementChild;bx.style.width=(800*k)+'px';bx.style.height=(520*k)+'px';sw.style.height=(W<700?Math.min(520*k,innerHeight*.66):520*k)+'px';sw.style.maxWidth='100%'}
+function highlight(){document.querySelectorAll('.tgt').forEach(e=>e.classList.remove('tgt'));const st=cur();if(!st||BUSY)return;let first=null;st.a.forEach(k=>{const e=$(`#sim [data-a="${k}"]`);if(e){if(!PRACTICE)e.classList.add('tgt');first=first||e}});
+ const sw=$('.sw');if(first&&sw&&(sw.scrollWidth>sw.clientWidth+4||sw.scrollHeight>sw.clientHeight+4)){const r=first.getBoundingClientRect(),q=sw.getBoundingClientRect();sw.scrollBy({left:r.left-q.left-(sw.clientWidth-r.width)/2,top:r.top-q.top-(sw.clientHeight-r.height)/2,behavior:'smooth'})}}
+function draw(){if(!MODE)return;const m=MODES[MODE],st=cur(),n=m.steps.length;
+ const keep=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.in;
+ $('#simbox').innerHTML=sim();
+ $('#pbar').style.width=(CUR/n*100)+'%';
+ $('#cstep').innerHTML=st?`<div class="pg">🐧</div><div style="flex:1"><div class="eye">STEP ${CUR+1} / ${n}</div><p>${R(st.t)}</p>${st.w?`<div class="why">💡 ${R(st.w)}</div>`:''}<div id="hnt" class="why" style="color:#fbbf24">${ST.toast||(st.h?R('راهنما: '+st.h):'')}</div><div class="ar">${st.need?`<button class="bt p" id="fill">✨ پر کردن خودکار</button>`:''}</div></div>`:`<div class="pg">🎉</div><div><b>آفرین! همهٔ مراحل را انجام دادی.</b><div class="why">${m.fix?'حالا مشکل سرور حل شده و می~توانی نرم~افزارها را با Software یا Synaptic نصب کنی.':'نرم~افزار با موفقیت نصب شد و در فهرست برنامه~ها قرار گرفت.'}</div></div>`;
+ $('#cstep').innerHTML=R($('#cstep').innerHTML);
+ $('#stl').innerHTML=m.steps.map((s,i)=>`<li class="${i<CUR?'d':i==CUR?'c':''}">${R(s.t.replace(/\{\{|\}\}/g,m=>m))}</li>`).join('');
+ const f=$('#fill');if(f)f.onclick=()=>{const k=st.a[0],map={authok:()=>ST.pw='Debian@123','ff:go':()=>ST.url='google.com/chrome','syn:dosearch':()=>ST.q='idle','idle:run':()=>ST.idle='print("Hello World")'};if(map[k]){map[k]();draw()}};
+ document.querySelectorAll('#sim [data-in]').forEach(i=>{i.oninput=e=>{ST[i.dataset.in]=i.value};i.onkeydown=e=>{if(e.key=='Enter'){const a=KEYAC[i.dataset.in],c=cur();if(c&&c.a.includes(a))click({target:{closest:()=>({dataset:{a}})}});else hint('الان نوبت این کار نیست')}}});
+ if(keep){const e=$(`#sim [data-in="${keep}"]`);if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
+ $('#fin').style.display=st?'none':'block';fit();highlight()}
+function open(m){clearInterval(CLK);MODE=m;CUR=0;ST=fresh(m);ZM=1;
+ const M=MODES[m];$('#app').innerHTML=`<div class="glass" style="--ac:${M.ac}"><div class="hd"><button class="bt k" id="back">◀ بازگشت</button><h2>${R(M.t)}</h2><button class="bt y" id="rst">↺ از اول</button><div class="pb"><i id="pbar"></i></div></div><div class="lab"><div><div class="coach" id="cstep"></div>${M.note?`<div class="nb">${R(M.note)}</div>`:''}<div class="zm"><button class="bt k" id="zo">−</button><button class="bt k" id="zi">+</button><button class="bt k" id="pr">${PRACTICE?'☑':'☐'} حالت تمرین (بدون هایلایت)</button></div><div class="sw"><div id="simbox"></div></div><div class="mtip">📱 برای دیدن بهتر شبیه~ساز، گوشی را افقی کن یا از دکمه~های + و − استفاده کن.</div></div><aside><details id="stp" ${innerWidth>700?'open':''}><summary><b>همهٔ مراحل</b></summary><ul class="steps" id="stl"></ul></details><div class="fin" id="fin" style="display:none"><b>🎉 پایان آموزش</b><div style="margin:8px 0"><button class="bt g" id="home">بازگشت به صفحهٔ اصلی</button></div></div></aside></div></div>`;
+ document.documentElement.style.setProperty('--ac',M.ac);
+ $('#back').onclick=$('#home').onclick=home;$('#rst').onclick=()=>open(m);$('#zi').onclick=()=>{ZM=Math.min(1.5,ZM+.15);fit()};$('#zo').onclick=()=>{ZM=Math.max(.6,ZM-.15);fit()};$('#pr').onclick=()=>{PRACTICE=!PRACTICE;$('#pr').textContent=(PRACTICE?'☑':'☐')+' حالت تمرین (بدون هایلایت)';highlight()};
+ $('#simbox').addEventListener('click',click);$('.mtip').innerHTML=R($('.mtip').innerHTML);$('#simbox').addEventListener('contextmenu',e=>{const t=e.target.closest('[data-a="fm:ctx"]');if(t){e.preventDefault();click(e)}});
+ draw()}
+const FIXPICK=()=>{$('#app').innerHTML=`<div class="glass" style="--ac:#f472b6"><div class="hd"><button class="bt k" id="back">◀ بازگشت</button><h2>🛠️ حل مشکل: سرور ایران</h2></div><div class="coach"><div class="pg">🐧</div><div><p>گاهی در {{Synaptic}} یا {{Software}} برنامه~ها پیدا یا لود نمی~شوند (خطای «No packages found» یا «Unable to load software»). دلیلش معمولاً این است که سرور پیش~فرض مخزن (Repository) از ایران در دسترس نیست. راه~حل: مخزن را روی <b>سرور ایران</b> بگذار.</p><p class="why">از کدام برنامه می~خواهی مشکل را حل کنی؟</p></div></div><div class="grid4" style="grid-template-columns:repeat(2,1fr)"><button class="mc" style="--ac:#34d399;--c1:#6ee7b7;--c2:#059669" id="f1"><span class="ic">🛍️</span><b>از طریق Software</b><small>منوی ☰ بالا سمت راست ← Software Repositories</small><span class="go">شروع ◀</span></button><button class="mc" style="--ac:#22d3ee;--c1:#67e8f9;--c2:#0891b2" id="f2"><span class="ic">📦</span><b>از طریق Synaptic</b><small>منوی Settings ← Repositories</small><span class="go">شروع ◀</span></button></div></div>`.replace(/~/g,'\u200c').replace(/\{\{(.*?)\}\}/g,'<bdi dir="ltr" class="en">$1</bdi>');$('#back').onclick=home;$('#f1').onclick=()=>open('fixsw');$('#f2').onclick=()=>open('fixsyn')};
+function home(){clearInterval(CLK);MODE=null;document.documentElement.style.setProperty('--ac','#22d3ee');
+ const cards=['syn','sw','chrome','fix'].map(k=>{const m=MODES[k];return `<button class="mc" data-m="${k}" style="--ac:${m.ac};--c1:${m.c1||'#f9a8d4'};--c2:${m.c2||'#db2777'}"><span class="ic">${m.ic}</span><b>${R(m.t)}</b><small>${R(m.sub)}</small><small>👈 ${R(m.use)}</small><span class="go">شروع آموزش ◀</span></button>`}).join('');
+ $('#app').innerHTML=R(`<div class="glass" style="text-align:center"><div class="eye">LINUX • DEBIAN • MODULE 02</div><h1>شبیه~ساز نصب نرم~افزار در لینوکس</h1><p class="sub">پودمان دوم کتاب نگهداری سیستم • محیط واقعی دبیان (Debian GNOME)</p><details class="cdt" style="margin-top:8px"><summary>توضیح کوتاه دربارهٔ سه روش</summary><p style="margin:6px 0 0">در لینوکس سه روش اصلی برای نصب نرم~افزار داریم: <b>Synaptic</b>، <b>Software</b> و <b>دانلود فایل {{.deb}} از مرورگر</b>. هر روش را قدم~به~قدم و تعاملی تمرین کن؛ اگر برنامه~ها پیدا نشدند، بخش «حل مشکل سرور ایران» را ببین.</p></details></div>
+<div class="pre"><div class="cb"><div class="ib">🕒</div><div class="cx"><b class="t">شرط اول: تاریخ و ساعت سیستم دقیق باشد</b><div class="dg" id="lt">--:--:--</div><small id="ld" style="color:#9fe9ff;display:block"></small><details class="cdt"><summary>توضیح</summary><p>اگر تاریخ یا ساعت اشتباه باشد، اتصال امن به مخزن~ها (گواهی~های {{HTTPS}}) برقرار نمی~شود و نصب نرم~افزار خطا می~دهد.</p><p class="tip">بررسی: {{Settings ← Date & Time}} ← گزینهٔ {{Automatic Date & Time}} را روشن کن.</p></details></div></div>
+<div class="cb"><div class="ib">🌐</div><div class="cx"><b class="t">شرط دوم: اینترنت ({{Wired}}) روشن و وصل باشد</b><div class="dg ok">● Wired Connected</div><details class="cdt"><summary>توضیح</summary><p>برنامه~ها از مخزن~ها دانلود می~شوند؛ بدون اتصال شبکه هیچ بسته~ای پیدا یا نصب نمی~شود.</p><p class="tip">بررسی: بالا سمت راست ← آیکون شبکه ← {{Wired}} باید {{Connected}} باشد.</p></details></div></div></div>
+<div class="grid4">${cards}</div><details class="glass cmp"><summary><b>مقایسهٔ سه روش</b></summary><table class="tb"><tr><th>روش</th><th>مناسب برای</th><th>مثال</th></tr><tr><td>Synaptic</td><td>کنترل کامل روی بسته~ها و وابستگی~ها</td><td>VLC</td></tr><tr><td>Software</td><td>نصب ساده برای کاربر تازه~کار</td><td>GIMP</td></tr><tr><td>مرورگر + {{.deb}}</td><td>برنامه~ای که در مخزن نیست</td><td>Google Chrome</td></tr></table></details><span class="cry">✦ طراح: بهاره حدادزاده ✦</span>`);
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{b.dataset.m=='fix'?FIXPICK():open(b.dataset.m)});
+ document.querySelectorAll('.cdt,.cmp').forEach(d=>d.open=innerWidth>700);const tick=()=>{const d=new Date(),lt=$('#lt'),ld=$('#ld');if(!lt){clearInterval(CLK);return}lt.textContent=d.toLocaleTimeString('en-GB');ld.textContent=d.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' • '+d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};clearInterval(CLK);tick();CLK=setInterval(tick,1000)}
+addEventListener('resize',fit);
+window.__sim={get ST(){return ST},get CUR(){return CUR},get BUSY(){return BUSY},MODES,open,home};
+home();
+</script></body></html>

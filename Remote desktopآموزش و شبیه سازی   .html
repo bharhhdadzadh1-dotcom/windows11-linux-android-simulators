@@ -1,0 +1,1177 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمایشگاه مجازی Remote Desktop | پایه دهم شبکه</title>
+
+<style>
+:root {
+    --ink: #202b48;
+    --pink: #ff5478;
+    --yellow: #ffd447;
+    --green: #20d6a1;
+    --blue: #438bff;
+    --purple: #a47aff;
+    --glass: rgba(255,255,255,.78);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Tahoma, Arial, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 10% 10%, #ffb8c9 0%, transparent 28%),
+        radial-gradient(ellipse at 90% 12%, #ffe68c 0%, transparent 27%),
+        radial-gradient(ellipse at 85% 80%, #a6f4d5 0%, transparent 30%),
+        radial-gradient(ellipse at 10% 85%, #b6d6ff 0%, transparent 30%),
+        linear-gradient(135deg, #fff3f5, #f1f4ff 45%, #eafff5);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+button, input { font-family: inherit; }
+button { cursor: pointer; }
+
+button:focus-visible, input:focus-visible {
+    outline: 3px solid #7a8fff;
+    outline-offset: 3px;
+}
+
+/* حباب‌های سه‌بعدی متحرک */
+.bubble {
+    position: fixed;
+    display: block;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .68;
+    filter: blur(1px);
+    box-shadow:
+        inset -12px -14px 25px rgba(40,50,100,.10),
+        inset 8px 9px 18px rgba(255,255,255,.85),
+        0 10px 35px rgba(55,70,130,.12);
+    animation: bubbleTravel 18s ease-in-out infinite alternate;
+}
+
+.bubble.one {
+    width: 110px; height: 110px;
+    left: 3%; top: 18%;
+    background: linear-gradient(135deg,#ff456d,#ffb1c2,#fff);
+    animation-duration: 17s;
+}
+.bubble.two {
+    width: 82px; height: 82px;
+    right: 4%; top: 43%;
+    background: linear-gradient(135deg,#ffcc27,#fff0a8,#fff);
+    animation-duration: 13s;
+    animation-delay: -4s;
+}
+.bubble.three {
+    width: 145px; height: 145px;
+    right: 12%; bottom: 5%;
+    background: linear-gradient(135deg,#00c98d,#9fffe0,#fff);
+    animation-duration: 21s;
+    animation-delay: -7s;
+}
+.bubble.four {
+    width: 65px; height: 65px;
+    left: 15%; bottom: 12%;
+    background: linear-gradient(135deg,#367dff,#a9d0ff,#fff);
+    animation-duration: 15s;
+    animation-delay: -3s;
+}
+.bubble.five {
+    width: 52px; height: 52px;
+    left: 45%; top: 8%;
+    background: linear-gradient(135deg,#ff6548,#ffd3a5);
+    animation-duration: 12s;
+    animation-delay: -6s;
+}
+.bubble.six {
+    width: 95px; height: 95px;
+    right: 35%; bottom: 8%;
+    background: linear-gradient(135deg,#9e70ff,#e2d2ff,#fff);
+    animation-duration: 19s;
+    animation-delay: -9s;
+}
+.bubble.seven {
+    width: 42px; height: 42px;
+    right: 15%; top: 12%;
+    background: linear-gradient(135deg,#20d6a1,#c8ffe9);
+    animation-duration: 11s;
+    animation-delay: -2s;
+}
+
+@keyframes bubbleTravel {
+    0%   { transform: translate3d(-15px,30px,0) scale(.9); }
+    25%  { transform: translate3d(40px,-25px,0) scale(1.08); }
+    50%  { transform: translate3d(-25px,-65px,0) scale(.96); }
+    75%  { transform: translate3d(35px,10px,0) scale(1.12); }
+    100% { transform: translate3d(-10px,-40px,0) scale(1); }
+}
+
+.shell {
+    position: relative;
+    z-index: 1;
+    width: min(1250px, 96%);
+    margin: 22px auto;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 22px;
+    text-align: center;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,.9);
+    border-radius: 30px;
+    background: linear-gradient(
+        125deg,
+        rgba(255,74,112,.96),
+        rgba(255,190,67,.96) 36%,
+        rgba(37,213,157,.94) 68%,
+        rgba(65,135,255,.96)
+    );
+    box-shadow:
+        0 14px 0 rgba(80,94,140,.10),
+        0 25px 45px rgba(58,74,130,.20),
+        inset 0 3px 3px rgba(255,255,255,.75);
+}
+
+.hero:before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: #ffffff30;
+    top: -150px;
+    left: -70px;
+}
+
+.hero h1 {
+    position: relative;
+    margin: 0 0 12px;
+    font-size: clamp(25px,4vw,39px);
+    text-shadow: 0 3px 0 rgba(80,40,80,.12), 0 5px 15px rgba(50,50,90,.20);
+}
+.hero p { line-height: 2; margin: 4px 0; }
+
+.pill {
+    position: relative;
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 16px;
+    border: 1px solid #fff;
+    border-radius: 50px;
+    background: rgba(255,255,255,.9);
+    color: #28334d;
+    box-shadow: 0 5px 0 rgba(80,70,100,.12);
+    font-size: 13px;
+}
+
+.glass {
+    background: linear-gradient(135deg,rgba(255,255,255,.93),rgba(255,255,255,.68));
+    border: 2px solid rgba(255,255,255,.95);
+    border-radius: 25px;
+    box-shadow:
+        0 12px 0 rgba(90,105,150,.06),
+        0 20px 40px rgba(64,83,132,.13),
+        inset 0 2px 3px rgba(255,255,255,.98);
+    backdrop-filter: blur(15px);
+}
+
+.card { padding: 22px; margin-top: 18px; }
+
+h2 { font-size: 22px; margin-top: 0; }
+h3 { font-size: 17px; }
+p, li { line-height: 2; }
+
+.small {
+    font-size: 13px;
+    color: #687691;
+    line-height: 1.9;
+}
+
+.field { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.field label { font-weight: bold; font-size: 14px; }
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    border: 1px solid #dce4f1;
+    border-radius: 12px;
+    padding: 12px;
+    background: #ffffffed;
+    color: var(--ink);
+    font-size: 15px;
+    box-shadow: inset 0 2px 3px #5365840b;
+}
+input[dir="ltr"] { text-align: left; }
+
+.btn {
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 15px;
+    padding: 12px 17px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--ink);
+    box-shadow: 0 5px 0 rgba(60,70,120,.10), 0 8px 14px rgba(60,70,120,.12);
+    transition: transform .18s, box-shadow .18s, filter .18s;
+}
+.btn:hover {
+    transform: translateY(-3px);
+    filter: saturate(1.12);
+    box-shadow: 0 8px 0 rgba(60,70,120,.10), 0 13px 22px rgba(60,70,120,.15);
+}
+.btn:active { transform: translateY(2px); }
+
+.pink { background: linear-gradient(135deg,#ff416c,#ff91aa); color: #fff; }
+.yellow { background: linear-gradient(135deg,#ffcb26,#fff0a2); color: #554000; }
+.mint { background: linear-gradient(135deg,#00bd86,#9bf2d4); color: #064c39; }
+.blue { background: linear-gradient(135deg,#337cff,#a6caff); color: #fff; }
+.purple { background: linear-gradient(135deg,#9360ff,#d6c2ff); color: #fff; }
+.white { background: linear-gradient(135deg,#fff,#edf2ff); }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.grid2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.hidden { display: none !important; }
+.view { display: none; animation: fade .25s ease; }
+.view.active { display: block; }
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.note {
+    padding: 13px 15px;
+    border-radius: 17px;
+    line-height: 2;
+    background: linear-gradient(135deg,#fff5d8,#ffedb4);
+    border: 1px solid #ffe0a0;
+    box-shadow: 0 5px 0 rgba(70,80,120,.06), 0 8px 18px rgba(70,80,120,.06);
+    margin: 13px 0;
+}
+.note.mintnote {
+    background: linear-gradient(135deg,#eafff7,#c4f8e5);
+    border-color: #a4ead0;
+}
+.note.pinknote {
+    background: linear-gradient(135deg,#fff0f4,#ffdce6);
+    border-color: #ffc2d2;
+}
+
+.status { min-height: 25px; margin: 12px 0; font-weight: bold; line-height: 1.9; font-size: 14px; }
+.ok { color: #087f5b; }
+.bad { color: #c33750; }
+.neutral { color: #586984; }
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 18px;
+    padding: 12px 15px;
+}
+.topbar strong { font-size: 14px; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.progress {
+    height: 13px;
+    background: #e4eaf7;
+    border: 2px solid #fff;
+    border-radius: 30px;
+    overflow: hidden;
+    margin: 10px 0;
+    box-shadow: inset 0 2px 4px rgba(50,65,100,.10);
+}
+.progress div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#ff456d,#ffcc32,#20d6a1,#438bff,#a47aff);
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(67,139,255,.25);
+    transition: width .3s;
+}
+.progress-caption { font-size: 12px; color: #687691; }
+
+.lab {
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 25px;
+    border: 5px solid #d6deed;
+    background: #dce7f9;
+    box-shadow: 0 18px 35px #55698720, 0 0 0 2px #fff;
+}
+
+.labbar {
+    min-height: 43px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #f9fbff;
+    background: linear-gradient(90deg,#344361,#596989);
+    font-size: 13px;
+}
+.labbar .lights { letter-spacing: 3px; color: #ffd4df; }
+
+.desktop {
+    min-height: 420px;
+    padding: 18px;
+    position: relative;
+    background:
+        radial-gradient(circle at 15% 15%,#ffb7c9 0,transparent 28%),
+        radial-gradient(circle at 85% 20%,#ffe78d 0,transparent 27%),
+        radial-gradient(circle at 80% 85%,#9af3d1 0,transparent 30%),
+        linear-gradient(135deg,#9fc5ff,#c8b9ff 50%,#ffc6d5);
+}
+
+.desktop-icons {
+    display: grid;
+    grid-template-columns: repeat(2,80px);
+    gap: 18px 10px;
+    width: max-content;
+}
+
+.deskicon {
+    border: 1px solid rgba(255,255,255,.7);
+    background: rgba(255,255,255,.43);
+    border-radius: 17px;
+    padding: 9px 5px;
+    color: #28334d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: 78px;
+    min-height: 82px;
+    font-size: 12px;
+    box-shadow: 0 5px 0 rgba(70,80,120,.08), inset 0 1px 2px rgba(255,255,255,.8);
+    backdrop-filter: blur(8px);
+    transition: .18s;
+}
+.deskicon:hover, .deskicon:focus {
+    background: rgba(255,255,255,.9);
+    border-color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(60,70,130,.15);
+}
+.deskicon .ico { font-size: 29px; filter: drop-shadow(0 3px 2px #53617b1f); }
+
+.desktop-welcome {
+    position: absolute;
+    left: 20px;
+    bottom: 18px;
+    max-width: 240px;
+    padding: 15px;
+    background: #ffffffc9;
+    border: 1px solid #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 9px 20px #53617b15;
+    line-height: 1.9;
+    font-size: 13px;
+}
+
+.taskbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px;
+    background: #f8fbffed;
+    border-top: 1px solid #fff;
+}
+.taskbar button {
+    border: 1px solid #fff;
+    background: linear-gradient(135deg,#fff,#e8efff);
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 13px;
+    box-shadow: 0 3px 0 rgba(70,80,120,.07);
+}
+.taskbar button:hover { background: #fff; }
+
+.paper-window {
+    background: #fffdfc;
+    border: 2px solid #fff;
+    border-radius: 21px;
+    overflow: hidden;
+    box-shadow:
+        0 8px 0 rgba(90,105,150,.08),
+        0 18px 38px rgba(45,61,100,.18),
+        inset 0 1px 0 #fff;
+    margin: 14px auto;
+    max-width: 720px;
+    animation: fade .2s ease;
+}
+.window-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    background: linear-gradient(90deg,#e7edff,#fff0d1,#ffe0e9);
+    border-bottom: 1px solid #e4eaf4;
+    font-weight: bold;
+    font-size: 14px;
+}
+.window-title button {
+    border: 0;
+    background: #ffffffd9;
+    border-radius: 8px;
+    padding: 5px 9px;
+}
+.window-body { padding: 17px; }
+.window-body p { margin-top: 0; }
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#fff,#f4f7ff);
+    padding: 13px;
+    margin: 10px 0;
+}
+.setting-row .symbol { font-size: 24px; }
+.setting-row .description { flex: 1; line-height: 1.8; }
+
+.switch {
+    position: relative;
+    width: 49px;
+    height: 27px;
+    border: 0;
+    border-radius: 20px;
+    background: #d5dce7;
+    flex-shrink: 0;
+    transition: .2s;
+}
+.switch:before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 4px #26344b30;
+    transition: .2s;
+}
+.switch.on { background: #20c997; }
+.switch.on:before { right: 26px; }
+
+.checkboxline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    line-height: 1.8;
+}
+.checkboxline input { width: 18px; height: 18px; accent-color: #20bd8d; }
+
+.breadcrumb {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#edf3ff,#fff0dc);
+    color: #65728b;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 13px;
+}
+
+.code {
+    display: inline-block;
+    direction: ltr;
+    text-align: left;
+    font-family: Consolas, monospace;
+    background: #26334d;
+    color: #bdf8db;
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-weight: bold;
+}
+.ltr { direction: ltr; text-align: left; }
+
+.terminal {
+    background: #192235;
+    color: #c5f7d9;
+    min-height: 190px;
+    border: 2px solid #65749a;
+    border-radius: 13px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    line-height: 1.9;
+    direction: ltr;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    box-shadow: inset 0 3px 12px rgba(0,0,0,.2), 0 6px 0 rgba(60,70,100,.08);
+}
+.terminal input {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #8ce8bd;
+    color: #fff;
+    border-radius: 0;
+    font-family: Consolas, monospace;
+    width: min(100%,300px);
+    padding: 6px;
+    outline: none;
+}
+.terminal input:focus { box-shadow: none; }
+
+.run-box {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 12px;
+    align-items: center;
+    background: linear-gradient(135deg,#f4f7fc,#fff0f4);
+    padding: 12px;
+    border-radius: 13px;
+}
+.run-symbol { font-size: 35px; text-align: center; }
+
+footer {
+    text-align: center;
+    line-height: 2;
+    color: #394967;
+    font-size: 14px;
+    padding: 25px 10px;
+    font-weight: bold;
+}
+
+@media (max-width:720px) {
+    .grid2 { grid-template-columns: 1fr; }
+    .shell { width: 94%; margin: 12px auto; }
+    .card { padding: 16px; }
+    .desktop { min-height: 430px; padding: 10px; }
+    .desktop-welcome { position: static; margin-top: 22px; }
+    .topbar { align-items: flex-start; }
+    .hero { padding: 25px 15px; }
+    .setting-row { align-items: flex-start; }
+    .setting-row .description { font-size: 13px; }
+    .run-box { grid-template-columns: 60px 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bubble { animation: none; }
+    .view, .btn { transition: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- هفت حباب رنگی متحرک -->
+<div class="bubble one"></div>
+<div class="bubble two"></div>
+<div class="bubble three"></div>
+<div class="bubble four"></div>
+<div class="bubble five"></div>
+<div class="bubble six"></div>
+<div class="bubble seven"></div>
+
+<main class="shell">
+
+<header class="hero">
+    <h1>🖥️ آزمایشگاه مجازی Remote Desktop</h1>
+    <p>از تنظیمات ویندوز تا اتصال از راه دور</p>
+    <p>ویژه هنرجویان پایه دهم رشته شبکه و نرم‌افزار</p>
+    <span class="pill">واحد یادگیری ۲ | نگهداری سیستم رایانه‌ای</span>
+</header>
+
+<section class="glass card" id="welcome">
+    <h2>🌟 به آزمایشگاه خوش آمدی!</h2>
+    <p>نام و نام خانوادگی خود را وارد کن و وارد محیط تمرین شو.</p>
+
+    <div class="grid2">
+        <div class="field">
+            <label for="studentFirst">نام</label>
+            <input id="studentFirst" type="text" placeholder="نام هنرجو">
+        </div>
+        <div class="field">
+            <label for="studentLast">نام خانوادگی</label>
+            <input id="studentLast" type="text" placeholder="نام خانوادگی هنرجو">
+        </div>
+    </div>
+
+    <div class="row">
+        <button class="btn pink" onclick="enterLab()">ورود به آزمایشگاه 🚀</button>
+    </div>
+
+    <div class="status" id="welcomeStatus"></div>
+
+    <div class="note">
+        این برنامه یک محیط آموزشی شبیه‌سازی‌شده است و تنظیمات واقعی ویندوز را تغییر نمی‌دهد.
+        برای تمرین از اطلاعات ساختگی استفاده کن.
+    </div>
+</section>
+
+<section class="glass topbar hidden" id="studentBar">
+    <strong>👩‍💻 هنرجو: <span id="studentNameLabel">--</span></strong>
+    <div class="top-actions">
+        <button class="btn white" onclick="goTo('lesson')">📘 آموزش</button>
+        <button class="btn mint" onclick="goTo('desktopView')">🖥️ دسکتاپ مجازی</button>
+        <button class="btn yellow" onclick="goTo('guestView')">🔌 تمرین مهمان</button>
+    </div>
+</section>
+
+<section class="glass card view" id="lesson">
+    <h2>📘 راهنمای آموزشی</h2>
+
+    <div class="grid2">
+        <article class="note pinknote">
+            <h3>🖥️ میزبان | Host</h3>
+            رایانه‌ای که قرار است به آن وصل شویم. میزبان باید Remote Desktop را فعال کند،
+            مجوزهای فایروال را بررسی کند و نام یا IP خود را به مهمان بدهد.
+        </article>
+        <article class="note mintnote">
+            <h3>💻 مهمان | Guest</h3>
+            رایانه‌ای که از آن اتصال را آغاز می‌کنیم. مهمان دستور mstsc را اجرا می‌کند،
+            نام یا IP میزبان را وارد می‌کند و با حساب مجاز وارد می‌شود.
+        </article>
+    </div>
+
+    <h3>مراحل کار میزبان</h3>
+    <ol>
+        <li>از Settings وارد System و سپس Remote Desktop شو.</li>
+        <li>گزینه Remote Desktop را روشن کن.</li>
+        <li>از Windows Security وارد Firewall & network protection شو.</li>
+        <li>گزینه Allow an app through firewall را باز کن و Change settings را بزن.</li>
+        <li>مجوز Remote Desktop را برای شبکه موردنیاز بررسی کن.</li>
+        <li>مطمئن شو حساب مجاز میزبان رمز عبور دارد.</li>
+        <li>نام رایانه را از صفحه Remote Desktop پیدا کن یا با دستور ipconfig آدرس IPv4 را ببین.</li>
+    </ol>
+
+    <h3>مراحل کار مهمان</h3>
+    <ol>
+        <li>کلیدهای Win + R را فشار بده.</li>
+        <li>در Run دستور <span class="code">mstsc</span> را بنویس و Enter بزن.</li>
+        <li>نام رایانه میزبان یا IP آن را وارد کن.</li>
+        <li>روی Connect بزن.</li>
+        <li>نام کاربری و رمز عبور حساب مجاز میزبان را وارد کن.</li>
+    </ol>
+
+    <div class="note">
+        <strong>پیداکردن IP:</strong>
+        در رایانه میزبان، Win + R را بزن، عبارت cmd را اجرا کن و دستور
+        <span class="code">ipconfig</span> را وارد کن. مقدار IPv4 Address کارت شبکه فعال را پیدا کن.
+        نمونه: <span class="code">192.168.1.10</span>
+    </div>
+
+    <div class="note pinknote">
+        <strong>نکته نسخه ویندوز:</strong>
+        میزبانی اتصال ورودی Remote Desktop به‌طور معمول در نسخه‌های Pro، Enterprise و Education ویندوز ۱۱
+        وجود دارد؛ Windows 11 Home معمولاً میزبان اتصال ورودی نیست. دسترسی شبکه و مجوز حساب نیز ضروری است.
+    </div>
+
+    <button class="btn mint" onclick="goTo('desktopView')">شروع تمرین روی دسکتاپ مجازی ←</button>
+</section>
+
+<section class="glass card view" id="desktopView">
+    <h2>🖥️ دسکتاپ مجازی ویندوز</h2>
+    <p>برای بازکردن هر قسمت روی آیکون آن کلیک کن. ابتدا میزبان را آماده کن.</p>
+
+    <div class="progress-caption" id="progressCaption">پیشرفت: ۰٪</div>
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <div class="lab">
+        <div class="labbar">
+            <span>🪟 Windows 11 -- محیط آموزشی</span>
+            <span class="lights">● ● ●</span>
+        </div>
+
+        <div class="desktop">
+            <div class="desktop-icons">
+                <button class="deskicon" onclick="openWindow('settings')">
+                    <span class="ico">⚙️</span><span>Settings</span>
+                </button>
+                <button class="deskicon" onclick="openWindow('security')">
+                    <span class="ico">🛡️</span><span>Windows Security</span>
+                </button>
+                <button class="deskicon" onclick="openWindow('run')">
+                    <span class="ico">⌨️</span><span>Run</span>
+                </button>
+                <button class="deskicon" onclick="openWindow('cmd')">
+                    <span class="ico">▣</span><span>Command Prompt</span>
+                </button>
+                <button class="deskicon" onclick="openWindow('guest')">
+                    <span class="ico">🔌</span><span>Remote Desktop</span>
+                </button>
+            </div>
+
+            <div class="desktop-welcome">
+                <strong>آزمایشگاه شبکه</strong><br>
+                روی آیکون‌ها کلیک کن و مراحل آماده‌سازی میزبان را انجام بده.
+            </div>
+        </div>
+
+        <div class="taskbar">
+            <button onclick="openWindow('settings')">⚙️ Settings</button>
+            <button onclick="openWindow('run')">⌨️ Run</button>
+            <button onclick="openWindow('cmd')">▣ CMD</button>
+            <button onclick="openWindow('guest')">🔌 اتصال مهمان</button>
+        </div>
+    </div>
+
+    <div id="windowArea"></div>
+
+    <div class="row">
+        <button class="btn white" onclick="goTo('lesson')">← بازگشت به آموزش</button>
+        <button class="btn yellow" onclick="goTo('guestView')">رفتن به تمرین مهمان →</button>
+    </div>
+</section>
+
+<section class="glass card view" id="guestView">
+    <h2>🔌 تمرین اتصال از رایانه مهمان</h2>
+    <p>فرض کن میزبان را آماده کرده‌ای. حالا مراحل کار مهمان را انجام بده.</p>
+
+    <div class="note">
+        در رایانه مهمان، کلیدهای Win + R را فشار بده و دستور
+        <span class="code">mstsc</span> را اجرا کن.
+    </div>
+
+    <div class="paper-window">
+        <div class="window-title">
+            <span>⌨️ شبیه‌سازی پنجره Run</span>
+            <button onclick="clearGuest()">پاک‌کردن</button>
+        </div>
+        <div class="window-body">
+            <div class="run-box">
+                <div class="run-symbol">⌨️</div>
+                <div>
+                    <p>نام برنامه را وارد کن:</p>
+                    <input id="guestRunInput" type="text" dir="ltr" placeholder="mstsc">
+                </div>
+            </div>
+            <div class="row" style="margin-top:12px">
+                <button class="btn pink" onclick="runGuestMstsc()">OK / اجرا</button>
+            </div>
+            <div class="status" id="guestRunStatus"></div>
+        </div>
+    </div>
+
+    <div id="guestConnection" class="paper-window hidden">
+        <div class="window-title">
+            <span>🖥️ Remote Desktop Connection</span>
+            <span>آزمایشگاه مجازی</span>
+        </div>
+        <div class="window-body">
+            <p>نام رایانه یا IPv4 میزبان را وارد کن.</p>
+            <div class="field">
+                <label for="guestTarget">Computer</label>
+                <input id="guestTarget" type="text" dir="ltr" placeholder="PC-LAB01 یا 192.168.1.10">
+            </div>
+            <div class="field">
+                <label for="guestUser">نام کاربری حساب میزبان</label>
+                <input id="guestUser" type="text" dir="ltr" placeholder="مثلاً student1">
+            </div>
+            <div class="field">
+                <label for="guestPassword">رمز عبور حساب میزبان</label>
+                <input id="guestPassword" type="password" dir="ltr" placeholder="رمز عبور ساختگی">
+            </div>
+            <div class="row">
+                <button class="btn mint" onclick="tryGuestConnect()">Connect</button>
+                <button class="btn white" onclick="clearGuest()">شروع دوباره</button>
+            </div>
+            <div class="status" id="guestConnectionStatus"></div>
+            <div class="note pinknote">
+                این اتصال واقعی نیست. رمز واقعی خود یا دیگران را وارد نکن؛ از اطلاعات ساختگی استفاده کن.
+            </div>
+        </div>
+    </div>
+
+    <button class="btn white" onclick="goTo('desktopView')">← بازگشت به دسکتاپ میزبان</button>
+</section>
+
+<footer>
+    طراح: بهاره حدادزاده<br>
+    هنرآموز کامپیوتر استان کرمان
+</footer>
+
+</main>
+
+<script>
+const viewIds = ["lesson", "desktopView", "guestView"];
+
+const state = {
+    name: "",
+    remoteEnabled: false,
+    firewallPrivate: false,
+    firewallPublic: false,
+    firewallEdit: false,
+    hostName: "PC-LAB01",
+    hostIP: "192.168.1.10",
+    cmdRan: false,
+    mstscRan: false
+};
+
+function enterLab() {
+    const first = document.getElementById("studentFirst").value.trim();
+    const last = document.getElementById("studentLast").value.trim();
+    const msg = document.getElementById("welcomeStatus");
+
+    if (!first || !last) {
+        msg.className = "status bad";
+        msg.textContent = "لطفاً نام و نام خانوادگی را وارد کن.";
+        return;
+    }
+
+    state.name = first + " " + last;
+    document.getElementById("studentNameLabel").textContent = state.name;
+    document.getElementById("studentBar").classList.remove("hidden");
+
+    msg.className = "status ok";
+    msg.textContent = "خوش آمدی " + first + "! آزمایشگاه آماده است.";
+    goTo("lesson");
+}
+
+function goTo(id) {
+    viewIds.forEach(v => {
+        document.getElementById(v).classList.toggle("active", v === id);
+    });
+    document.getElementById(id).scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function openWindow(which) {
+    const area = document.getElementById("windowArea");
+    area.innerHTML = "";
+
+    if (which === "settings") {
+        area.innerHTML = `
+        <div class="paper-window">
+          <div class="window-title"><span>⚙️ Settings</span><button onclick="closeWindow()">✕</button></div>
+          <div class="window-body">
+            <div class="breadcrumb">Settings ← System ← Remote Desktop</div>
+            <div class="setting-row">
+              <span class="symbol">🖥️</span>
+              <div class="description"><strong>System</strong><br>
+                <span class="small">تنظیمات سیستم و Remote Desktop</span>
+              </div>
+              <button class="btn blue" onclick="openWindow('system')">بازکردن</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    if (which === "system") {
+        area.innerHTML = `
+        <div class="paper-window">
+          <div class="window-title"><span>⚙️ Settings -- System</span><button onclick="closeWindow()">✕</button></div>
+          <div class="window-body">
+            <div class="setting-row">
+              <span class="symbol">🖥️</span>
+              <div class="description"><strong>Remote Desktop</strong><br>
+                <span class="small">اجازه اتصال از راه دور به این رایانه</span>
+              </div>
+              <button class="btn mint" onclick="openWindow('remote')">بازکردن</button>
+            </div>
+            <div class="note">مسیر: Settings → System → Remote Desktop</div>
+          </div>
+        </div>`;
+    }
+
+    if (which === "remote") {
+        area.innerHTML = `
+        <div class="paper-window">
+          <div class="window-title"><span>🖥️ Remote Desktop</span><button onclick="closeWindow()">✕</button></div>
+          <div class="window-body">
+            <div class="breadcrumb">Settings → System → Remote Desktop</div>
+            <div class="setting-row">
+              <span class="symbol">🔌</span>
+              <div class="description"><strong>Remote Desktop</strong><br>
+                <span class="small">فعال‌کردن امکان اتصال ورودی به رایانه میزبان</span>
+              </div>
+              <button id="remoteSwitch" class="switch" aria-label="روشن یا خاموش کردن Remote Desktop" onclick="toggleRemote()"></button>
+            </div>
+            <p id="remoteState" class="status neutral">وضعیت: خاموش</p>
+            <div class="note mintnote">
+              <strong>نام رایانه میزبان نمونه:</strong> <span class="code">PC-LAB01</span><br>
+              در رایانه واقعی، نام دستگاه خود را در این صفحه مشاهده می‌کنی.
+            </div>
+            <button class="btn yellow" onclick="openWindow('security')">مرحله بعد: بررسی فایروال →</button>
+          </div>
+        </div>`;
+        updateRemoteUI();
+    }
+
+    if (which === "security") {
+        area.innerHTML = `
+        <div class="paper-window">
+          <div class="window-title"><span>🛡️ Windows Security</span><button onclick="closeWindow()">✕</button></div>
+          <div class="window-body">
+            <div class="breadcrumb">Windows Security → Firewall & network protection → Allow an app through firewall</div>
+            <div class="setting-row">
+              <span class="symbol">🔥</span>
+              <div class="description"><strong>Firewall & network protection</strong><br>
+                <span class="small">بررسی مجوز برنامه‌ها در فایروال</span>
+              </div>
+              <button class="btn blue" onclick="openWindow('firewall')">بازکردن</button>
+            </div>
+            <p class="small">در رایانه واقعی ممکن است برای تغییر تنظیمات، دسترسی مدیر لازم باشد.</p>
+          </div>
+        </div>`;
+    }
+
+    if (which === "firewall") {
+        area.innerHTML = `
+        <div class="paper-window">
+          <div class="window-title"><span>🔥 Allow an app through firewall</span><button onclick="closeWindow()">✕</button></div>
+          <div class="window-body">
+            <div class="breadcrumb">Firewall & network protection → Allow an app through firewall</div>
+            <p>مجوز Remote Desktop را برای شبکه موردنیاز بررسی کن.</p>
+            <div class="row"><button class="btn yellow" onclick="enableFirewallEdit()">Change settings</button></div>
+            <div id="firewallOptions" class="${state.firewallEdit ? "" : "hidden"}">
+              <div class="setting-row">
+                <span class="symbol">🖥️</span>
+                <div class="description"><strong>Remote Desktop</strong><br>
+                  <span class="small">برنامه دسترسی از راه دور</span>
+                </div>
+              </div>
+              <label class="checkboxline"><input id="fwPrivate" type="checkbox" ${state.firewallPrivate ? "checked" : ""} onchange="updateFirewall()"> Private</label>
+              <label class="checkboxline"><input id="fwPublic" type="checkbox" ${state.firewallPublic ? "checked" : ""} onchange="updateFirewall()"> Public</label>
+              <p class="small">فقط شبکه‌های موردنیاز و مورداعتماد را مجاز کن. دسترسی در شبکه عمومی را بدون نیاز فعال نکن.</p>
+            </div>
+            <p id="firewallStatus" class="status neutral"></p>
+          </div>
+        </div>`;
+    }
+
+    if (which === "cmd") {
+        area.innerHTML = `
+        <div class="paper-window">
+          <div class="window-title"><span>▣ Command Prompt</span><button onclick="closeWindow()">✕</button></div>
+          <div class="window-body">
+            <p>برای پیدا کردن IP میزبان، دستور ipconfig را اجرا کن.</p>
+            <div class="terminal">
+C:\\Users\\Student&gt; <input id="cmdInput" type="text" placeholder="ipconfig">
+              <div class="row" style="margin-top:12px">
+                <button class="btn mint" onclick="runIpconfig()">اجرای دستور</button>
+              </div>
+              <div id="cmdOutput"></div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    if (which === "run") {
+        area.innerHTML = `
+        <div class="paper-window">
+          <div class="window-title"><span>⌨️ Run</span><button onclick="closeWindow()">✕</button></div>
+          <div class="window-body">
+            <div class="run-box">
+              <div class="run-symbol">⌨️</div>
+              <div><p>نام برنامه را وارد کن:</p>
+                <input id="runInput" type="text" dir="ltr" placeholder="mstsc یا cmd">
+              </div>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button class="btn pink" onclick="runCommand()">OK</button>
+            </div>
+            <div id="runStatus" class="status"></div>
+          </div>
+        </div>`;
+    }
+
+    if (which === "guest") {
+        goTo("guestView");
+        return;
+    }
+
+    area.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function closeWindow() {
+    document.getElementById("windowArea").innerHTML = "";
+}
+
+function enableFirewallEdit() {
+    state.firewallEdit = true;
+    openWindow("firewall");
+}
+
+function toggleRemote() {
+    state.remoteEnabled = !state.remoteEnabled;
+    updateRemoteUI();
+    updateProgress();
+}
+
+function updateRemoteUI() {
+    const sw = document.getElementById("remoteSwitch");
+    const status = document.getElementById("remoteState");
+    if (!sw || !status) return;
+
+    sw.classList.toggle("on", state.remoteEnabled);
+    status.className = "status " + (state.remoteEnabled ? "ok" : "neutral");
+    status.textContent = "وضعیت: " + (state.remoteEnabled ? "روشن است ✓" : "خاموش است");
+}
+
+function updateFirewall() {
+    const a = document.getElementById("fwPrivate");
+    const b = document.getElementById("fwPublic");
+
+    state.firewallPrivate = !!(a && a.checked);
+    state.firewallPublic = !!(b && b.checked);
+
+    const status = document.getElementById("firewallStatus");
+    if (status) {
+        status.className = "status " + (state.firewallPrivate ? "ok" : "neutral");
+        status.textContent = state.firewallPrivate
+            ? "مجوز شبکه Private در این تمرین انتخاب شده است."
+            : "برای شبکه موردنیاز، مجوز مناسب را بررسی کن.";
+    }
+    updateProgress();
+}
+
+function runIpconfig() {
+    const input = document.getElementById("cmdInput");
+    const output = document.getElementById("cmdOutput");
+    if (!input || !output) return;
+
+    if (input.value.trim().toLowerCase() !== "ipconfig") {
+        output.innerHTML = "<br>دستور این تمرین ipconfig است. دوباره تلاش کن.";
+        return;
+    }
+
+    state.cmdRan = true;
+    output.innerHTML = `
+<br><br>Windows IP Configuration<br><br>
+Ethernet adapter Ethernet:<br>
+&nbsp;&nbsp; IPv4 Address . . . . . . . . . : ${state.hostIP}<br>
+&nbsp;&nbsp; Subnet Mask . . . . . . . . . : 255.255.255.0<br>
+&nbsp;&nbsp; Default Gateway . . . . . . . : 192.168.1.1<br><br>
+<strong>IPv4 Address میزبان نمونه: ${state.hostIP}</strong>`;
+    updateProgress();
+}
+
+function runCommand() {
+    const input = document.getElementById("runInput");
+    const status = document.getElementById("runStatus");
+    if (!input || !status) return;
+
+    const cmd = input.value.trim().toLowerCase();
+
+    if (cmd === "mstsc") {
+        state.mstscRan = true;
+        status.className = "status ok";
+        status.textContent = "درست است! پنجره اتصال Remote Desktop در محیط تمرینی باز می‌شود.";
+        updateProgress();
+        setTimeout(() => goTo("guestView"), 500);
+    } else if (cmd === "cmd") {
+        status.className = "status ok";
+        status.textContent = "در ویندوز واقعی، پنجره Command Prompt باز می‌شود.";
+        setTimeout(() => openWindow("cmd"), 400);
+    } else {
+        status.className = "status bad";
+        status.textContent = "برای این تمرین، دستور mstsc یا cmd را وارد کن.";
+    }
+}
+
+function runGuestMstsc() {
+    const input = document.getElementById("guestRunInput").value.trim().toLowerCase();
+    const status = document.getElementById("guestRunStatus");
+
+    if (input !== "mstsc") {
+        status.className = "status bad";
+        status.textContent = "دستور درست mstsc است. دوباره امتحان کن.";
+        return;
+    }
+
+    state.mstscRan = true;
+    status.className = "status ok";
+    status.textContent = "آفرین! پنجره Remote Desktop Connection باز شد.";
+    document.getElementById("guestConnection").classList.remove("hidden");
+    updateProgress();
+}
+
+function tryGuestConnect() {
+    const target = document.getElementById("guestTarget").value.trim();
+    const user = document.getElementById("guestUser").value.trim();
+    const password = document.getElementById("guestPassword").value;
+    const status = document.getElementById("guestConnectionStatus");
+
+    if (!target || !user || !password) {
+        status.className = "status bad";
+        status.textContent = "نام یا IP میزبان، نام کاربری و رمز عبور را وارد کن.";
+        return;
+    }
+
+    const ipLooksValid = isIPv4(target);
+    const nameLooksValid = /^[a-zA-Z0-9-]{2,}$/.test(target);
+
+    if (!ipLooksValid && !nameLooksValid) {
+        status.className = "status bad";
+        status.textContent = "قالب نام رایانه یا IPv4 مناسب نیست. نمونه IP: 192.168.1.10";
+        return;
+    }
+
+    if (!state.remoteEnabled) {
+        status.className = "status bad";
+        status.textContent = "ابتدا به دسکتاپ میزبان برگرد و Remote Desktop را روشن کن.";
+        return;
+    }
+
+    if (!state.firewallPrivate) {
+        status.className = "status bad";
+        status.textContent = "در تمرین، مجوز Private را در صفحه فایروال بررسی کن؛ سپس دوباره تلاش کن.";
+        return;
+    }
+
+    status.className = "status ok";
+    status.textContent = "🎉 مراحل آموزشی اتصال کامل شد! این فقط موفقیت در شبیه‌سازی است؛ اتصال واقعی برقرار نشده است.";
+    updateProgress();
+}
+
+function isIPv4(ip) {
+    const p = ip.split(".");
+    return p.length === 4 &&
+        p.every(x => /^\d{1,3}$/.test(x) && Number(x) >= 0 && Number(x) <= 255);
+}
+
+function clearGuest() {
+    ["guestRunInput","guestTarget","guestUser","guestPassword"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+
+    document.getElementById("guestRunStatus").textContent = "";
+    document.getElementById("guestConnectionStatus").textContent = "";
+    document.getElementById("guestConnection").classList.add("hidden");
+}
+
+function updateProgress() {
+    const tasks = [
+        state.remoteEnabled,
+        state.firewallPrivate,
+        state.cmdRan,
+        state.mstscRan
+    ];
+
+    const done = tasks.filter(Boolean).length;
+    const percent = Math.round(done / tasks.length * 100);
+
+    const bar = document.getElementById("progressBar");
+    const caption = document.getElementById("progressCaption");
+
+    if (bar) bar.style.width = percent + "%";
+    if (caption) {
+        caption.textContent =
+            "پیشرفت تمرین میزبان و مهمان: " + percent + "٪ (" +
+            done + " از " + tasks.length + " مهارت)";
+    }
+}
+</script>
+
+</body>
+</html>

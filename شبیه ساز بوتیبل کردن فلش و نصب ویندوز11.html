@@ -1,0 +1,1647 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شبیه‌ساز تعاملی نصب واقعی ویندوز ۱۱</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+--navy:#07152e;--blue:#087cff;--cyan:#00e5ff;
+--green:#00f59b;--yellow:#ffe600;--red:#ff3158;
+--purple:#b34dff;--white:#fff;
+}
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;font-family:Vazirmatn,Tahoma,sans-serif;color:#fff;
+background:
+radial-gradient(circle at 15% 15%,#163d79 0,transparent 35%),
+radial-gradient(circle at 85% 75%,#42136f 0,transparent 35%),
+linear-gradient(135deg,#020817,#071b3b 55%,#101039);
+overflow-x:hidden;
+}
+button,input,select{font-family:inherit}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bubble{position:absolute;border-radius:50%;opacity:.38;filter:blur(1px);animation:float 16s infinite ease-in-out}
+.b1{width:130px;height:130px;background:radial-gradient(circle at 30% 30%,#fff,#00e5ff 35%,#087cff);top:8%;left:7%;animation-duration:17s}
+.b2{width:90px;height:90px;background:radial-gradient(circle at 30% 30%,#fff,#ffe600 35%,#ff7a00);top:65%;left:15%;animation-duration:13s}
+.b3{width:160px;height:160px;background:radial-gradient(circle at 30% 30%,#fff,#00ff9d 35%,#00a86b);top:40%;right:5%;animation-duration:20s}
+.b4{width:110px;height:110px;background:radial-gradient(circle at 30% 30%,#fff,#ff3158 35%,#a50035);top:12%;right:25%;animation-duration:15s}
+.b5{width:75px;height:75px;background:radial-gradient(circle at 30% 30%,#fff,#b34dff 35%,#5a00a8);bottom:5%;right:35%;animation-duration:12s}
+.b6{width:55px;height:55px;background:#00e5ff;bottom:20%;left:45%;animation-duration:10s}
+.b7{width:45px;height:45px;background:#ffe600;top:35%;left:30%;animation-duration:14s}
+@keyframes float{
+0%,100%{transform:translate(0,0) scale(1)}
+25%{transform:translate(45px,-65px) scale(1.13)}
+50%{transform:translate(-30px,-110px) scale(.9)}
+75%{transform:translate(55px,-40px) scale(1.08)}
+}
+.wrap{position:relative;z-index:1;max-width:1150px;margin:auto;padding:22px 15px 50px}
+header{text-align:center;margin:10px auto 22px}
+h1{font-size:clamp(22px,4vw,36px);font-weight:900;margin:8px 0;color:#fff;text-shadow:0 0 22px #00cfff}
+.subtitle{color:#c9eaff;font-size:14px;line-height:2}
+.designer{display:inline-block;margin-top:10px;padding:8px 18px;border-radius:30px;background:linear-gradient(100deg,#ff3158,#ff9c00,#ffe600);color:#160c20;font-weight:900;box-shadow:0 0 22px #ff9c0080}
+.panel{background:linear-gradient(145deg,#ffffff20,#ffffff08);border:1px solid #ffffff35;border-radius:24px;padding:20px;backdrop-filter:blur(18px);box-shadow:0 18px 55px #0008,inset 0 1px 0 #ffffff40}
+.hidden{display:none!important}
+.intro{max-width:800px;margin:25px auto;text-align:center}
+.intro h2{font-size:25px;color:#ffe600}
+.intro p{line-height:2;color:#e4f4ff}
+.input{
+width:100%;padding:13px 15px;border-radius:10px;border:1px solid #8bb8d9;
+background:#fff;color:#172b45;font-size:15px;outline:none;margin:7px 0;
+}
+.input:focus{border:2px solid #087cff;box-shadow:0 0 12px #087cff55}
+.btn{
+border:0;border-radius:12px;padding:12px 20px;color:#07152e;font-weight:900;
+font-size:15px;cursor:pointer;background:linear-gradient(120deg,#00e5ff,#087cff);
+box-shadow:0 5px 0 #034b9d,0 0 20px #00cfff70;transition:.2s;margin:5px;
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.16)}
+.btn.green{background:linear-gradient(120deg,#9dff00,#00f59b);box-shadow:0 5px 0 #087c54}
+.btn.red{background:linear-gradient(120deg,#ff3158,#ff8a4c);box-shadow:0 5px 0 #9d1432}
+.btn.yellow{background:linear-gradient(120deg,#fff500,#ffb300);box-shadow:0 5px 0 #a66c00}
+.btn.light{background:linear-gradient(120deg,#fff,#bdeaff);box-shadow:0 5px 0 #547e9e}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.notice{padding:12px;border-radius:12px;background:#087cff33;border:1px solid #00cfff;color:#e3f7ff;line-height:1.9;margin:12px 0}
+.error{background:#ff315833;border:1px solid #ff6684;color:#ffe2e8}
+.success{background:#00e69a22;border:1px solid #00f59b;color:#caffeb}
+.footer{text-align:center;color:#b6d8f2;font-size:12px;margin-top:22px}
+
+/* محیط شبیه‌سازی نصب ویندوز */
+.installer{
+width:min(100%,950px);min-height:590px;margin:20px auto;
+background:#f3f6fb;color:#1b2737;border-radius:13px;
+box-shadow:0 25px 65px #0009;overflow:hidden;direction:ltr;
+display:flex;flex-direction:column;
+}
+.installer-top{
+height:45px;background:#e8edf4;border-bottom:1px solid #d3dce8;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 18px;color:#26374c;font:13px Arial,sans-serif;
+}
+.winmark{display:flex;align-items:center;gap:9px;font-weight:700}
+.winlogo{display:grid;grid-template-columns:repeat(2,10px);gap:2px}
+.winlogo i{width:10px;height:10px;background:#087cff;display:block}
+.installer-body{
+flex:1;display:flex;align-items:center;justify-content:center;
+padding:35px 7%;min-height:490px;
+}
+.setup-content{width:100%;max-width:650px;text-align:left}
+.setup-content h2{font:600 26px Arial,sans-serif;color:#1a2b42;margin:0 0 14px}
+.setup-content h3{font:600 18px Arial,sans-serif;color:#1a2b42;margin:20px 0 10px}
+.setup-content p{font:14px/1.8 Arial,sans-serif;color:#43546b}
+.setup-content label{display:block;font:14px Arial,sans-serif;color:#293a50;margin:12px 0 5px}
+.setup-content .input{direction:ltr;text-align:left;border:1px solid #9aaabd;border-radius:3px;padding:11px;margin:5px 0 10px}
+.setup-content .btn{font:14px Arial,sans-serif;border-radius:3px;padding:10px 19px;box-shadow:none;margin:5px 0}
+.setup-content .primary{background:#087cff;color:#fff}
+.setup-content .secondary{background:#e4ebf4;color:#1b2737;border:1px solid #aab9ca}
+.setup-content .danger{background:#c73545;color:#fff}
+.setup-content .actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:28px}
+.setup-content .choice{
+display:block;width:100%;text-align:left;padding:14px 15px;margin:9px 0;
+border:1px solid #aab9ca;background:#fff;color:#26374c;border-radius:3px;
+cursor:pointer;font:14px Arial,sans-serif;transition:.15s;
+}
+.setup-content .choice:hover{border:2px solid #087cff;background:#edf6ff}
+.setup-content .choice.active{border:2px solid #087cff;background:#e8f3ff}
+.setup-content .radio{width:17px;height:17px;vertical-align:middle;margin-right:10px;accent-color:#087cff}
+.setup-content select{width:100%;padding:11px;background:#fff;border:1px solid #9aaabd;border-radius:3px;color:#25374b;font:14px Arial,sans-serif}
+.setup-footer{height:45px;background:#e8edf4;border-top:1px solid #d3dce8;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#64758b;font:12px Arial,sans-serif}
+.disk-list{border:1px solid #aab9ca;margin:18px 0}
+.disk-head,.disk-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:8px;padding:12px 10px;font:13px Arial,sans-serif;align-items:center}
+.disk-head{background:#e2eaf3;font-weight:700}
+.disk-row{background:#fff;border-top:1px solid #d6dfeb;cursor:pointer}
+.disk-row.active{outline:2px solid #087cff;background:#edf6ff}
+.disk-row span{overflow-wrap:anywhere}
+.progress-track{height:8px;background:#d9e1eb;margin:18px 0;border-radius:8px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:#087cff;transition:width .2s}
+.spinner{width:38px;height:38px;border:4px solid #dbe4ef;border-top-color:#087cff;border-radius:50%;animation:spin 1s linear infinite;margin:20px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boot-screen{background:#000;color:#fff;min-height:490px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;width:100%}
+.boot-logo{display:grid;grid-template-columns:repeat(2,35px);gap:5px;transform:perspective(120px) rotateY(-8deg);margin-bottom:28px}
+.boot-logo i{width:35px;height:35px;background:#087cff}
+.desktop{
+width:100%;min-height:490px;position:relative;overflow:hidden;
+background:linear-gradient(135deg,#087cff,#172c72 60%,#271c64);
+display:flex;align-items:center;justify-content:center;
+}
+.desktop::before{
+content:"";position:absolute;width:390px;height:390px;border-radius:50%;
+background:radial-gradient(circle at 40% 40%,#fff8,#4bd7ff66 35%,#087cff00 70%);
+filter:blur(3px);
+}
+.desktop-card{position:relative;background:#ffffffdc;color:#172b45;padding:25px;border-radius:15px;text-align:center;max-width:340px;box-shadow:0 15px 45px #0005}
+.desktop-card h2{color:#087cff}
+
+/* مراحل فلش بوتیبل و BIOS/UEFI */
+.usb-stage{width:100%;max-width:700px;text-align:center;color:#1b2737}
+.usb-stage h2{font:700 25px Arial;color:#1a2b42}
+.usb-stage p{font:14px/1.9 Arial,sans-serif;color:#43546b}
+.usb-visual{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin:22px auto}
+.usb-drive{
+width:105px;height:175px;border-radius:18px 18px 12px 12px;
+background:linear-gradient(110deg,#087cff,#00d9ff 55%,#0751a9);
+box-shadow:inset 5px 0 12px #ffffff55,0 12px 25px #0003;
+position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;
+}
+.usb-drive:before{content:"";position:absolute;top:-22px;width:42px;height:28px;background:linear-gradient(90deg,#aab5c1,#fff,#82909e);border-radius:5px 5px 0 0}
+.usb-drive:after{content:"";position:absolute;top:-15px;width:18px;height:14px;background:#52616e;border-radius:2px}
+.usb-label{position:absolute;bottom:15px;font:11px Arial,sans-serif;color:#fff}
+.iso-card{background:#fff;border:1px solid #c6d4e3;border-radius:12px;padding:17px;min-width:180px;box-shadow:0 5px 16px #233b5818}
+.iso-icon{font-size:40px}
+.iso-card b{display:block;color:#087cff;margin:7px 0}
+.iso-card small{color:#64758b}
+.stage-note{background:#e8f3ff;border:1px solid #a6d2ff;border-radius:9px;padding:12px;margin:15px 0;color:#294968;font:14px/1.9 Arial,sans-serif;text-align:left}
+.rufus-window{background:#f7f9fc;border:1px solid #b9c7d6;border-radius:8px;overflow:hidden;text-align:left;color:#26374c;box-shadow:0 8px 22px #233b5820}
+.rufus-title{background:#e6edf5;padding:11px 15px;font:bold 14px Arial;display:flex;justify-content:space-between}
+.rufus-body{padding:18px}
+.rufus-row{display:grid;grid-template-columns:160px 1fr;align-items:center;gap:12px;margin:12px 0}
+.rufus-row label{font:13px Arial;color:#344b63}
+.rufus-row select,.rufus-row input{width:100%;padding:10px;border:1px solid #aab9ca;border-radius:4px;background:#fff;color:#26374c;font:13px Arial}
+.rufus-file{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rufus-file span{font:12px Arial;color:#087cff;overflow-wrap:anywhere}
+.rufus-check{display:flex;gap:9px;align-items:center;font:13px Arial;color:#344b63;margin:10px 0}
+.rufus-check input{width:17px;height:17px;accent-color:#087cff}
+.rufus-progress{height:13px;background:#dce4ed;border-radius:10px;overflow:hidden;margin:15px 0}
+.rufus-progress div{height:100%;width:0;background:linear-gradient(90deg,#087cff,#00dca0);transition:width .2s}
+.bios-screen{
+width:100%;max-width:720px;background:#101820;color:#d7f3ff;
+border:5px solid #657585;box-shadow:0 0 0 2px #172b3c,0 15px 35px #0005;
+font:14px/1.8 Consolas,monospace;text-align:left;
+}
+.bios-title{background:#174b70;color:#fff;padding:12px 16px;font-weight:bold;display:flex;justify-content:space-between;flex-wrap:wrap}
+.bios-tabs{display:flex;gap:5px;flex-wrap:wrap;background:#243644;padding:8px}
+.bios-tabs span{padding:5px 12px;color:#b6d8e8}
+.bios-tabs .selected{background:#087cff;color:white}
+.bios-content{padding:17px;min-height:260px}
+.bios-line{padding:7px 10px;border-bottom:1px solid #314454}
+.bios-line.selected{background:#087cff;color:#fff;outline:1px solid #72c8ff}
+.bios-option{width:100%;display:flex;justify-content:space-between;gap:12px;padding:12px;margin:7px 0;border:1px solid #506a7c;background:#1a2b38;color:#e2f5ff;text-align:left;cursor:pointer;font:14px Consolas,monospace}
+.bios-option:hover{background:#244b68;border-color:#00e5ff}
+.bios-option.active{background:#075c9f;border:2px solid #00e5ff}
+.bios-help{background:#243644;padding:10px 15px;color:#b9d9e8;font-size:12px}
+
+@media(max-width:600px){
+.wrap{padding:12px 8px 35px}
+.panel{padding:13px}
+.installer{min-height:560px}
+.installer-body{padding:24px 17px;min-height:490px}
+.setup-content h2{font-size:22px}
+.disk-head,.disk-row{grid-template-columns:1.3fr 1fr 1fr;font-size:11px}
+.disk-head span:last-child,.disk-row span:last-child{display:none}
+.bios-screen{font-size:11px}
+.bios-option{font-size:11px}
+.rufus-row{grid-template-columns:1fr;gap:5px}
+.rufus-body{padding:12px}
+}
+
+/* اصلاح جهت نوشتار فارسی و انگلیسی در مراحل Rufus و BIOS */
+
+/* بخش توضیحات فارسی */
+.usb-stage{
+    direction:rtl;
+}
+
+.usb-stage h2,
+.usb-stage p{
+    direction:rtl;
+    unicode-bidi:plaintext;
+}
+
+/* توضیحات آموزشی فارسی */
+.stage-note{
+    direction:rtl;
+    unicode-bidi:plaintext;
+    text-align:right;
+    line-height:2;
+}
+
+/* پنجره Rufus همچنان مانند نرم‌افزار اصلی چپ‌چین می‌ماند */
+.rufus-window{
+    direction:ltr;
+    text-align:left;
+}
+
+/* عنوان‌های ترکیبی فارسی و انگلیسی در Rufus */
+.rufus-row label{
+    direction:rtl;
+    unicode-bidi:plaintext;
+    text-align:right;
+}
+
+/* نام فایل ISO و عبارت‌های انگلیسی */
+.rufus-file span{
+    direction:ltr;
+    unicode-bidi:isolate;
+    text-align:left;
+}
+
+/* وضعیت و پیام‌های Rufus */
+#rufusStatus,
+#rufusPercent{
+    direction:rtl;
+    unicode-bidi:plaintext;
+    text-align:center;
+}
+
+/* محیط BIOS و UEFI با چینش استاندارد انگلیسی */
+.bios-screen{
+    direction:ltr;
+    text-align:left;
+}
+
+/* توضیحات فارسی بیرون از صفحه BIOS */
+.bios-screen + .stage-note{
+    direction:rtl;
+    text-align:right;
+    unicode-bidi:plaintext;
+}
+
+/* جدا نگه داشتن عبارت‌های انگلیسی از متن فارسی */
+.usb-stage b,
+.usb-stage strong{
+    unicode-bidi:isolate;
+}
+
+/* جلوگیری از به‌هم‌ریختگی کلیدها و عبارت‌های فنی */
+.bios-option,
+.bios-line,
+.bios-tabs,
+.bios-title,
+.bios-help{
+    direction:ltr;
+    unicode-bidi:isolate;
+    text-align:left;
+}
+
+/* صفحه بوت */
+.boot-screen{
+    direction:ltr;
+    unicode-bidi:isolate;
+}
+
+/* متن فارسی داخل صفحه بوت */
+.boot-screen p{
+    direction:rtl;
+    unicode-bidi:plaintext;
+    text-align:center;
+}
+
+/* نمایش صحیح عبارت‌های انگلیسی در توضیحات فارسی */
+.usb-stage .stage-note b{
+    unicode-bidi:isolate;
+/* اصلاح کامل جهت نوشتار نکته آموزشی */
+.stage-note {
+    direction: rtl !important;
+    text-align: right !important;
+    unicode-bidi: plaintext;
+    line-height: 2.2;
+    text-align-last: right;
+}
+
+/* جدا نگه داشتن کلمات انگلیسی در متن فارسی */
+.stage-note b,
+.stage-note strong,
+.stage-note code {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+}
+
+/* اصلاح نمایش عبارت‌های انگلیسی داخل نکته آموزشی */
+.stage-note .en,
+.stage-note [dir="ltr"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+}
+</style>
+</head>
+
+<body>
+<div class="bg">
+ <div class="bubble b1"></div><div class="bubble b2"></div>
+ <div class="bubble b3"></div><div class="bubble b4"></div>
+ <div class="bubble b5"></div><div class="bubble b6"></div>
+ <div class="bubble b7"></div>
+</div>
+
+<div class="wrap">
+<header>
+ <h1>شبیه‌ساز نصب ویندوز ۱۱ روی سیستم واقعی</h1>
+ <div class="subtitle">پودمان اول کتاب نگهداری سیستم‌های رایانه‌ای ـ پایه دهم شبکه و نرم‌افزار</div>
+</header>
+
+<section id="intro" class="panel intro">
+ <div style="font-size:58px">💻✨</div>
+ <h2>به آزمایشگاه نصب ویندوز ۱۱ خوش آمدی!</h2>
+ <div class="designer">طراح: بهاره حدادزاده</div>
+ <p>هنرجوی عزیز، در این تمرین قرار است نصب ویندوز ۱۱ را در محیطی شبیه به صفحه واقعی نصب ویندوز تجربه کنی. ابتدا با نرم‌افزار Rufus فلش بوتیبل می‌سازی، سپس فلش را به سیستم متصل می‌کنی، وارد BIOS/UEFI می‌شوی و اولویت بوت را روی USB قرار می‌دهی. در ادامه مراحل نصب ویندوز را انجام خواهی داد.</p>
+ <p>نام و نام خانوادگی خودت را وارد کن:</p>
+ <input id="studentName" class="input" placeholder="نام و نام خانوادگی">
+ <button class="btn green" onclick="startSimulation()">شروع نصب ویندوز ۱۱ 🚀</button>
+ <div id="introMsg"></div>
+</section>
+
+<section id="simulation" class="hidden">
+ <div class="installer">
+  <div class="installer-top">
+   <div class="winmark">
+    <span class="winlogo"><i></i><i></i><i></i><i></i></span>
+    <span>Windows Setup</span>
+   </div>
+   <span>Windows 11</span>
+  </div>
+  <div id="setupScreen" class="installer-body"></div>
+  <div class="setup-footer">
+   <span id="setupFooterText">Windows 11 Setup</span>
+   <span>● &nbsp; فارسی</span>
+  </div>
+ </div>
+
+ <div class="row" style="justify-content:center">
+  <button class="btn light" onclick="restartSimulation()">شروع مجدد تمرین</button>
+  <button class="btn red" onclick="backToIntro()">خروج از شبیه‌ساز</button>
+ </div>
+</section>
+
+<div class="footer">این محیط یک شبیه‌ساز آموزشی است و هیچ تغییری روی فلش، دیسک، BIOS یا سیستم‌عامل واقعی رایانه ایجاد نمی‌کند.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+let student="";
+let page="usb";
+let selectedDisk=0;
+let selectedBootDevice="";
+let usbConnected=false;
+let usbReady=false;
+let isoSelected=false;
+let rufusStarted=false;
+let rufusCompleted=false;
+let rufusProgress=0;
+let rufusTimer=null;
+let installTimer=null;
+let installPercent=0;
+
+let partitions=[
+ {name:"Drive 0 Partition 1",size:100,type:"System",status:"System"},
+ {name:"Drive 0 Partition 2",size:16,type:"MSR",status:"Reserved"},
+ {name:"Drive 0 Unallocated Space",size:102264,type:"Primary",status:"Unallocated"}
+];
+
+let setupData={
+ language:"English (United States)",
+ time:"English (United States)",
+ keyboard:"US",
+ edition:"Windows 11 Pro",
+ region:"Iran",
+ account:"",
+ password:"",
+ pin:""
+};
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function startSimulation(){
+ student=$("studentName").value.trim();
+
+ if(student.length<3){
+  $("introMsg").innerHTML='<div class="notice error">لطفاً نام و نام خانوادگی را کامل وارد کن.</div>';
+  return;
+ }
+
+ $("intro").classList.add("hidden");
+ $("simulation").classList.remove("hidden");
+
+ page="usb";
+ render();
+}
+
+function backToIntro(){
+ stopTimer();
+ $("simulation").classList.add("hidden");
+ $("intro").classList.remove("hidden");
+}
+
+function restartSimulation(){
+ stopTimer();
+
+ page="usb";
+ selectedDisk=0;
+ selectedBootDevice="";
+ usbConnected=false;
+ usbReady=false;
+ isoSelected=false;
+ rufusStarted=false;
+ rufusCompleted=false;
+ rufusProgress=0;
+
+ partitions=[
+  {name:"Drive 0 Partition 1",size:100,type:"System",status:"System"},
+  {name:"Drive 0 Partition 2",size:16,type:"MSR",status:"Reserved"},
+  {name:"Drive 0 Unallocated Space",size:102264,type:"Primary",status:"Unallocated"}
+ ];
+
+ setupData={
+  language:"English (United States)",
+  time:"English (United States)",
+  keyboard:"US",
+  edition:"Windows 11 Pro",
+  region:"Iran",
+  account:"",
+  password:"",
+  pin:""
+ };
+
+ render();
+}
+
+function stopTimer(){
+ if(installTimer){clearInterval(installTimer);installTimer=null}
+ if(rufusTimer){clearInterval(rufusTimer);rufusTimer=null}
+}
+
+function footer(t){
+ $("setupFooterText").textContent=t;
+}
+
+/* اصلاح‌شده: اضافه‌شدن تمام مراحل جاافتاده به switch */
+
+function render(){
+ const root=$("setupScreen");
+
+ switch(page){
+  case "usb":renderUSB(root);break;
+  case "connect":renderConnect(root);break;
+  case "bios":renderBIOS(root);break;
+  case "biosBoot":renderBIOSBoot(root);break;
+  case "biosSave":renderBIOSSave(root);break;
+  case "boot":renderBoot(root);break;
+  case "language":renderLanguage(root);break;
+  case "install":renderInstall(root);break;
+  case "key":renderKey(root);break;
+  case "edition":renderEdition(root);break;
+  case "license":renderLicense(root);break;
+  case "type":renderType(root);break;
+  case "disk":renderDisk(root);break;
+  case "installing":renderInstalling(root);break;
+  case "restart":renderRestart(root);break;
+  case "region":renderRegion(root);break;
+  case "keyboard":renderKeyboard(root);break;
+  case "secondKeyboard":renderSecondKeyboard(root);break;
+  case "network":renderNetwork(root);break;
+  case "account":renderAccount(root);break;
+  case "password":renderPassword(root);break;
+  case "privacy":renderPrivacy(root);break;
+  case "finish":renderFinish(root);break;
+  case "desktop":renderDesktop(root);break;
+  default:
+   root.innerHTML='<div class="notice error">مرحله مورد نظر پیدا نشد.</div>';
+ }
+}
+
+function setPage(p){
+ stopTimer();
+ page=p;
+ render();
+}
+
+/* مرحله اول: شبیه‌سازی کامل ساخت فلش بوتیبل با Rufus */
+
+function renderUSB(root){
+ footer("Rufus - Create bootable USB");
+
+ root.innerHTML=`
+ <div class="usb-stage">
+  <h2>Step 1 ـ ساخت فلش بوتیبل با Rufus</h2>
+  <p>هنرجوی عزیز، قبل از نصب ویندوز باید فایل ISO را با نرم‌افزاری مانند Rufus روی فلش USB بنویسی. تنظیمات را با دقت انجام بده.</p>
+
+  <div class="usb-visual">
+   <div class="iso-card">
+    <div class="iso-icon">💿</div>
+    <b>Windows 11 ISO</b>
+    <small>فایل تصویر نصب ویندوز</small>
+   </div>
+   <div style="font-size:35px;color:#087cff">➜</div>
+   <div class="usb-drive">
+    <span>💾</span>
+    <div class="usb-label">USB DRIVE</div>
+   </div>
+  </div>
+
+  <div class="rufus-window">
+   <div class="rufus-title">
+    <span>Rufus 4.x - Bootable USB Creator</span>
+    <span>-- □ ×</span>
+   </div>
+
+   <div class="rufus-body">
+    <div class="rufus-row">
+     <label>Device / دستگاه USB</label>
+     <select id="rufusDevice">
+      <option value="">انتخاب فلش USB</option>
+      <option value="8">USB Flash Drive (8 GB)</option>
+      <option value="16">USB Flash Drive (16 GB)</option>
+      <option value="32">USB Flash Drive (32 GB)</option>
+      <option value="64">USB Flash Drive (64 GB)</option>
+     </select>
+    </div>
+
+    <div class="rufus-row">
+     <label>Boot selection</label>
+     <div class="rufus-file">
+      <span id="isoName">هنوز فایل ISO انتخاب نشده است.</span>
+      <button class="btn primary" style="font-size:12px;padding:8px 12px" onclick="selectISO()">انتخاب فایل ISO</button>
+     </div>
+    </div>
+
+    <div class="rufus-row">
+     <label>Image option</label>
+     <select id="rufusImage">
+      <option value="standard">Standard Windows installation</option>
+      <option value="windows">Windows To Go</option>
+     </select>
+    </div>
+
+    <div class="rufus-row">
+     <label>Partition scheme</label>
+     <select id="rufusPartition">
+      <option value="GPT">GPT</option>
+      <option value="MBR">MBR</option>
+     </select>
+    </div>
+
+    <div class="rufus-row">
+     <label>Target system</label>
+     <select id="rufusTarget">
+      <option value="UEFI">UEFI (non CSM)</option>
+      <option value="BIOS">BIOS (or UEFI-CSM)</option>
+     </select>
+    </div>
+
+    <div class="rufus-row">
+     <label>File system</label>
+     <select id="rufusFileSystem">
+      <option value="NTFS">NTFS</option>
+      <option value="FAT32">FAT32</option>
+     </select>
+    </div>
+
+    <div class="rufus-row">
+     <label>Volume label</label>
+     <input id="rufusLabel" value="WIN11_INSTALL" maxlength="20">
+    </div>
+
+    <div class="notice" style="color:#294968;background:#e8f3ff;border-color:#a6d2ff;font:13px/1.9 Arial">
+     <b>نکته آموزشی:</b> برای نصب استاندارد ویندوز ۱۱ روی سیستم‌های جدید، معمولاً GPT و UEFI انتخاب می‌شوند. فایل‌سیستم NTFS در این شبیه‌ساز انتخاب شده است. در برخی شرایط Rufus برای بوت UEFI از سازوکار UEFI:NTFS استفاده می‌کند.
+    </div>
+
+    <div id="rufusStatus" style="font:13px Arial;color:#344b63;margin-top:12px">
+     وضعیت: منتظر انتخاب فلش و فایل ISO
+    </div>
+
+    <div class="rufus-progress"><div id="rufusBar"></div></div>
+    <div id="rufusPercent" style="font:12px Arial;color:#087cff;text-align:center">0%</div>
+
+    <div class="actions" style="justify-content:space-between">
+     <button class="btn secondary" onclick="resetRufus()">پاک کردن تنظیمات</button>
+     <button id="rufusStartBtn" class="btn primary" onclick="startRufus()">START - شروع ساخت فلش</button>
+    </div>
+   </div>
+  </div>
+
+  <div id="rufusMessage"></div>
+
+  <div class="stage-note">
+   <b>مراحل کار:</b><br>
+   ۱. فلش USB را انتخاب کن.<br>
+   ۲. فایل ISO ویندوز ۱۱ را انتخاب کن.<br>
+   ۳. طرح پارتیشن GPT و سیستم مقصد UEFI را تنظیم کن.<br>
+   ۴. فایل‌سیستم و برچسب فلش را بررسی کن.<br>
+   ۵. روی START کلیک کن و هشدار پاک شدن اطلاعات فلش را تأیید کن.
+  </div>
+
+  ${rufusCompleted?`
+   <div class="notice success">فلش بوتیبل با موفقیت آماده شد. اکنون می‌توانی آن را به رایانه متصل کنی.</div>
+   <div class="actions" style="justify-content:center">
+    <button class="btn green" onclick="setPage('connect')">ادامه: اتصال فلش به رایانه 🔌</button>
+   </div>`:""}
+ </div>`;
+
+ if(rufusCompleted){
+  $("rufusDevice").disabled=true;
+  $("rufusStartBtn").disabled=true;
+ }
+}
+
+function selectISO(){
+ if(rufusStarted)return;
+
+ isoSelected=true;
+ $("isoName").textContent="Win11_24H2_x64.iso  (نمونه آموزشی)";
+ $("isoName").style.color="#008b58";
+
+ showRufusMessage("فایل ISO نمونه ویندوز ۱۱ انتخاب شد.","success");
+}
+
+function resetRufus(){
+ stopTimer();
+
+ isoSelected=false;
+ rufusStarted=false;
+ rufusCompleted=false;
+ rufusProgress=0;
+
+ renderUSB($("setupScreen"));
+}
+
+function showRufusMessage(msg,type="info"){
+ const box=$("rufusMessage");
+ if(box)box.innerHTML=`<div class="notice ${type}">${msg}</div>`;
+}
+
+function startRufus(){
+ if(rufusStarted||rufusCompleted)return;
+
+ const device=$("rufusDevice").value;
+ const partition=$("rufusPartition").value;
+ const target=$("rufusTarget").value;
+ const fileSystem=$("rufusFileSystem").value;
+ const image=$("rufusImage").value;
+
+ if(!device){
+  showRufusMessage("ابتدا فلش USB مورد نظر را از فهرست Device انتخاب کن.","error");
+  return;
+ }
+
+ if(!isoSelected){
+  showRufusMessage("ابتدا فایل ISO ویندوز ۱۱ را انتخاب کن.","error");
+  return;
+ }
+
+ if(Number(device)<8){
+  showRufusMessage("ظرفیت فلش برای این تمرین مناسب نیست.","error");
+  return;
+ }
+
+ if(partition!=="GPT"||target!=="UEFI"){
+  showRufusMessage("برای نصب استاندارد ویندوز ۱۱ روی سیستم جدید، GPT و UEFI را انتخاب کن.","error");
+  return;
+ }
+
+ if(image!=="standard"){
+  showRufusMessage("برای نصب معمول ویندوز روی رایانه، گزینه Standard Windows installation را انتخاب کن.","error");
+  return;
+ }
+
+ if(!confirm("توجه: تمام اطلاعات فلش USB انتخاب‌شده پاک خواهد شد. آیا برای ساخت فلش بوتیبل ادامه می‌دهی؟"))return;
+
+ rufusStarted=true;
+
+ $("rufusDevice").disabled=true;
+ $("rufusImage").disabled=true;
+ $("rufusPartition").disabled=true;
+ $("rufusTarget").disabled=true;
+ $("rufusFileSystem").disabled=true;
+ $("rufusLabel").disabled=true;
+ $("rufusStartBtn").disabled=true;
+
+ $("rufusStatus").textContent="در حال پاک‌سازی فلش و نوشتن فایل‌های نصب ویندوز...";
+
+ rufusTimer=setInterval(()=>{
+  rufusProgress+=2;
+
+  const bar=$("rufusBar");
+  const percent=$("rufusPercent");
+
+  if(bar)bar.style.width=rufusProgress+"%";
+  if(percent)percent.textContent=rufusProgress+"%";
+
+  if(rufusProgress>=100){
+   stopTimer();
+
+   rufusCompleted=true;
+   usbReady=true;
+
+   $("rufusStatus").textContent="READY - ساخت فلش بوتیبل با موفقیت پایان یافت.";
+   showRufusMessage("عملیات با موفقیت انجام شد. فلش اکنون Bootable است.","success");
+
+   renderUSB($("setupScreen"));
+  }
+ },100);
+}
+
+/* مرحله دوم: اتصال فلش به رایانه */
+
+function renderConnect(root){
+ footer("Connect USB device");
+
+ root.innerHTML=`
+ <div class="usb-stage">
+  <h2>Step 2 ـ اتصال فلش بوتیبل به رایانه</h2>
+  <p>فلش بوتیبل آماده شده است. حالا باید آن را به یکی از درگاه‌های USB رایانه متصل کنی.</p>
+
+  <div class="usb-visual">
+   <div style="font-size:100px">🖥️</div>
+   <div style="font-size:35px;color:#087cff">⬅</div>
+   <div class="usb-drive">
+    <span>💾</span>
+    <div class="usb-label">BOOTABLE USB</div>
+   </div>
+  </div>
+
+  <div class="stage-note">
+   <b>نکته:</b> بهتر است هنگام نصب، فلش مستقیماً به درگاه USB رایانه متصل باشد. پس از اتصال، باید رایانه را راه‌اندازی مجدد کنی و وارد تنظیمات BIOS/UEFI شوی.
+  </div>
+
+  <div class="notice ${usbConnected?"success":""}">
+   ${usbConnected?"✔ فلش بوتیبل به رایانه متصل شده است.":"وضعیت: فلش هنوز به رایانه متصل نشده است."}
+  </div>
+
+  <div class="actions" style="justify-content:center">
+   <button class="btn secondary" onclick="setPage('usb')">بازگشت به Rufus</button>
+
+   ${usbConnected
+    ? `<button class="btn primary" onclick="setPage('bios')">ورود به BIOS / UEFI</button>`
+    : `<button class="btn green" onclick="connectUSB()">اتصال فلش به درگاه USB 🔌</button>`
+   }
+  </div>
+ </div>`;
+}
+
+function connectUSB(){
+ if(!usbReady){
+  alert("ابتدا باید ساخت فلش بوتیبل را در Rufus با موفقیت به پایان برسانی.");
+  setPage("usb");
+  return;
+ }
+
+ usbConnected=true;
+ renderConnect($("setupScreen"));
+}
+
+/* مرحله سوم: ورود به BIOS و انتخاب اولویت بوت */
+
+function renderBIOS(root){
+ footer("BIOS / UEFI Boot Menu");
+
+ if(!usbConnected){
+  setPage("connect");
+  return;
+ }
+
+ root.innerHTML=`
+ <div class="usb-stage">
+  <h2>Step 3 ـ ورود به BIOS / UEFI</h2>
+  <p>پس از اتصال فلش، رایانه را روشن یا راه‌اندازی مجدد کن. هنگام روشن شدن سیستم، کلید مخصوص ورود به BIOS را چند بار فشار بده.</p>
+
+  <div class="stage-note">
+   <b>کلیدهای رایج ورود به BIOS:</b><br>
+   F2 ،F10 ،F12 ،Delete یا Esc<br>
+   کلید دقیق به سازنده و مدل مادربرد یا لپ‌تاپ بستگی دارد. در این تمرین، یکی از کلیدهای رایج را انتخاب کن.
+  </div>
+
+  <div class="bios-screen">
+   <div class="bios-title"><span>PC STARTUP</span><span>BIOS ACCESS</span></div>
+
+   <div class="bios-content">
+    <div style="color:#ffe600;font-size:16px;margin-bottom:15px">Press the setup key to enter BIOS</div>
+    <div style="color:#b9d9e8;margin-bottom:12px">Select a key to enter firmware setup:</div>
+
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+     ${["F2","DEL","F10","ESC"].map(k=>`
+      <button class="bios-option" style="width:auto;min-width:75px;justify-content:center" onclick="enterBIOS('${k}')">${k}</button>
+     `).join("")}
+    </div>
+
+    <div id="biosEntryMsg" style="margin-top:15px;color:#ffe600">Waiting for keyboard input...</div>
+   </div>
+
+   <div class="bios-help">F2 / DEL / F10 / ESC : BIOS Setup</div>
+  </div>
+
+  <div class="stage-note">
+   <b>وظیفه هنرجو:</b> یکی از کلیدهای ورود به BIOS را انتخاب کن. پس از ورود، به بخش Boot برو و اولویت بوت را تغییر بده.
+  </div>
+
+  <div class="actions" style="justify-content:center">
+   <button class="btn secondary" onclick="setPage('connect')">بازگشت</button>
+  </div>
+ </div>`;
+}
+
+function enterBIOS(key){
+ const msg=$("biosEntryMsg");
+
+ if(msg){
+  msg.innerHTML=`<span style="color:#00f59b">کلید ${key} دریافت شد. ورود به تنظیمات BIOS...</span>`;
+ }
+
+ setTimeout(()=>setPage("biosBoot"),500);
+}
+
+function renderBIOSBoot(root){
+ footer("BIOS Setup - Boot Priority");
+
+ root.innerHTML=`
+ <div class="usb-stage">
+  <h2>Step 4 ـ انتخاب USB در Boot Priority</h2>
+  <p>اکنون وارد محیط BIOS/UEFI شده‌ای. از قسمت Boot، گزینه اولویت بوت را پیدا کن و فلش USB را در جایگاه اول قرار بده.</p>
+
+  <div class="bios-screen">
+   <div class="bios-title">
+    <span>UEFI BIOS Utility</span>
+    <span>Advanced Mode</span>
+   </div>
+
+   <div class="bios-tabs">
+    <span>Main</span><span>Advanced</span><span class="selected">Boot</span><span>Security</span><span>Save & Exit</span>
+   </div>
+
+   <div class="bios-content">
+    <div style="color:#ffe600;margin-bottom:12px">Boot Configuration / Boot Priority</div>
+    <div class="bios-line">Boot Option #1</div>
+    <div class="bios-line" style="color:#9fc8dc">Select the first boot device:</div>
+
+    <button class="bios-option ${selectedBootDevice==="USB"?"active":""}" onclick="chooseBootDevice('USB')">
+     <span>UEFI: USB Flash Drive</span><span>${selectedBootDevice==="USB"?"✓ SELECTED":"Select"}</span>
+    </button>
+
+    <button class="bios-option ${selectedBootDevice==="DVD"?"active":""}" onclick="chooseBootDevice('DVD')">
+     <span>UEFI: DVD-ROM Drive</span><span>${selectedBootDevice==="DVD"?"✓ SELECTED":"Select"}</span>
+    </button>
+
+    <button class="bios-option ${selectedBootDevice==="SSD"?"active":""}" onclick="chooseBootDevice('SSD')">
+     <span>Windows Boot Manager (SSD)</span><span>${selectedBootDevice==="SSD"?"✓ SELECTED":"Select"}</span>
+    </button>
+
+    <div style="margin-top:14px;color:#a9c8d8;font-size:12px">
+     Boot Option #1 :
+     ${selectedBootDevice==="USB"?"UEFI: USB Flash Drive":selectedBootDevice==="DVD"?"UEFI: DVD-ROM Drive":selectedBootDevice==="SSD"?"Windows Boot Manager":"Not selected"}
+    </div>
+   </div>
+
+   <div class="bios-help">↑↓ Select Item &nbsp; Enter: Select &nbsp; F10: Save & Exit</div>
+  </div>
+
+  <div class="stage-note">
+   <b>وظیفه هنرجو:</b> گزینه UEFI: USB Flash Drive را انتخاب کن. این گزینه باعث می‌شود سیستم از فلش بوتیبل راه‌اندازی شود. گزینه Windows Boot Manager برای اجرای ویندوز نصب‌شده روی SSD است.
+  </div>
+
+  <div id="biosMsg"></div>
+
+  <div class="actions" style="justify-content:center">
+   <button class="btn secondary" onclick="setPage('bios')">بازگشت</button>
+   <button class="btn primary" onclick="saveBootChoice()">ذخیره تنظیمات و خروج (F10)</button>
+  </div>
+ </div>`;
+}
+
+function chooseBootDevice(device){
+ selectedBootDevice=device;
+ renderBIOSBoot($("setupScreen"));
+}
+
+function saveBootChoice(){
+ if(!selectedBootDevice){
+  biosNotice("ابتدا یکی از دستگاه‌های بوت را انتخاب کن.","error");
+  return;
+ }
+
+ if(selectedBootDevice==="SSD"){
+  biosNotice("Windows Boot Manager ویندوز نصب‌شده روی SSD را اجرا می‌کند. برای شروع نصب تازه باید فلش USB را انتخاب کنی.","error");
+  return;
+ }
+
+ if(selectedBootDevice==="DVD"){
+  biosNotice("در این تمرین فایل نصب روی فلش بوتیبل قرار دارد. برای ادامه، UEFI: USB Flash Drive را انتخاب کن.","error");
+  return;
+ }
+
+ setPage("biosSave");
+}
+
+function biosNotice(message,type="info"){
+ const box=$("setupScreen").querySelector("#biosMsg");
+ if(box)box.innerHTML=`<div class="notice ${type}">${message}</div>`;
+}
+
+/* مرحله پنجم: ذخیره تنظیمات BIOS با F10 */
+
+function renderBIOSSave(root){
+ footer("Save BIOS configuration");
+
+ root.innerHTML=`
+ <div class="usb-stage">
+  <h2>Step 5 ـ ذخیره تنظیمات و خروج از BIOS</h2>
+
+  <div class="bios-screen">
+   <div class="bios-title"><span>UEFI BIOS Utility</span><span>Save & Exit</span></div>
+
+   <div class="bios-content">
+    <div style="font-size:18px;color:#ffe600;margin:15px 0">Save configuration and reset?</div>
+    <div class="bios-line">Boot Option #1: UEFI: USB Flash Drive</div>
+    <div class="bios-line">Boot Option #2: Windows Boot Manager (SSD)</div>
+    <div style="margin:20px 0;color:#b9d9e8">Press F10 to save changes and exit.</div>
+
+    <div style="display:flex;gap:12px;justify-content:center">
+     <button class="bios-option" style="width:auto;min-width:90px;justify-content:center" onclick="confirmBIOSExit()">Yes</button>
+     <button class="bios-option" style="width:auto;min-width:90px;justify-content:center" onclick="setPage('biosBoot')">No</button>
+    </div>
+   </div>
+
+   <div class="bios-help">F10: Save & Exit</div>
+  </div>
+
+  <div class="stage-note">
+   پس از ذخیره تنظیمات، سیستم راه‌اندازی مجدد می‌شود و چون USB در اولویت اول قرار گرفته است، رایانه از فلش بوت خواهد شد.
+  </div>
+
+  <div class="actions" style="justify-content:center">
+   <button class="btn secondary" onclick="setPage('biosBoot')">بازگشت به Boot</button>
+   <button class="btn green" onclick="confirmBIOSExit()">تأیید ذخیره و خروج (F10)</button>
+  </div>
+ </div>`;
+}
+
+function confirmBIOSExit(){
+ if(selectedBootDevice!=="USB"){
+  alert("ابتدا UEFI: USB Flash Drive را در اولویت اول قرار بده.");
+  setPage("biosBoot");
+  return;
+ }
+
+ setPage("boot");
+}
+
+/* بوت شدن از روی فلش و ورود به نصب */
+
+function renderBoot(root){
+ footer("Booting from installation media");
+
+ root.innerHTML=`
+ <div class="boot-screen">
+  <div class="boot-logo"><i></i><i></i><i></i><i></i></div>
+  <p>Press any key to boot from USB...</p>
+  <p style="font-size:13px;color:#00e5ff">UEFI: USB Flash Drive</p>
+  <button class="btn primary" onclick="setPage('language')">شروع بوت از فلش و ورود به نصب</button>
+  <p style="font-size:12px;color:#aaa;margin-top:25px">Windows 11 Installation Media</p>
+ </div>`;
+}
+
+function renderLanguage(root){
+ footer("Windows Setup");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Windows 11 Setup</h2>
+  <p>برای شروع نصب ویندوز، زبان و تنظیمات منطقه‌ای را انتخاب کن.</p>
+
+  <label>Language to install</label>
+  <select id="lang">
+   <option>English (United States)</option>
+   <option>English (United Kingdom)</option>
+   <option>فارسی</option>
+  </select>
+
+  <label>Time and currency format</label>
+  <select id="time">
+   <option>English (United States)</option>
+   <option>Persian (Iran)</option>
+   <option>English (United Kingdom)</option>
+  </select>
+
+  <label>Keyboard or input method</label>
+  <select id="keyboard">
+   <option>US</option>
+   <option>Persian</option>
+   <option>United Kingdom</option>
+  </select>
+
+  <div class="actions"><button class="btn primary" onclick="saveLanguage()">Next</button></div>
+ </div>`;
+}
+
+function saveLanguage(){
+ setupData.language=$("lang").value;
+ setupData.time=$("time").value;
+ setupData.keyboard=$("keyboard").value;
+ setPage("install");
+}
+
+function renderInstall(root){
+ footer("Windows Setup");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Windows 11 Setup</h2>
+  <p>تنظیمات زبان انتخاب شده‌اند. برای شروع نصب ویندوز، روی Install now کلیک کن.</p>
+
+  <div style="text-align:center;margin:35px 0">
+   <div style="font-size:65px;color:#087cff">⊞</div>
+   <h3>Install Windows 11</h3>
+   <p>Install Windows 11 on your PC.</p>
+   <button class="btn primary" onclick="setPage('key')">Install now</button>
+  </div>
+
+  <div class="actions"><button class="btn secondary" onclick="showRepair()">Repair your computer</button></div>
+ </div>`;
+}
+
+function showRepair(){
+ alert("در این تمرین روی نصب تازه ویندوز تمرکز می‌کنیم. گزینه Repair برای تعمیر ویندوز نصب‌شده است.");
+}
+
+function renderKey(root){
+ footer("Product Key");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Activate Windows</h2>
+  <p>برای فعال‌سازی ویندوز می‌توانی کلید محصول را وارد کنی. در این تمرین، نصب را بدون وارد کردن کلید ادامه می‌دهیم.</p>
+
+  <label>Product key</label>
+  <input class="input" id="productKey" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX">
+
+  <p>اگر کلید محصول نداری، گزینه I don't have a product key را انتخاب کن.</p>
+
+  <div class="actions">
+   <button class="btn secondary" onclick="setPage('edition')">I don't have a product key</button>
+   <button class="btn primary" onclick="validateKey()">Next</button>
+  </div>
+ </div>`;
+}
+
+function validateKey(){
+ const k=$("productKey").value.trim();
+
+ if(!k){
+  notice("برای ادامه بدون کلید، گزینه I don't have a product key را انتخاب کن.");
+  return;
+ }
+
+ if(!/^[A-Z0-9]{5}(-[A-Z0-9]{5}){4}$/i.test(k)){
+  notice("قالب کلید محصول صحیح نیست. از قالب پنج گروه پنج‌کاراکتری استفاده کن.");
+  return;
+ }
+
+ notice("در محیط واقعی اعتبار کلید باید توسط سرور مایکروسافت بررسی شود. برای ادامه تمرین، نسخه ویندوز را انتخاب کن.","info");
+ setTimeout(()=>setPage("edition"),900);
+}
+
+function renderEdition(root){
+ footer("Select operating system");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Select the operating system you want to install</h2>
+  <p>نسخه مورد نظر ویندوز را انتخاب کن.</p>
+
+  ${["Windows 11 Home","Windows 11 Pro","Windows 11 Education"].map((v,i)=>`
+   <button class="choice ${setupData.edition===v?"active":""}" onclick="chooseEdition('${v}',this)">
+    <input class="radio" type="radio" name="edition" ${setupData.edition===v?"checked":""}>
+    <b>${v}</b><br><small>Windows 11</small>
+   </button>`).join("")}
+
+  <div class="actions"><button class="btn primary" onclick="confirmEdition()">Next</button></div>
+ </div>`;
+}
+
+function chooseEdition(v,el){
+ setupData.edition=v;
+
+ document.querySelectorAll(".choice").forEach(x=>x.classList.remove("active"));
+
+ el.classList.add("active");
+ el.querySelector("input").checked=true;
+}
+
+function confirmEdition(){
+ if(!setupData.edition){
+  notice("یک نسخه از ویندوز را انتخاب کن.");
+  return;
+ }
+
+ setPage("license");
+}
+
+function renderLicense(root){
+ footer("License terms");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Applicable notices and license terms</h2>
+  <p>لطفاً شرایط مجوز نرم‌افزار را مطالعه کن. برای ادامه نصب باید با شرایط مجوز موافقت کنی.</p>
+
+  <div style="height:210px;overflow:auto;background:#fff;border:1px solid #b7c4d4;padding:15px;color:#43546b;font:13px/1.8 Arial">
+   <b>Microsoft Software License Terms</b>
+   <p>These license terms are an agreement between Microsoft Corporation and you. Please read them carefully.</p>
+   <p>Windows software is licensed, not sold. This agreement describes your rights to use the software.</p>
+   <p>By selecting the acceptance option, you agree to the terms of this license.</p>
+  </div>
+
+  <label><input type="checkbox" id="acceptLicense"> I accept the license terms</label>
+
+  <div class="actions">
+   <button class="btn secondary" onclick="setPage('edition')">Back</button>
+   <button class="btn primary" onclick="acceptLicense()">Next</button>
+  </div>
+ </div>`;
+}
+
+function acceptLicense(){
+ if(!$("acceptLicense").checked){
+  notice("برای ادامه نصب باید گزینه پذیرش مجوز را فعال کنی.");
+  return;
+ }
+
+ setPage("type");
+}
+
+function renderType(root){
+ footer("Select installation type");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Which type of installation do you want?</h2>
+  <p>نوع نصب را انتخاب کن. برای نصب تازه ویندوز روی دیسک مجازی، گزینه Custom را انتخاب کن.</p>
+
+  <button class="choice" onclick="setPage('disk')">
+   <b>Custom: Install Windows only (advanced)</b>
+   <p>نصب تازه ویندوز و انتخاب محل نصب</p>
+  </button>
+
+  <button class="choice" onclick="upgradeInfo()">
+   <b>Upgrade: Install Windows and keep files, settings, and applications</b>
+   <p>ارتقای ویندوز قبلی با حفظ اطلاعات و برنامه‌ها</p>
+  </button>
+
+  <div class="actions"><button class="btn secondary" onclick="setPage('license')">Back</button></div>
+ </div>`;
+}
+
+function upgradeInfo(){
+ notice("گزینه Upgrade برای زمانی است که از داخل ویندوز قبلی، فرایند ارتقا را اجرا می‌کنی. برای این تمرین نصب تازه را انتخاب کن.");
+}
+
+function renderDisk(root){
+ footer("Select disk and partition");
+
+ const rows=partitions.map((p,i)=>`
+  <div class="disk-row ${selectedDisk===i?"active":""}" onclick="selectDisk(${i})">
+   <span>${esc(p.name)}</span>
+   <span>${p.size} MB</span>
+   <span>${esc(p.type)}</span>
+   <span>${esc(p.status)}</span>
+  </div>`).join("");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Where do you want to install Windows?</h2>
+  <p>دیسک یا پارتیشن مورد نظر برای نصب ویندوز را انتخاب کن. برای این تمرین، فضای تخصیص‌نیافته را انتخاب کن یا یک پارتیشن جدید بساز.</p>
+
+  <div class="disk-list">
+   <div class="disk-head">
+    <span>Name</span><span>Total size</span><span>Type</span><span>Status</span>
+   </div>
+   ${rows}
+  </div>
+
+  <div class="row">
+   <button class="btn secondary" onclick="createPartition()">New</button>
+   <button class="btn secondary" onclick="formatPartition()">Format</button>
+   <button class="btn secondary" onclick="deletePartition()">Delete</button>
+   <button class="btn secondary" onclick="refreshDisk()">Refresh</button>
+  </div>
+
+  <div id="diskMsg"></div>
+
+  <div class="actions">
+   <button class="btn secondary" onclick="setPage('type')">Back</button>
+   <button class="btn primary" onclick="installFromDisk()">Next</button>
+  </div>
+ </div>`;
+}
+
+function selectDisk(i){
+ selectedDisk=i;
+ renderDisk($("setupScreen"));
+}
+
+function diskNotice(t,type="info"){
+ $("diskMsg").innerHTML=`<div class="notice ${type}">${t}</div>`;
+}
+
+function createPartition(){
+ const p=partitions[selectedDisk];
+
+ if(!p||p.status!=="Unallocated"){
+  diskNotice("برای ساخت پارتیشن جدید ابتدا فضای Unallocated را انتخاب کن.","error");
+  return;
+ }
+
+ const size=prompt("ظرفیت پارتیشن جدید را بر حسب MB وارد کن (حداکثر فضای موجود: "+p.size+")","80000");
+
+ if(size===null)return;
+
+ const n=Number(size);
+
+ if(!Number.isInteger(n)||n<10000||n>p.size){
+  diskNotice("ظرفیت واردشده معتبر نیست. مقدار باید حداقل 10000 مگابایت و کمتر یا مساوی فضای آزاد باشد.","error");
+  return;
+ }
+
+ const remaining=p.size-n;
+ const newIndex=selectedDisk;
+
+ partitions.splice(selectedDisk,1,
+  {name:"Drive 0 Partition "+(partitions.length+1),size:n,type:"Primary",status:"Primary"},
+  ...(remaining>0?[{name:"Drive 0 Unallocated Space",size:remaining,type:"Primary",status:"Unallocated"}]:[])
+ );
+
+ selectedDisk=newIndex;
+
+ renderDisk($("setupScreen"));
+ diskNotice("پارتیشن جدید ایجاد شد. برای نصب ویندوز، پارتیشن اصلی را انتخاب کن.","success");
+}
+
+function formatPartition(){
+ const p=partitions[selectedDisk];
+
+ if(!p||p.status==="Unallocated"){
+  diskNotice("ابتدا یک پارتیشن موجود را انتخاب کن. فضای تخصیص‌نیافته قابل قالب‌بندی نیست.","error");
+  return;
+ }
+
+ if(!confirm("قالب‌بندی این پارتیشن تمام اطلاعات آن را پاک می‌کند. ادامه می‌دهی؟"))return;
+
+ p.status="Formatted";
+ p.type="Primary";
+
+ renderDisk($("setupScreen"));
+ diskNotice("پارتیشن انتخاب‌شده قالب‌بندی شد.","success");
+}
+
+function deletePartition(){
+ const p=partitions[selectedDisk];
+
+ if(!p||p.status==="Unallocated"){
+  diskNotice("ابتدا یک پارتیشن قابل حذف را انتخاب کن.","error");
+  return;
+ }
+
+ if(p.status==="System"||p.status==="Reserved"){
+  diskNotice("در این تمرین پارتیشن‌های سیستمی و رزرو شده حذف نمی‌شوند.","error");
+  return;
+ }
+
+ if(!confirm("با حذف پارتیشن، اطلاعات آن از بین می‌رود. ادامه می‌دهی؟"))return;
+
+ partitions.splice(selectedDisk,1);
+
+ const freeIndex=partitions.findIndex(x=>x.status==="Unallocated");
+
+ if(freeIndex>=0){
+  partitions[freeIndex].size+=p.size;
+ }else{
+  partitions.push({name:"Drive 0 Unallocated Space",size:p.size,type:"Primary",status:"Unallocated"});
+ }
+
+ selectedDisk=partitions.findIndex(x=>x.status==="Unallocated");
+
+ renderDisk($("setupScreen"));
+ diskNotice("پارتیشن حذف شد و فضای آن به فضای تخصیص‌نیافته اضافه شد.","success");
+}
+
+function refreshDisk(){
+ renderDisk($("setupScreen"));
+ diskNotice("فهرست دیسک‌ها به‌روزرسانی شد.","success");
+}
+
+function installFromDisk(){
+ const p=partitions[selectedDisk];
+
+ if(!p||p.status==="Unallocated"||p.size<40000){
+  diskNotice("برای نصب، یک پارتیشن اصلی با ظرفیت مناسب انتخاب کن. فضای تخصیص‌نیافته محل نصب مستقیم در این تمرین نیست.","error");
+  return;
+ }
+
+ if(p.type!=="Primary"){
+  diskNotice("برای نصب ویندوز، پارتیشن Primary را انتخاب کن.","error");
+  return;
+ }
+
+ if(!confirm("ویندوز روی پارتیشن انتخاب‌شده نصب خواهد شد. ادامه می‌دهی؟"))return;
+
+ setPage("installing");
+ startInstallProgress();
+}
+
+function renderInstalling(root){
+ footer("Installing Windows");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Installing Windows 11</h2>
+  <p>در حال نصب فایل‌های ویندوز هستیم. این فرایند ممکن است چند دقیقه طول بکشد.</p>
+
+  <h3>Installing Windows files</h3>
+
+  <div class="progress-track">
+   <div id="installProgress" class="progress-fill"></div>
+  </div>
+
+  <p id="progressText">0% complete</p>
+  <div class="spinner"></div>
+  <p>Do not turn off your PC.</p>
+ </div>`;
+}
+
+function startInstallProgress(){
+ stopTimer();
+ installPercent=0;
+
+ installTimer=setInterval(()=>{
+  installPercent+=2;
+
+  const bar=$("installProgress");
+  const txt=$("progressText");
+
+  if(bar)bar.style.width=installPercent+"%";
+  if(txt)txt.textContent=installPercent+"% complete";
+
+  if(installPercent>=100){
+   stopTimer();
+   setTimeout(()=>setPage("restart"),600);
+  }
+ },180);
+}
+
+function renderRestart(root){
+ footer("Restarting");
+
+ root.innerHTML=`
+ <div class="boot-screen">
+  <div class="boot-logo"><i></i><i></i><i></i><i></i></div>
+  <div class="spinner"></div>
+  <p>Getting ready</p>
+  <p style="font-size:12px;color:#aaa">Your PC will restart several times.</p>
+  <button class="btn primary" onclick="setPage('region')">ادامه پس از راه‌اندازی مجدد</button>
+ </div>`;
+}
+
+function renderRegion(root){
+ footer("Out of Box Experience");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Is this the right country or region?</h2>
+  <p>کشور یا منطقه خود را انتخاب کن.</p>
+
+  <select id="region">
+   <option value="Iran">Iran</option>
+   <option value="Germany">Germany</option>
+   <option value="United States">United States</option>
+   <option value="United Kingdom">United Kingdom</option>
+  </select>
+
+  <div class="actions"><button class="btn primary" onclick="saveRegion()">Yes</button></div>
+ </div>`;
+}
+
+function saveRegion(){
+ setupData.region=$("region").value;
+ setPage("keyboard");
+}
+
+function renderKeyboard(root){
+ footer("Keyboard layout");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Is this the right keyboard layout or input method?</h2>
+  <p>چیدمان صفحه‌کلید را انتخاب کن.</p>
+
+  <select id="keyboardLayout">
+   <option value="US">US</option>
+   <option value="Persian">Persian</option>
+   <option value="United Kingdom">United Kingdom</option>
+  </select>
+
+  <div class="actions"><button class="btn primary" onclick="saveKeyboard()">Yes</button></div>
+ </div>`;
+}
+
+function saveKeyboard(){
+ setupData.keyboard=$("keyboardLayout").value;
+ setPage("secondKeyboard");
+}
+
+function renderSecondKeyboard(root){
+ footer("Additional keyboard layout");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Want to add a second keyboard layout?</h2>
+  <p>در صورت نیاز می‌توانی صفحه‌کلید دوم اضافه کنی.</p>
+
+  <button class="choice" onclick="setPage('network')">Skip ـ رد کردن</button>
+  <button class="choice" onclick="addKeyboard()">Add layout</button>
+ </div>`;
+}
+
+function addKeyboard(){
+ notice("در این تمرین چیدمان دوم به‌صورت آموزشی در نظر گرفته شد.","success");
+ setTimeout(()=>setPage("network"),700);
+}
+
+function renderNetwork(root){
+ footer("Network connection");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Let's connect you to a network</h2>
+  <p>برای ادامه تنظیمات اولیه، اتصال شبکه را انتخاب کن. این صفحه یک شبیه‌سازی آموزشی است و به شبکه واقعی متصل نمی‌شود.</p>
+
+  <button class="choice" onclick="networkChoice('Ethernet')">Ethernet ـ اتصال کابلی</button>
+  <button class="choice" onclick="networkChoice('Wi-Fi')">Wi-Fi ـ اتصال بی‌سیم</button>
+  <button class="choice" onclick="networkChoice('Skip')">I don't have internet ـ ادامه بدون اینترنت</button>
+ </div>`;
+}
+
+/* اصلاح‌شده: استفاده از Template Literal برای جلوگیری از خطای کوتیشن */
+
+function networkChoice(v){
+ if(v==="Skip"){
+  setPage("account");
+  return;
+ }
+
+ notice("اتصال "+v+" در محیط واقعی به سخت‌افزار و شبکه نیاز دارد. برای ادامه شبیه‌سازی، دکمه زیر را انتخاب کن.","info");
+
+ $("setupScreen").querySelector(".setup-content").insertAdjacentHTML(
+  "beforeend",
+  `<div class="actions"><button class="btn primary" onclick="setPage('account')">Continue</button></div>`
+ );
+}
+
+function renderAccount(root){
+ footer("Create an account");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Who's going to use this device?</h2>
+  <p>نامی را برای حساب کاربری ویندوز وارد کن.</p>
+
+  <label>Who is going to use this device?</label>
+  <input class="input" id="accountName" placeholder="Enter your name">
+
+  <div class="actions"><button class="btn primary" onclick="saveAccount()">Next</button></div>
+ </div>`;
+}
+
+function saveAccount(){
+ const n=$("accountName").value.trim();
+
+ if(n.length<2){
+  notice("لطفاً یک نام کاربری معتبر وارد کن.","error");
+  return;
+ }
+
+ setupData.account=n;
+ setPage("password");
+}
+
+function renderPassword(root){
+ footer("Create a password");
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Create a memorable password</h2>
+  <p>برای حساب کاربری خود یک گذرواژه وارد کن. در صورت تمایل می‌توانی این قسمت را خالی بگذاری.</p>
+
+  <label>Password</label>
+  <input class="input" type="password" id="pass1" placeholder="Create a password">
+
+  <label>Confirm password</label>
+  <input class="input" type="password" id="pass2" placeholder="Re-enter password">
+
+  <div class="actions">
+   <button class="btn secondary" onclick="skipPassword()">Skip</button>
+   <button class="btn primary" onclick="savePassword()">Next</button>
+  </div>
+ </div>`;
+}
+
+function skipPassword(){
+ setupData.password="";
+ setPage("privacy");
+}
+
+function savePassword(){
+ const a=$("pass1").value;
+ const b=$("pass2").value;
+
+ if(a.length<6){
+  notice("گذرواژه باید حداقل ۶ نویسه داشته باشد یا گزینه Skip را انتخاب کن.","error");
+  return;
+ }
+
+ if(a!==b){
+  notice("دو گذرواژه با یکدیگر مطابقت ندارند.","error");
+  return;
+ }
+
+ setupData.password=a;
+ setPage("privacy");
+}
+
+function renderPrivacy(root){
+ footer("Privacy settings");
+
+ const items=[
+  ["Location","اجازه استفاده از موقعیت مکانی"],
+  ["Find my device","پیدا کردن دستگاه"],
+  ["Diagnostic data","ارسال داده‌های تشخیصی"],
+  ["Inking & typing","بهبود دست‌خط و تایپ"],
+  ["Tailored experiences","تجربه‌های شخصی‌سازی‌شده"],
+  ["Advertising ID","شناسه تبلیغاتی"]
+ ];
+
+ root.innerHTML=`
+ <div class="setup-content">
+  <h2>Choose privacy settings for your device</h2>
+  <p>تنظیمات حریم خصوصی را بررسی کن. می‌توانی هر مورد را روشن یا خاموش کنی.</p>
+
+  ${items.map((x,i)=>`
+   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d6dfeb;padding:11px 0;gap:12px">
+    <div><b>${x[0]}</b><br><small>${x[1]}</small></div>
+    <input type="checkbox" id="privacy${i}" ${i===0||i===2?"checked":""} style="width:20px;height:20px;accent-color:#087cff">
+   </div>`).join("")}
+
+  <div class="actions"><button class="btn primary" onclick="setPage('finish')">Accept</button></div>
+ </div>`;
+}
+
+function renderFinish(root){
+ footer("Getting things ready");
+
+ root.innerHTML=`
+ <div class="boot-screen">
+  <div class="boot-logo"><i></i><i></i><i></i><i></i></div>
+  <div class="spinner"></div>
+  <p>Hi ${esc(setupData.account||student)}</p>
+  <p>Getting everything ready for you...</p>
+  <button class="btn primary" onclick="setPage('desktop')">ورود به دسکتاپ</button>
+ </div>`;
+}
+
+function renderDesktop(root){
+ footer("Windows 11 Desktop");
+
+ root.innerHTML=`
+ <div class="desktop">
+  <div class="desktop-card">
+   <div style="font-size:50px">🪟</div>
+   <h2>Welcome to Windows 11</h2>
+   <p>تبریک ${esc(student)} عزیز!</p>
+   <p>مراحل نصب و راه‌اندازی ویندوز ۱۱ را با موفقیت به پایان رساندی.</p>
+
+   <div style="background:#087cff;color:white;border-radius:8px;padding:12px;margin:15px 0">
+    <b>Windows 11</b><br>
+    User: ${esc(setupData.account||student)}
+   </div>
+
+   <button class="btn green" onclick="restartSimulation()">تمرین دوباره</button>
+  </div>
+ </div>`;
+}
+
+function notice(message,type="info"){
+ const old=$("setupScreen").querySelector(".setup-content");
+
+ if(!old)return;
+
+ let box=old.querySelector(".notice");
+
+ if(!box){
+  box=document.createElement("div");
+  box.className="notice";
+  old.appendChild(box);
+ }
+
+ box.className="notice "+(type==="error"?"error":type==="success"?"success":"");
+ box.textContent=message;
+}
+</script>
+
+</body>
+</html>
+

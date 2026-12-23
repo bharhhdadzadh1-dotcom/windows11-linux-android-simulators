@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>آزمون تعاملی پودمان دوم – سیستم‌عامل لینوکس</title>
+<style>
+:root{--tq:#19e6d1;--tq2:#0a9f99;--gd:#ffc83d;--gd2:#e09400;--bk:#07090f;--wh:#fff;--bad:#ff5d6c;--ease:cubic-bezier(.2,.8,.2,1);box-sizing:border-box}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:Vazirmatn,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif;color:#fff;background:#03121a;line-height:1.75;overflow-x:hidden;-webkit-text-size-adjust:100%}
+/* ---------- waterfall background (all pages) ---------- */
+.wf{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#02131b,#05303a 55%,#031820);pointer-events:none}
+.rock{position:absolute;top:0;bottom:0;width:30vw;background:linear-gradient(180deg,#01100f,#04222a 50%,#01100f)}
+.rock.l{left:0;clip-path:polygon(0 0,100% 0,78% 14%,92% 30%,70% 48%,88% 66%,62% 84%,80% 100%,0 100%)}
+.rock.r{right:0;clip-path:polygon(0 0,100% 0,100% 100%,20% 100%,38% 84%,12% 66%,30% 48%,8% 30%,22% 14%)}
+.sheet{position:absolute;top:0;bottom:0;left:50%;width:min(80vw,640px);transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.sheet::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,90,100,0),rgba(14,170,178,.6) 50%,rgba(8,90,100,0))}
+.ly{position:absolute;left:0;right:0;top:-600px;bottom:-600px;will-change:transform;animation:fl var(--t) linear infinite}
+@keyframes fl{to{transform:translateY(var(--p))}}
+.ly.a{--p:300px;--t:1.5s;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(215,255,252,.6) 7px 9px,transparent 9px 19px),linear-gradient(180deg,rgba(25,230,209,0),rgba(150,255,246,.55) 45%,rgba(25,230,209,0));background-size:auto,100% 300px}
+.ly.b{--p:420px;--t:2.3s;background:repeating-linear-gradient(90deg,transparent 0 13px,rgba(255,255,255,.4) 13px 14px,transparent 14px 29px),linear-gradient(180deg,rgba(255,255,255,0),rgba(190,255,250,.45) 50%,rgba(255,255,255,0));background-size:auto,100% 420px}
+.ly.c{--p:560px;--t:3.2s;background:repeating-linear-gradient(90deg,transparent 0 23px,rgba(25,230,209,.5) 23px 27px,transparent 27px 47px),linear-gradient(180deg,rgba(25,230,209,0),rgba(255,255,255,.4) 40%,rgba(25,230,209,0));background-size:auto,100% 560px}
+.foam{position:absolute;bottom:-50px;left:50%;width:min(100vw,760px);height:220px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.9),rgba(120,255,240,.4) 42%,transparent 72%);filter:blur(12px);animation:mist 3.4s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translateX(-50%) scale(1.08);opacity:.85}}
+.dp{position:absolute;top:-20px;width:5px;height:14px;border-radius:50%;background:rgba(220,255,252,.8);animation:dr linear infinite}@keyframes dr{to{transform:translateY(112vh)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,10,15,.3),rgba(2,10,15,.62))}
+/* ---------- layout ---------- */
+#app{position:relative;z-index:2;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.card{width:min(700px,100%);border-radius:28px;padding:20px;background:linear-gradient(180deg,rgba(6,22,30,.8),rgba(4,14,20,.86));border:1px solid rgba(25,230,209,.35);border-top:3px solid var(--gd);box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 24px 60px rgba(0,0,0,.55),0 0 50px rgba(25,230,209,.12);backdrop-filter:blur(10px);animation:in .45s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+h1{margin:6px 0 2px;font-size:clamp(1.35rem,5vw,2rem);line-height:1.5;font-weight:900;background:linear-gradient(90deg,#fff,var(--tq) 50%,var(--gd));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b9d9dc;font-size:clamp(.85rem,3vw,1rem);margin:0}
+.hero{display:block;width:100%;height:auto;border-radius:20px;border:1px solid rgba(25,230,209,.35);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+input.in{width:100%;min-height:52px;border-radius:16px;border:2px solid rgba(25,230,209,.5);background:rgba(255,255,255,.95);color:#07090f;font:700 1.05rem inherit;padding:10px 16px;text-align:center}
+input.in:focus{outline:none;border-color:var(--gd);box-shadow:0 0 0 4px rgba(255,200,61,.3)}
+.lbl{display:block;margin:14px 0 6px;font-weight:800;color:var(--gd)}
+/* ---------- buttons ---------- */
+.btn{position:relative;border:0;cursor:pointer;font:800 1rem inherit;min-height:50px;padding:10px 22px;border-radius:16px;color:var(--bk);transition:transform .16s var(--ease),box-shadow .16s var(--ease),filter .16s}
+.btn:active{transform:translateY(3px)}.btn:disabled{filter:grayscale(1) brightness(.6);cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.mi:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tq{background:linear-gradient(180deg,#5ff7e6,var(--tq) 45%,var(--tq2));box-shadow:0 5px 0 #06635f,0 10px 20px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.7)}
+.gd{background:linear-gradient(180deg,#ffe08a,var(--gd) 45%,var(--gd2));box-shadow:0 5px 0 #8a5800,0 10px 20px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.7)}
+.bk{background:linear-gradient(180deg,#232a38,var(--bk));color:#fff;border:1px solid var(--tq);box-shadow:0 5px 0 #000,0 10px 20px rgba(0,0,0,.5)}
+.wh{background:linear-gradient(180deg,#fff,#dfe9ec);box-shadow:0 5px 0 #8fa0a6,0 10px 20px rgba(0,0,0,.4)}
+.btn:active.tq{box-shadow:0 1px 0 #06635f}.btn:active.gd{box-shadow:0 1px 0 #8a5800}
+/* knitted plush login button */
+.knit{position:relative;display:block;margin:20px auto 6px;border:0;cursor:pointer;font:900 1.3rem inherit;color:#1b1000;padding:17px 46px;border-radius:999px;background:radial-gradient(120% 150% at 30% 12%,#fff6c4 0,#ffd54a 36%,#f2a900 100%);box-shadow:inset 0 7px 9px rgba(255,255,255,.95),inset 0 -12px 16px rgba(150,80,0,.5),0 11px 0 #a86300,0 20px 28px rgba(0,0,0,.55),0 0 0 5px rgba(255,255,255,.12);transition:transform .15s var(--ease),box-shadow .15s var(--ease);animation:pf 2.6s ease-in-out infinite;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.knit::before{content:'';position:absolute;inset:7px;border-radius:999px;border:2.5px dashed rgba(120,60,0,.55);pointer-events:none}
+.knit::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.2) 0 3px,transparent 3px 7px),repeating-linear-gradient(45deg,rgba(0,0,0,.09) 0 3px,transparent 3px 7px);mix-blend-mode:overlay}
+.knit i{position:absolute;top:-14px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c4,#f2a900);box-shadow:inset 0 3px 4px rgba(255,255,255,.9),inset 0 -5px 6px rgba(150,80,0,.5),0 3px 5px rgba(0,0,0,.4)}
+.knit i.l{right:20px}.knit i.r{left:20px}
+.knit:active{transform:translateY(8px);box-shadow:inset 0 7px 9px rgba(255,255,255,.9),inset 0 -8px 12px rgba(150,80,0,.5),0 3px 0 #a86300,0 8px 14px rgba(0,0,0,.5);animation:none}
+@keyframes pf{50%{transform:translateY(-4px)}}
+/* crystal label */
+.cry{display:block;width:max-content;max-width:100%;margin:14px auto 0;padding:6px 20px;border-radius:999px;font-size:.78rem;font-weight:800;color:#e9ffff;background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(25,230,209,.22) 45%,rgba(255,200,61,.3));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 2px 3px rgba(255,255,255,.8),inset 0 -4px 8px rgba(25,230,209,.35),0 6px 16px rgba(0,0,0,.4),0 0 18px rgba(25,230,209,.3);backdrop-filter:blur(6px);text-shadow:0 0 8px rgba(25,230,209,.9)}
+/* ---------- question page ---------- */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ring{width:54px;height:54px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;background:conic-gradient(var(--gd) var(--p),rgba(255,255,255,.14) 0)}.ring b{width:42px;height:42px;border-radius:50%;background:var(--bk);display:grid;place-items:center;font-size:.95rem}
+.bar{flex:1;height:10px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tq),var(--gd));border-radius:8px;transition:width .5s var(--ease)}
+.chip{font-size:.74rem;font-weight:800;padding:2px 12px;border-radius:999px;color:var(--bk);background:linear-gradient(180deg,#ffe08a,var(--gd))}
+.q{font-size:clamp(1.05rem,4vw,1.3rem);font-weight:800;margin:10px 0 14px;line-height:1.9}
+.opts{display:grid;gap:10px;counter-reset:o}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;min-height:54px;padding:8px 14px;border-radius:16px;font:700 1rem inherit;color:#fff;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1.5px solid rgba(255,255,255,.22);transition:transform .16s var(--ease),border-color .16s,background .16s}
+.opt::before{counter-increment:o;content:counter(o,abjad);flex:0 0 auto;min-width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:900 .8rem inherit;background:rgba(25,230,209,.16);color:var(--tq);border:1px solid var(--tq)}
+.opts.tf .opt::before{content:none}.opts.tf{grid-template-columns:1fr 1fr}.opts.tf .opt{justify-content:center;font-size:1.15rem}
+@counter-style abjad{system:fixed;symbols:'الف' 'ب' 'ج' 'د';fallback:decimal}
+.opt:hover{border-color:var(--tq);transform:translateY(-1px)}.opt:active{transform:scale(.985)}
+.opt.ok{background:linear-gradient(180deg,rgba(25,230,209,.5),rgba(10,159,153,.35));border-color:var(--tq);box-shadow:0 0 20px rgba(25,230,209,.4)}.opt.ok::after{content:'✔';margin-inline-start:auto;font-weight:900;color:#fff}
+.opt.no{background:linear-gradient(180deg,rgba(255,93,108,.45),rgba(255,93,108,.2));border-color:var(--bad);animation:shk .4s}.opt.no::after{content:'✘';margin-inline-start:auto;font-weight:900}
+.opt.dim{opacity:.5}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.row{display:flex;gap:10px;align-items:center}.row .in{flex:1}
+.hint{font-size:.82rem;color:#b9d9dc;margin:6px 2px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.mi{min-height:52px;border-radius:14px;padding:6px 10px;font:700 .9rem/1.5 inherit;color:#fff;cursor:pointer;text-align:center;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.22);position:relative;transition:border-color .15s}
+.mi.act{border-color:var(--gd);box-shadow:0 0 0 3px rgba(255,200,61,.3)}.mi .dot{position:absolute;top:-8px;inset-inline-start:-6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:900 .72rem inherit;color:var(--bk)}
+.mi.ok{border-color:var(--tq);background:rgba(25,230,209,.22)}.mi.no{border-color:var(--bad);background:rgba(255,93,108,.2)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:16px;border:1.5px solid;animation:in .35s var(--ease) both}
+.fb.ok{background:rgba(25,230,209,.14);border-color:var(--tq)}.fb.no{background:rgba(255,93,108,.13);border-color:var(--bad)}
+.fb h3{margin:0 0 2px;font-size:1.1rem}.fb p{margin:2px 0;font-size:.93rem;color:#e4f6f7}.fb .ans{font-weight:800;color:var(--gd)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.score{display:grid;place-items:center;margin:8px auto}.big{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--tq) var(--p),rgba(255,255,255,.14) 0)}.big b{width:120px;height:120px;border-radius:50%;background:var(--bk);display:grid;place-items:center;font-size:2rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.chips span{padding:4px 14px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:.85rem;font-weight:700}
+/* doll */
+.doll{position:fixed;left:50%;bottom:-300px;width:min(148px,36vw);z-index:9;pointer-events:none;transform:translateX(-50%);animation:up 2.4s var(--ease) forwards;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
+@keyframes up{0%{bottom:-300px;opacity:0}15%{opacity:1}55%{bottom:30%;transform:translateX(-50%) scale(1.12) rotate(-3deg)}75%{bottom:30%;transform:translateX(-50%) scale(1.12) rotate(3deg);opacity:1}100%{bottom:86%;opacity:0}}
+.doll svg{width:100%;height:auto;display:block}
+@media (max-width:520px){.card{padding:14px;border-radius:22px}.mt{gap:8px}.knit{padding:15px 34px;font-size:1.15rem}.rock{width:18vw}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.ly,.foam,.dp{animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="kn" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L3.5 5L7 0" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.3"/><path d="M0 1L3.5 6L7 1" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/></pattern>
+<filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
+<div class="wf" aria-hidden="true"><div class="rock l"></div><div class="rock r"></div><div class="sheet"><i class="ly a"></i><i class="ly b"></i><i class="ly c"></i></div><div class="foam"></div><div id="dps"></div><div class="shade"></div></div>
+<main id="app"></main><div id="dolls"></div>
+<script>
+const $=s=>document.querySelector(s),A=$('#app'),FA=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),Z=s=>typeof s=='string'?s.replace(/~/g,'\u200c'):s;
+for(let i=0;i<16;i++)$('#dps').insertAdjacentHTML('beforeend',`<span class="dp" style="left:${22+Math.random()*56}%;animation-duration:${2+Math.random()*2.6}s;animation-delay:-${Math.random()*4}s"></span>`);
+// ---------- questions (30) ----------
+const Q=[null,
+{t:'mc',q:'هستهٔ لینوکس را چه کسی با الهام از مینیکس توسعه داد؟',o:['اندرو تننباوم','لینوس توروالدز','بیل گیتس','استیو جابز'],a:1,e:'لینوس توروالدز (دانشجو) هستهٔ لینوکس را با الهام از مینیکس نوشت و متن~باز منتشر کرد. مینیکس را اندرو تننباوم برای آموزش طراحی کرده بود.'},
+{t:'mc',q:'پسوند فایل اجرایی (نصبی) در سیستم~عامل دبیان کدام است؟',o:['.exe','.apk','.deb','.rpm'],a:2,e:'.deb مخصوص دبیان است؛ exe. ویندوز، apk. اندروید و rpm. ردهت. فایل اجرایی هر سیستم~عامل معمولاً فقط روی خودش کار می~کند.'},
+{t:'mc',q:'کدام توزیع به «سیستم~عامل جهانی» معروف است و اوبونتو و مینت بر پایهٔ آن ساخته شده~اند؟',o:['Arch','Alpine','Debian','Red Hat'],a:2,e:'دبیان قدیمی و پایدار است؛ اوبونتو بر پایهٔ دبیان و مینت بر پایهٔ اوبونتو ساخته شده است.'},
+{t:'mc',q:'برای رایانه~ای قدیمی و کم~توان کدام پوسته مناسب~تر است؟',o:['KDE Plasma','Gnome','Xfce','Cinnamon'],a:2,e:'Xfce سریع و سبک است. KDE Plasma گرافیک عالی دارد اما سخت~افزار قوی می~خواهد.'},
+{t:'mc',q:'در VMware کدام نوع شبکه، اینترنت رایانهٔ میزبان را به ماشین می~دهد ولی شبکهٔ ماشین فقط داخل همان رایانه دیده می~شود؟',o:['Bridged','NAT','Host-only','Do not use a network'],a:1,e:'در NAT ماشین اینترنت دارد اما از بیرون رایانه دیده نمی~شود؛ برای تمرین بهینه~ترین حالت است. Host-only اینترنت ندارد.'},
+{t:'mc',q:'هنگام ساخت دیسک مجازی چرا گزینهٔ Allocate all disk space now را فعال نمی~کنیم؟',o:['چون نصب ناممکن می~شود','تا فضای دیسک به~تدریج و فقط به اندازهٔ نیاز مصرف شود','چون ISO پاک می~شود','چون سرعت اینترنت کم می~شود'],a:1,e:'اگر فعال نباشد، فایل دیسک کوچک شروع می~شود و با اضافه شدن داده بزرگ می~شود؛ پس فضای رایانهٔ اصلی بیهوده اشغال نمی~شود.'},
+{t:'mc',q:'رایانه~ای بالا نمی~آید و می~خواهی بدون تغییر در هارد به فایل~هایش برسی. بهترین راه کدام است؟',o:['نصب دوبارهٔ ویندوز','اجرای نسخهٔ زندهٔ لینوکس از روی فلش','فرمت~کردن هارد','خرید رایانهٔ جدید'],a:1,e:'نسخهٔ زنده بدون نصب و بدون تغییر در هارد اجرا می~شود؛ برای اشکال~زدایی و دسترسی به اطلاعات عالی است.'},
+{t:'mc',q:'علامت # در پای فرمان ترمینال نشان می~دهد…',o:['کاربر معمولی است','کاربر root با دسترسی کامل است','فرمان اشتباه است','ترمینال قفل است'],a:1,e:'علامت $ یعنی کاربر معمولی و علامت # یعنی کاربر root (مدیر کل).'},
+{t:'mc',q:'برای حذف پوشه~ای که داخلش فایل یا پوشه هست از کدام فرمان استفاده می~کنیم؟',o:['rmdir','rm بدون سوئیچ','rm -r','mv'],a:2,e:'rmdir فقط پوشهٔ خالی را حذف می~کند. برای پوشهٔ پُر باید rm را با سوئیچ r- (بازگشتی) به~کار برد.'},
+{t:'mc',q:'ابزار APT در دبیان چه کاری انجام می~دهد؟',o:['فقط فایل~ها را کپی می~کند','بسته~ها و وابستگی~هایشان را از مخزن دریافت و نصب می~کند','رابط گرافیکی را عوض می~کند','فایل ISO می~سازد'],a:1,e:'APT با داشتن آدرس مخازن، بسته~ها و پیش~نیازهای آن~ها (وابستگی~ها) را خودکار نصب می~کند.'},
+{t:'mc',q:'فایل ISO چیست؟',o:['کپی دقیق محتوای یک دیسک در قالب یک فایل','یک نرم~افزار ضدویروس','پوشهٔ ریشهٔ لینوکس','نوعی کارت شبکه'],a:0,e:'ISO پسوند استاندارد فایل ایمیج است؛ می~توان آن را با Rufus روی فلش ریخت یا در ماشین مجازی وصل کرد.'},
+{t:'mc',q:'فایل ISO هشت~گیگابایتی را روی فلشِ FAT32 با ۱۶ گیگابایت فضای خالی کپی می~کنی و خطا می~گیری. دلیل چیست؟',o:['فلش خراب است','FAT32 فایل بزرگ~تر از ۴ گیگابایت را نمی~پذیرد','لینوکس FAT32 را نمی~شناسد','پسوند ISO اشتباه است'],a:1,e:'در FAT16 سقف اندازهٔ فایل ۲ گیگابایت و در FAT32 چهار گیگابایت است، حتی اگر فضای خالی کافی باشد.'},
+{t:'mc',q:'گزینهٔ Power Off در VMware معادل کدام کار است؟',o:['خاموشی عادی و ایمن','ذخیره و توقف وضعیت ماشین','قطع ناگهانی برق','راه~اندازی مجدد'],a:2,e:'Power Off مثل قطع برق است. Shut Down Guest خاموشی عادی و Suspend ذخیره و توقف وضعیت است.'},
+{t:'mc',q:'برنامهٔ Rufus برای چه کاری استفاده می~شود؟',o:['ساخت فلش راه~انداز (Bootable) از روی ISO','نصب بسته در دبیان','ساخت ماشین مجازی','نمایش مسیر فعلی'],a:0,e:'Rufus فایل ISO را به~طور کامل روی فلش می~ریزد و بخش راه~انداز را هم منتقل می~کند؛ کپی ساده کافی نیست.'},
+{t:'tf',q:'نسخهٔ زنده (Live) بدون نصب و بدون تغییر در هارد اجرا می~شود.',a:true,e:'همین مزیت اصلی آن است؛ در عوض معمولاً کندتر است و نرم~افزارها و تنظیماتش ثابت می~ماند.'},
+{t:'tf',q:'فایل اجرایی exe. ویندوز بدون شبیه~ساز مستقیماً روی دبیان اجرا می~شود.',a:false,e:'فایل~های اجرایی هر سیستم~عامل معمولاً فقط روی همان سیستم~عامل کار می~کنند.'},
+{t:'tf',q:'همهٔ توزیع~های لینوکس هستهٔ یکسانی دارند و فقط در پوسته، ابزارها و تنظیمات فرق می~کنند.',a:true,e:'هسته یکسان است؛ تفاوت توزیع~ها در پوسته، ابزارها و تنظیمات سفارشی است.'},
+{t:'tf',q:'فرمان rmdir پوشه~ای را که داخلش فایل دارد هم حذف می~کند.',a:false,e:'rmdir فقط پوشهٔ خالی را حذف می~کند؛ برای پوشهٔ پُر از rm -r استفاده می~کنیم.'},
+{t:'tf',q:'در ترمینال هنگام تایپ رمز عبور، برای هر حرف یک ستاره نمایش داده می~شود.',a:false,e:'در ترمینال هیچ چیز نمایش داده نمی~شود تا تعداد حروف رمز مشخص نشود.'},
+{t:'tf',q:'sudo در لینوکس معادل Run As Administrator در ویندوز است.',a:true,e:'sudo (Super user do) فرمان را فقط یک بار و با سطح دسترسی بالا اجرا می~کند.'},
+{t:'sa',q:'فرمان نمایش مسیر فعلی در ترمینال چیست؟',a:['pwd'],h:'سه حرف کوچک انگلیسی',e:'pwd مخفف Print Working Directory است و مسیر پوشهٔ فعلی را چاپ می~کند.'},
+{t:'sa',q:'کدام فرمان، فایل~های مخفی (شروع~شده با نقطه) را هم نمایش می~دهد؟ (ls همراه با یک سوئیچ)',a:['ls -a','ls -la','ls -al'],h:'مثل ls -l ولی با حرف دیگر',e:'سوئیچ a (از all) فایل~های مخفی را هم نشان می~دهد؛ ls -la علاوه بر آن جزئیات هم می~دهد.'},
+{t:'sa',q:'به رابط کاربری در لینوکس که فرمان کاربر را به هسته می~دهد چه می~گویند؟ (یک کلمه)',a:['پوسته','shell'],h:'در مقابل «هسته»',e:'پوسته (Shell) با هسته در ارتباط است: فرمان کاربر را می~گیرد، به هسته می~دهد و نتیجه را نمایش می~دهد.'},
+{t:'sa',q:'نام برنامهٔ گرافیکی نصب و حذف بسته~ها در دبیان که دکمه~های Reload و Search و Apply دارد چیست؟',a:['synaptic','synaptic package manager','سیناپتیک'],h:'با S شروع می~شود',e:'Synaptic Package Manager روش گرافیکی کامل مدیریت بسته~هاست: Reload، Search، Mark for Installation و Apply.'},
+{t:'sa',q:'پسوند استاندارد فایل ایمیج دیسک چیست؟ (بدون نقطه)',a:['iso','.iso'],h:'سه حرف',e:'برای رفع مشکل قالب~های مختلف (img، nrg، bin)، پسوند استاندارد iso. معرفی شد.'},
+{t:'sa',q:'شاخه~ای از فایل~سیستم که حافظهٔ جدید (مثل فلش) به آن پیوند می~خورد چه نام دارد؟',a:['نقطه اتصال','mount point','mountpoint'],h:'دو کلمه',e:'به این شاخه «نقطهٔ اتصال» (Mount Point) می~گویند؛ از طریق آن به محتویات حافظه دسترسی پیدا می~کنیم.'},
+{t:'mt',q:'هر نوع شبکهٔ VMware را به توضیحش وصل کن:',p:[['Bridged','اتصال به شبکهٔ واقعی؛ ماشین برای بقیهٔ رایانه~ها هم دیده می~شود'],['NAT','اینترنت دارد ولی شبکهٔ ماشین فقط داخل همان رایانه دیده می~شود'],['Host-only','فقط داخل رایانه و بدون اینترنت'],['Do not use a network','هیچ کارت شبکه~ای تعریف نمی~شود']],e:'Bridged به شبکهٔ واقعی وصل می~شود، NAT برای تمرین بهترین است، Host-only بدون اینترنت است و گزینهٔ آخر بدون کارت شبکه.'},
+{t:'mt',q:'هر فرمان را به کاربردش وصل کن:',p:[['ls','نمایش محتویات پوشه'],['cd','تغییر شاخه (ورود به پوشه)'],['mkdir','ساخت پوشهٔ جدید'],['history','نمایش تاریخچهٔ فرمان~ها']],e:'ls محتویات را نشان می~دهد، cd شاخه را عوض می~کند، mkdir پوشه می~سازد و history فرمان~های قبلی را فهرست می~کند.'},
+{t:'mt',q:'هر پسوند را به سیستم~عاملش وصل کن:',p:[['.exe','Windows'],['.apk','Android'],['.deb','Debian'],['.rpm','Red Hat']],e:'هر سیستم~عامل فایل اجرایی مخصوص خودش را دارد؛ به همین دلیل فایل~ها معمولاً روی سیستم~عامل دیگر اجرا نمی~شوند.'},
+{t:'mt',q:'هر توزیع را به ویژگی~اش وصل کن:',p:[['Debian','پایدار و پایهٔ Ubuntu و Mint'],['Alpine','بسیار سبک (حدود ۵ مگابایت)'],['Linux Mint','محیط آشنا برای کاربران ویندوز'],['Arch','مناسب کاربران پیشرفته']],e:'دبیان پایه و پایدار است، آلپاین سبک و کوچک، مینت آشنا برای کاربران ویندوز و آرک برای کاربران پیشرفته.'}];
+const ORDER=[1,15,2,21,3,16,4,27,5,22,6,17,7,28,8,23,9,18,10,24,11,19,12,29,13,25,14,20,26,30];
+const TN={mc:'چهارگزینه~ای',tf:'صحیح / غلط',sa:'پاسخ کوتاه',mt:'وصل~کردنی'};
+const norm=s=>Z(String(s)).toLowerCase().replace(/[\u0654\u200c]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ـ\s]+/g,' ').trim();
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S;
+const DOLLHAIR=['#f5cf78','#e9b95e','#ffe09a','#dca34c'];
+function dollSVG(up){
+  const mouth=up
+    ? '<path d="M76 119 Q90 137 104 119" fill="none" stroke="#b85e59" stroke-width="3.5" stroke-linecap="round"/>'
+    : '<path d="M78 123 Q90 116 102 123" fill="none" stroke="#b85e59" stroke-width="3.5" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="عروسک بافتنی کوچک و خندان">
+    <defs>
+      <linearGradient id="plushDress" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#69f3df"/><stop offset="1" stop-color="#087f82"/>
+      </linearGradient>
+      <radialGradient id="plushFace" cx="35%" cy="25%">
+        <stop offset="0" stop-color="#ffe0c9"/><stop offset="1" stop-color="#f5b99f"/>
+      </radialGradient>
+      <pattern id="kn" width="7" height="7" patternUnits="userSpaceOnUse">
+        <path d="M0 1 Q3.5 5 7 1 M0 5 Q3.5 1 7 5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>
+      </pattern>
+      <filter id="softDollShadow" x="-30%" y="-30%" width="160%" height="170%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+        <feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <g filter="url(#softDollShadow)" stroke-linecap="round" stroke-linejoin="round">
+      <!-- feet -->
+      <ellipse cx="69" cy="216" rx="19" ry="9" fill="#f2b79e"/>
+      <ellipse cx="111" cy="216" rx="19" ry="9" fill="#f2b79e"/>
+      <!-- little arms -->
+      <path d="M55 155 Q34 160 27 184" fill="none" stroke="#f5c4aa" stroke-width="15"/>
+      <path d="M125 155 Q146 160 153 184" fill="none" stroke="#f5c4aa" stroke-width="15"/>
+      <circle cx="27" cy="185" r="9" fill="#f5c4aa"/>
+      <circle cx="153" cy="185" r="9" fill="#f5c4aa"/>
+      <!-- dress -->
+      <path d="M57 145 Q90 132 123 145 Q139 166 139 211 Q90 225 41 211 Q41 166 57 145Z" fill="url(#plushDress)" stroke="#075e65" stroke-width="2"/>
+      <path d="M57 145 Q90 132 123 145 Q139 166 139 211 Q90 225 41 211 Q41 166 57 145Z" fill="url(#kn)"/>
+      <path d="M72 145 Q90 158 108 145" fill="none" stroke="#d7fff8" stroke-width="4"/>
+      <!-- small Debian-inspired spiral emblem -->
+      <path d="M94 170 C80 163 72 176 80 185 C88 194 105 189 104 179 C103 172 95 170 90 175 C86 179 91 184 96 181"
+        fill="none" stroke="#ff647e" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="94" cy="170" r="3" fill="#ffb2bd"/>
+      <!-- neck and face -->
+      <rect x="81" y="132" width="18" height="20" rx="8" fill="#efb49b"/>
+      <ellipse cx="90" cy="99" rx="43" ry="48" fill="url(#plushFace)" stroke="#d99a80" stroke-width="1.5"/>
+      <!-- cheeks -->
+      <ellipse cx="62" cy="111" rx="9" ry="5.5" fill="#f18e9a" opacity=".48"/>
+      <ellipse cx="118" cy="111" rx="9" ry="5.5" fill="#f18e9a" opacity=".48"/>
+      <!-- eyes -->
+      <ellipse cx="75" cy="99" rx="5.5" ry="7" fill="#fff"/>
+      <ellipse cx="105" cy="99" rx="5.5" ry="7" fill="#fff"/>
+      <circle cx="76" cy="100" r="3.7" fill="#4b5148"/>
+      <circle cx="106" cy="100" r="3.7" fill="#4b5148"/>
+      <circle cx="77" cy="98.5" r="1.4" fill="#fff"/>
+      <circle cx="107" cy="98.5" r="1.4" fill="#fff"/>
+      <path d="M66 87 Q75 81 83 86 M97 86 Q105 81 114 87" fill="none" stroke="#9b704c" stroke-width="2.5"/>
+      ${mouth}
+      <!-- soft golden curls framing the face -->
+      <g fill="#edc36f" stroke="#c58d3e" stroke-width="1.2">
+        <circle cx="53" cy="65" r="13"/><circle cx="64" cy="48" r="13"/>
+        <circle cx="82" cy="43" r="13"/><circle cx="101" cy="43" r="13"/>
+        <circle cx="119" cy="51" r="13"/><circle cx="130" cy="68" r="13"/>
+        <circle cx="48" cy="88" r="12"/><circle cx="132" cy="91" r="12"/>
+        <circle cx="59" cy="37" r="9"/><circle cx="116" cy="36" r="9"/>
+      </g>
+      <g fill="url(#kn)" opacity=".8">
+        <circle cx="53" cy="65" r="13"/><circle cx="64" cy="48" r="13"/>
+        <circle cx="82" cy="43" r="13"/><circle cx="101" cy="43" r="13"/>
+        <circle cx="119" cy="51" r="13"/><circle cx="130" cy="68" r="13"/>
+        <circle cx="48" cy="88" r="12"/><circle cx="132" cy="91" r="12"/>
+      </g>
+      <!-- tiny hair bow -->
+      <path d="M126 48 Q139 34 143 48 Q139 59 126 48Z" fill="#ff8fa3" stroke="#d95e7b" stroke-width="1.5"/>
+      <circle cx="128" cy="48" r="4" fill="#ffd1da"/>
+    </g>
+    <!-- نشان لایک / آن‌لایک همراه عروسک -->
+    <g transform="translate(143 25)">
+      <circle r="23" fill="${up ? '#16a765' : '#e34b63'}" stroke="#fff" stroke-width="3"/>
+      <text x="0" y="9" text-anchor="middle" font-size="25" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">${up ? '👍' : '👎'}</text>
+    </g>
+  </svg>`;
+}
+function doll(up){const d=document.createElement('div');d.className='doll';d.innerHTML=dollSVG(up);$('#dolls').appendChild(d);setTimeout(()=>d.remove(),2600)}
+const hero=`<svg class="hero" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تصویر دیجیتال لینوکس"><defs><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04141c"/><stop offset=".6" stop-color="#06323a"/><stop offset="1" stop-color="#1a1204"/></linearGradient><pattern id="hx" width="46" height="40" patternUnits="userSpaceOnUse"><path d="M0 10 L23 0 L46 10 L46 30 L23 40 L0 30Z" fill="none" stroke="#19e6d1" stroke-opacity=".16"/></pattern></defs><rect width="640" height="300" fill="url(#hb)"/><rect width="640" height="300" fill="url(#hx)"/>
+<g font-family="Courier New,monospace" font-size="11" fill="#19e6d1" opacity=".7">${Array.from({length:26},(_,i)=>`<text x="${(i*37)%620+8}" y="${(i*53)%280+16}">${i%3?'10':'01'}${i%5?'':'1'}</text>`).join('')}</g>
+<g filter="url(#gl)"><path d="M40 250 H160 V200 H230" fill="none" stroke="#19e6d1" stroke-width="2"/><path d="M600 60 H500 V110 H440" fill="none" stroke="#ffc83d" stroke-width="2"/><circle cx="230" cy="200" r="5" fill="#19e6d1"/><circle cx="440" cy="110" r="5" fill="#ffc83d"/></g>
+<g transform="translate(24 36)"><rect width="190" height="118" rx="12" fill="#050b12" stroke="#19e6d1" stroke-width="2"/><rect width="190" height="22" rx="12" fill="#0e2a33"/><circle cx="16" cy="11" r="4.5" fill="#ff5f57"/><circle cx="32" cy="11" r="4.5" fill="#ffbd2e"/><circle cx="48" cy="11" r="4.5" fill="#28c840"/><g font-family="Courier New,monospace" font-size="12" fill="#19e6d1"><text x="12" y="46">$ sudo apt install mc</text><text x="12" y="66" fill="#9fb">Setting up mc ... done</text><text x="12" y="86">$ ls -la</text><text x="12" y="106" fill="#ffc83d">user@linux:~$ _</text></g></g>
+<g transform="translate(430 150)"><rect width="190" height="124" rx="12" fill="#050b12" stroke="#ffc83d" stroke-width="2"/><rect width="190" height="22" rx="12" fill="#2a1f08"/><text x="95" y="16" fill="#ffc83d" font-family="Tahoma,sans-serif" font-size="13" text-anchor="middle">Linux • Debian 12</text><rect x="14" y="40" width="150" height="10" rx="5" fill="#19e6d1"/><rect x="14" y="62" width="110" height="10" rx="5" fill="#ffc83d"/><rect x="14" y="84" width="130" height="10" rx="5" fill="#fff" opacity=".8"/></g>
+<g transform="translate(320 150)" filter="url(#gl)"><ellipse cx="0" cy="62" rx="52" ry="68" fill="#0b0f16" stroke="#19e6d1" stroke-width="2.5"/><ellipse cx="0" cy="72" rx="34" ry="52" fill="#fff"/><circle cx="0" cy="-22" r="38" fill="#0b0f16" stroke="#19e6d1" stroke-width="2.5"/><ellipse cx="-13" cy="-28" rx="10" ry="13" fill="#fff"/><ellipse cx="13" cy="-28" rx="10" ry="13" fill="#fff"/><circle cx="-12" cy="-26" r="5" fill="#000"/><circle cx="14" cy="-26" r="5" fill="#000"/><path d="M-14 -10 Q0 -2 14 -10 Q10 6 0 6 Q-10 6 -14 -10Z" fill="#ffc83d"/><ellipse cx="-28" cy="124" rx="22" ry="9" fill="#ffc83d"/><ellipse cx="28" cy="124" rx="22" ry="9" fill="#ffc83d"/></g>
+<text x="320" y="28" text-anchor="middle" font-family="Tahoma,sans-serif" font-size="22" font-weight="900" fill="#fff" filter="url(#gl)">LINUX • MODULE 02</text></svg>`;
+function login(){const lc=`<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="#1b1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+A.innerHTML=`<section class="card" style="text-align:center">${hero}<h1>آزمون تعاملی پودمان دوم سیستم~عامل لینوکس</h1><p class="sub">پودمان دوم کتاب نگهداری سیستم • سیستم~عامل لینوکس</p><label class="lbl" for="nm">نام خانوادگی خود را وارد کنید</label><input id="nm" class="in" autocomplete="family-name" placeholder="مثلاً: حدادزاده" maxlength="40"><div id="er" class="hint" style="color:var(--gd);min-height:22px"></div><button class="knit" id="go"><i class="l"></i><i class="r"></i>ورود به آزمون ${lc}</button><span class="cry">✦ طراح: بهاره حدادزاده ✦</span></section>`.replace(/~/g,'\u200c');
+const go=()=>{const v=$('#nm').value.trim();if(!v){$('#er').textContent='لطفاً نام خانوادگی خود را وارد کنید.';$('#nm').focus();return}start(v)};$('#go').onclick=go;$('#nm').onkeydown=e=>{if(e.key=='Enter')go()}}
+function start(n){S={name:n,i:0,score:0,by:{mc:[0,0],tf:[0,0],sa:[0,0],mt:[0,0]},seq:ORDER.map(k=>JSON.parse(JSON.stringify(Q[k],(k,v)=>Z(v))))};render()}
+function render(){const q=S.seq[S.i],n=S.seq.length,done=S.i;S.answered=false;
+A.innerHTML=`<section class="card"><div class="top"><div class="ring" style="--p:${done/n*360}deg"><b>${FA(S.i+1)}</b></div><div class="bar"><i style="width:${(S.i+1)/n*100}%"></i></div><span class="chip">${Z(TN[q.t])}</span></div><div class="hint" style="margin:0">سوال ${FA(S.i+1)} از ${FA(n)} • ${S.name}</div><div class="q">${q.q}</div><div id="ar"></div><div id="fb" aria-live="polite"></div><div class="nav"><span></span><button class="btn tq" id="nx" disabled>${S.i==n-1?'مشاهدهٔ نتیجه':'سوال بعد'} ◀</button></div></section>`;
+$('#nx').onclick=()=>{S.i++;S.i<n?render():result()};({mc,tf,sa,mt})[q.t](q)}
+function finish(q,ok,ansTxt){if(S.answered)return;S.answered=true;S.by[q.t][1]++;if(ok){S.score++;S.by[q.t][0]++}
+$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'✔ آفرین! درست جواب دادی':'✘ این بار درست نبود'}</h3>${ok?'':`<p>پاسخ درست: <span class="ans">${ansTxt}</span></p>`}<p>💡 ${q.e}</p></div>`;doll(ok);$('#nx').disabled=false;$('#nx').focus({preventScroll:true});$('#nx').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function mc(q){const L=shuf(q.o.map((t,k)=>({t,k})));$('#ar').innerHTML=`<div class="opts">${L.map(o=>`<button class="opt" data-k="${o.k}">${o.t}</button>`).join('')}</div>`;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.answered)return;const ok=+b.dataset.k==q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k==q.a)x.classList.add('ok');else if(x==b)x.classList.add('no');else x.classList.add('dim')});finish(q,ok,q.o[q.a])})}
+function tf(q){$('#ar').innerHTML=`<div class="opts tf"><button class="opt" data-v="1">صحیح ✔</button><button class="opt" data-v="0">غلط ✘</button></div>`;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.answered)return;const v=b.dataset.v=='1',ok=v==q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if((x.dataset.v=='1')==q.a)x.classList.add('ok');else if(x==b)x.classList.add('no');else x.classList.add('dim')});finish(q,ok,q.a?'صحیح':'غلط')})}
+function sa(q){$('#ar').innerHTML=`<div class="row"><input id="ai" class="in" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="پاسخ را بنویس…"><button class="btn gd" id="ck">بررسی</button></div><div class="hint">راهنما: ${q.h}</div>`;const go=()=>{if(S.answered)return;const v=norm($('#ai').value);if(!v){$('#ai').focus();return}const ok=q.a.some(x=>norm(x)==v);$('#ai').disabled=true;$('#ck').disabled=true;finish(q,ok,q.a[0])};$('#ck').onclick=go;$('#ai').onkeydown=e=>{if(e.key=='Enter')go()};$('#ai').focus({preventScroll:true})}
+function mt(q){const PC=['#19e6d1','#ffc83d','#ffffff','#ff9db0'],L=q.p.map((x,i)=>({t:x[0],i})),R=shuf(q.p.map((x,i)=>({t:x[1],i}))),pair={};let sel=null;
+$('#ar').innerHTML=`<div class="mt" id="mm">${L.map((l,k)=>`<button class="mi" data-s="l" data-i="${l.i}" dir="auto">${l.t}</button><button class="mi" data-s="r" data-i="${R[k].i}" dir="auto">${R[k].t}</button>`).join('')}</div><div class="hint">ابتدا یک مورد از ستون راست را لمس کن، سپس مورد مرتبط از ستون چپ را. برای لغو دوباره آن را لمس کن.</div><div class="nav"><span></span><button class="btn gd" id="ck" disabled>بررسی</button></div>`;
+const els=[...document.querySelectorAll('.mi')],paint=()=>{els.forEach(e=>{e.classList.remove('act');const d=e.querySelector('.dot');if(d)d.remove()});Object.keys(pair).forEach((li,n)=>{const ri=pair[li];[['l',li],['r',ri]].forEach(([s,i])=>{const e=els.find(x=>x.dataset.s==s&&x.dataset.i==i);e.insertAdjacentHTML('beforeend',`<span class="dot" style="background:${PC[n%4]}">${FA(n+1)}</span>`)})});if(sel)sel.classList.add('act');$('#ck').disabled=Object.keys(pair).length<q.p.length};
+els.forEach(e=>e.onclick=()=>{if(S.answered)return;const s=e.dataset.s,i=e.dataset.i;
+ if(s=='l'){const had=Object.keys(pair).find(k=>k==i);if(had){delete pair[i];paint();return}sel=sel==e?null:e;paint();return}
+ const li=Object.keys(pair).find(k=>pair[k]==i);if(li){delete pair[li];paint();return}
+ if(sel){const k=sel.dataset.i;pair[k]=i;sel=null}paint()});
+$('#ck').onclick=()=>{if(S.answered)return;let ok=true;els.forEach(e=>{const s=e.dataset.s,i=e.dataset.i,right=s=='l'?pair[i]==i:pair[i]!==undefined?false:Object.keys(pair).some(k=>pair[k]==i&&k==i);e.disabled=true;if(s=='l')right?e.classList.add('ok'):(e.classList.add('no'),ok=false);else{const li=Object.keys(pair).find(k=>pair[k]==i);(li==i)?e.classList.add('ok'):e.classList.add('no')}});$('#ck').disabled=true;finish(q,ok,q.p.map(x=>x[0]+' ← '+x[1]).join(' • '))}}
+function result(){const n=S.seq.length,p=Math.round(S.score/n*100),msg=p>=90?'عالی! تسلط فوق~العاده 🏆':p>=70?'آفرین! کارت خیلی خوب بود 👏':p>=50?'خوب بود؛ با مرور کتاب بهتر هم می~شود':'نگران نباش؛ مرور کن و دوباره امتحان کن 💪';
+A.innerHTML=`<section class="card" style="text-align:center"><h1>پایان آزمون</h1><p class="sub">${S.name}، نتیجهٔ تو:</p><div class="score"><div class="big" style="--p:${p*3.6}deg"><b>${FA(S.score)} / ${FA(n)}</b></div></div><p style="font-size:1.2rem;font-weight:800;margin:4px 0">${FA(p)}٪ — ${Z(msg)}</p><div class="chips">${Object.keys(S.by).map(k=>`<span>${Z(TN[k])}: ${FA(S.by[k][0])} از ${FA(S.by[k][1])}</span>`).join('')}</div><div class="nav" style="justify-content:center"><button class="btn tq" id="rt">آزمون دوباره ↺</button></div><span class="cry">✦ طراح: بهاره حدادزاده ✦</span></section>`;
+doll(p>=50);$('#rt').onclick=()=>start(S.name)}
+window.__exam={Q,ORDER,get S(){return S}};
+login();
+</script></body></html>

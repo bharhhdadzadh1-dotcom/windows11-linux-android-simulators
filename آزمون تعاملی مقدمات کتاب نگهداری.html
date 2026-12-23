@@ -1,0 +1,3887 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05080d">
+<title>آزمون کاربری ویندوز 11</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    font-family:
+        Tahoma,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:#030609;
+    color:#f5f8fb;
+    overflow-x:hidden;
+}
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-20;
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(0,108,255,.27),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 12%,
+            rgba(157,80,0,.18),
+            transparent 27%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(0,82,170,.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #010306 0%,
+            #07111c 38%,
+            #03070d 70%,
+            #080604 100%
+        );
+}
+
+.background::before{
+    content:"";
+    position:absolute;
+    inset:-40%;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 25%,
+            rgba(37,154,255,.045) 26%,
+            transparent 27%,
+            transparent 52%,
+            rgba(255,177,48,.035) 53%,
+            transparent 54%
+        );
+
+    transform:rotate(-8deg);
+    animation:bgMove 18s linear infinite;
+}
+
+@keyframes bgMove{
+    from{
+        transform:translateX(-4%) rotate(-8deg);
+    }
+
+    to{
+        transform:translateX(4%) rotate(-8deg);
+    }
+}
+
+.light{
+    position:absolute;
+    width:430px;
+    height:430px;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:.14;
+}
+
+.light.one{
+    background:#006eff;
+    top:-160px;
+    right:-130px;
+}
+
+.light.two{
+    background:#ff9d00;
+    bottom:-180px;
+    left:-140px;
+}
+
+
+/* =====================================================
+   WINDOWS LOGO
+===================================================== */
+
+.windows-logo-bg{
+    position:fixed;
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:min(680px,85vw);
+    height:min(680px,85vw);
+
+    z-index:-10;
+    pointer-events:none;
+
+    opacity:.065;
+
+    filter:
+        drop-shadow(0 0 28px rgba(0,126,255,.65))
+        drop-shadow(0 0 75px rgba(0,80,255,.30));
+}
+
+.windows-logo-bg svg{
+    width:100%;
+    height:100%;
+}
+
+
+/* =====================================================
+   APP
+===================================================== */
+
+.app{
+    width:100%;
+    min-height:100vh;
+
+    padding:22px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.screen{
+    width:100%;
+    max-width:1050px;
+}
+
+
+/* =====================================================
+   START SCREEN
+===================================================== */
+
+.start-screen{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-height:calc(100vh - 44px);
+}
+
+.start-card{
+    position:relative;
+
+    width:min(780px,100%);
+
+    padding:48px 46px 42px;
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,34,54,.94),
+            rgba(3,8,14,.96)
+        );
+
+    border:1px solid rgba(64,164,245,.42);
+
+    border-radius:30px;
+
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.70),
+        inset 0 1px rgba(255,255,255,.10),
+        0 0 55px rgba(0,100,255,.10);
+
+    backdrop-filter:blur(24px);
+
+    overflow:hidden;
+}
+
+.start-card::before,
+.quiz-card::before,
+.result-card::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+        linear-gradient(
+            125deg,
+            rgba(255,255,255,.08),
+            transparent 22%,
+            transparent 65%,
+            rgba(0,136,255,.06)
+        );
+}
+
+.start-card::after,
+.quiz-card::after,
+.result-card::after{
+    content:"";
+
+    position:absolute;
+
+    width:300px;
+    height:300px;
+
+    top:-180px;
+    right:-130px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,143,255,.20),
+            transparent 70%
+        );
+
+    filter:blur(30px);
+
+    pointer-events:none;
+}
+
+
+/* WINDOWS ICON */
+
+.windows-icon{
+    position:relative;
+    z-index:1;
+
+    width:100px;
+    height:100px;
+
+    margin:0 auto 25px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:27px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #1288ff,
+            #06458e 55%,
+            #041c39
+        );
+
+    border:1px solid rgba(139,210,255,.65);
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.35),
+        inset 0 -12px 28px rgba(0,0,0,.28),
+        0 0 38px rgba(0,119,255,.36);
+}
+
+.windows-icon svg{
+    width:68px;
+    height:68px;
+
+    fill:white;
+
+    filter:
+        drop-shadow(0 3px 8px rgba(0,0,0,.35));
+}
+
+
+/* TITLE */
+
+.start-title{
+    position:relative;
+    z-index:1;
+
+    font-size:clamp(30px,5.3vw,48px);
+
+    font-weight:900;
+
+    line-height:1.5;
+
+    letter-spacing:-1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff 0%,
+            #6bcaff 35%,
+            #ffe2a1 68%,
+            #ffffff 100%
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+
+.start-subtitle{
+    position:relative;
+    z-index:1;
+
+    margin-top:13px;
+
+    color:#b1c5d6;
+
+    font-size:18px;
+    line-height:2;
+}
+
+
+/* DESIGNER */
+
+.designer{
+    position:relative;
+    z-index:1;
+
+    margin-top:21px;
+
+    padding:12px 18px;
+
+    width:100%;
+
+    text-align:center;
+
+    font-size:clamp(15px,3.5vw,18px);
+
+    line-height:1.9;
+
+    color:#b8c8d6;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,91,170,.13),
+            rgba(123,71,0,.10)
+        );
+
+    border:1px solid rgba(92,164,218,.18);
+
+    border-radius:15px;
+}
+
+.designer strong{
+    color:#69caff;
+}
+
+
+/* INFO */
+
+.info-grid{
+    position:relative;
+    z-index:1;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:14px;
+
+    margin:30px 0;
+}
+
+.info-box{
+    padding:19px 10px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20,61,92,.56),
+            rgba(5,16,27,.82)
+        );
+
+    border:1px solid rgba(83,174,255,.23);
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.07),
+        0 10px 30px rgba(0,0,0,.25);
+}
+
+.info-number{
+    display:block;
+
+    color:#6ed0ff;
+
+    font-size:28px;
+
+    font-weight:900;
+}
+
+.info-label{
+    display:block;
+
+    margin-top:6px;
+
+    color:#a2b5c6;
+
+    font-size:15px;
+}
+
+
+/* INPUT */
+
+.name-input{
+    position:relative;
+    z-index:1;
+
+    width:100%;
+
+    padding:18px 21px;
+
+    border-radius:17px;
+
+    border:1px solid rgba(89,177,255,.38);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(1,14,25,.95),
+            rgba(12,31,48,.80)
+        );
+
+    color:white;
+
+    font-size:18px;
+
+    font-family:inherit;
+
+    outline:none;
+
+    text-align:right;
+
+    transition:.25s;
+}
+
+.name-input::placeholder{
+    color:#7c91a4;
+}
+
+.name-input:focus{
+    border-color:#42b5ff;
+
+    box-shadow:
+        0 0 0 3px rgba(0,132,255,.10),
+        0 0 30px rgba(0,132,255,.22);
+}
+
+
+/* START BUTTON */
+
+.start-btn{
+    position:relative;
+    z-index:1;
+
+    width:100%;
+
+    margin-top:18px;
+
+    padding:18px;
+
+    border:1px solid rgba(255,211,116,.55);
+
+    border-radius:17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #bd1f2d 0%,
+            #8b101c 38%,
+            #bd7612 73%,
+            #e2a82c 100%
+        );
+
+    color:white;
+
+    font-size:19px;
+
+    font-weight:900;
+
+    font-family:inherit;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 13px 35px rgba(139,20,20,.30),
+        0 0 25px rgba(220,145,20,.12),
+        inset 0 1px rgba(255,255,255,.28);
+
+    transition:.25s;
+}
+
+.start-btn:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 18px 45px rgba(180,30,25,.40),
+        0 0 30px rgba(255,166,30,.18);
+}
+
+.start-btn:active{
+    transform:scale(.985);
+}
+
+
+/* =====================================================
+   QUIZ
+===================================================== */
+
+.quiz-screen{
+    display:none;
+
+    min-height:calc(100vh - 44px);
+
+    align-items:center;
+    justify-content:center;
+}
+
+.quiz-wrapper{
+    position:relative;
+
+    width:100%;
+    max-width:980px;
+}
+
+.quiz-top{
+    display:flex;
+
+    align-items:center;
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin-bottom:13px;
+}
+
+.student-name{
+    padding:11px 16px;
+
+    border-radius:13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(7,30,49,.84),
+            rgba(48,28,8,.48)
+        );
+
+    border:1px solid rgba(68,161,231,.28);
+
+    color:#b2cde0;
+
+    font-size:15px;
+}
+
+.timer{
+    direction:ltr;
+
+    min-width:120px;
+
+    text-align:center;
+
+    padding:11px 16px;
+
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,42,70,.92),
+            rgba(2,13,24,.96)
+        );
+
+    border:1px solid rgba(59,164,255,.44);
+
+    color:#75d0ff;
+
+    font-size:20px;
+
+    font-weight:900;
+
+    box-shadow:
+        0 0 25px rgba(0,125,255,.13),
+        inset 0 1px rgba(255,255,255,.08);
+}
+
+.timer.warning{
+    color:#ffb0a9;
+
+    border-color:
+        rgba(255,82,82,.70);
+
+    box-shadow:
+        0 0 28px rgba(255,50,50,.18);
+
+    animation:timerPulse 1s infinite;
+}
+
+@keyframes timerPulse{
+    50%{
+        transform:scale(1.025);
+    }
+}
+
+
+/* PROGRESS */
+
+.progress-wrap{
+    height:9px;
+
+    margin-bottom:16px;
+
+    background:rgba(255,255,255,.07);
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(83,166,226,.15);
+}
+
+.progress-bar{
+    height:100%;
+
+    width:0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0059c9,
+            #1daaff,
+            #7bdcff,
+            #e4ad42
+        );
+
+    border-radius:50px;
+
+    box-shadow:
+        0 0 15px rgba(0,150,255,.55);
+
+    transition:width .35s ease;
+}
+
+
+/* QUESTION NUMBERS */
+
+.question-nav{
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:7px;
+
+    margin-bottom:17px;
+}
+
+.question-number{
+    width:35px;
+    height:35px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25,44,62,.92),
+            rgba(5,13,22,.96)
+        );
+
+    border:1px solid rgba(87,143,182,.22);
+
+    color:#7890a4;
+
+    font-size:13px;
+
+    font-weight:900;
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.06);
+
+    transition:.25s;
+}
+
+.question-number.current{
+    color:white;
+
+    border-color:#37b4ff;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0a83e2,
+            #06468b
+        );
+
+    box-shadow:
+        0 0 20px rgba(0,143,255,.34),
+        inset 0 1px rgba(255,255,255,.28);
+
+    transform:translateY(-2px);
+}
+
+.question-number.answered{
+    color:#caffea;
+
+    border-color:
+        rgba(39,225,147,.42);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(8,106,80,.65),
+            rgba(4,38,31,.82)
+        );
+}
+
+
+/* =====================================================
+   QUIZ CARD
+===================================================== */
+
+.quiz-card{
+    position:relative;
+
+    overflow:hidden;
+
+    width:100%;
+
+    min-height:520px;
+
+    padding:37px 42px 38px;
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,28,46,.90),
+            rgba(3,9,16,.95)
+        );
+
+    border:1px solid rgba(70,163,238,.37);
+
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.65),
+        inset 0 1px rgba(255,255,255,.09),
+        0 0 50px rgba(0,94,255,.08);
+
+    backdrop-filter:blur(23px);
+}
+
+
+/* LARGE LOGO BEHIND EVERY QUESTION */
+
+.question-windows-logo{
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:min(620px,80vw);
+    height:min(620px,80vw);
+
+    transform:translate(-50%,-50%);
+
+    opacity:.075;
+
+    pointer-events:none;
+
+    filter:
+        drop-shadow(0 0 25px rgba(0,132,255,.7))
+        drop-shadow(0 0 60px rgba(0,80,255,.35));
+}
+
+.question-windows-logo svg{
+    width:100%;
+    height:100%;
+}
+
+
+/* CONTENT */
+
+.quiz-content{
+    position:relative;
+    z-index:2;
+}
+
+.question-meta{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin-bottom:17px;
+}
+
+.question-count{
+    color:#71caff;
+
+    font-size:16px;
+
+    font-weight:900;
+}
+
+.question-tag{
+    padding:7px 13px;
+
+    border-radius:50px;
+
+    color:#a6bdd0;
+
+    font-size:13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,119,210,.09),
+            rgba(182,116,16,.08)
+        );
+
+    border:1px solid rgba(63,152,219,.17);
+}
+
+
+/* QUESTION HEADING */
+
+.question-heading{
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-bottom:28px;
+}
+
+.question-icon{
+    flex:0 0 70px;
+
+    width:70px;
+    height:70px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:21px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13,105,177,.78),
+            rgba(5,28,49,.94)
+        );
+
+    border:1px solid rgba(87,185,255,.44);
+
+    box-shadow:
+        0 0 28px rgba(0,126,255,.16),
+        inset 0 1px rgba(255,255,255,.16);
+}
+
+.question-icon svg{
+    width:39px;
+    height:39px;
+
+    stroke:#79d5ff;
+
+    fill:none;
+
+    stroke-width:1.8;
+
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.question-title{
+    font-size:clamp(22px,3.2vw,28px);
+
+    line-height:2;
+
+    color:#f7fbff;
+
+    font-weight:900;
+}
+
+
+/* =====================================================
+   OPTIONS
+===================================================== */
+
+.options{
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:16px;
+}
+
+.option{
+    position:relative;
+
+    min-height:84px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px 18px;
+
+    border-radius:19px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(18,47,70,.82),
+            rgba(4,14,25,.95)
+        );
+
+    border:1px solid rgba(81,151,201,.27);
+
+    color:#e4f1fa;
+
+    cursor:pointer;
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.07),
+        0 9px 25px rgba(0,0,0,.24);
+
+    overflow:hidden;
+
+    transition:
+        transform .22s,
+        border-color .22s,
+        box-shadow .22s,
+        background .22s;
+}
+
+.option::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    bottom:0;
+
+    right:0;
+
+    width:5px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #087cff,
+            #23c8ff
+        );
+
+    opacity:0;
+
+    transition:.25s;
+}
+
+.option::after{
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    left:-75px;
+    top:-65px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,140,255,.12),
+            transparent 70%
+        );
+
+    filter:blur(15px);
+
+    opacity:0;
+
+    transition:.25s;
+}
+
+.option:hover{
+    transform:translateY(-3px);
+
+    border-color:
+        rgba(61,177,255,.68);
+
+    box-shadow:
+        0 14px 32px rgba(0,0,0,.32),
+        0 0 22px rgba(0,126,255,.14),
+        inset 0 1px rgba(255,255,255,.10);
+}
+
+.option:hover::before,
+.option:hover::after{
+    opacity:1;
+}
+
+.option-letter{
+    flex:0 0 44px;
+
+    width:44px;
+    height:44px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:13px;
+
+    color:#78d1ff;
+
+    font-size:16px;
+
+    font-weight:900;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(19,99,161,.78),
+            rgba(3,25,43,.96)
+        );
+
+    border:1px solid rgba(75,170,235,.34);
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.13);
+}
+
+.option-text{
+    position:relative;
+    z-index:2;
+
+    flex:1;
+
+    font-size:17px;
+
+    line-height:2;
+
+    font-weight:500;
+}
+
+.option.correct{
+    border-color:
+        rgba(47,235,151,.74);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(8,109,79,.82),
+            rgba(3,35,29,.95)
+        );
+
+    box-shadow:
+        0 0 28px rgba(29,220,137,.17),
+        inset 0 1px rgba(166,255,216,.18);
+}
+
+.option.correct::before{
+    opacity:1;
+
+    background:
+        linear-gradient(
+            180deg,
+            #22f29c,
+            #0ba86d
+        );
+}
+
+.option.correct .option-letter{
+    color:#caffea;
+
+    border-color:
+        rgba(77,255,176,.50);
+
+    background:
+        rgba(0,142,93,.40);
+}
+
+.option.wrong{
+    border-color:
+        rgba(255,82,91,.78);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(123,28,39,.82),
+            rgba(42,7,15,.95)
+        );
+
+    box-shadow:
+        0 0 28px rgba(255,48,64,.16),
+        inset 0 1px rgba(255,180,180,.12);
+}
+
+.option.wrong::before{
+    opacity:1;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ff5965,
+            #b81429
+        );
+}
+
+.option.wrong .option-letter{
+    color:#ffd0d4;
+
+    border-color:
+        rgba(255,90,100,.50);
+
+    background:
+        rgba(144,18,35,.45);
+}
+
+.option.disabled{
+    cursor:default;
+}
+
+.option.disabled:hover{
+    transform:none;
+}
+
+
+/* =====================================================
+   EXPLANATION
+===================================================== */
+
+.explanation{
+    display:none;
+
+    margin-top:20px;
+
+    padding:19px 21px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(13,54,82,.67),
+            rgba(5,19,31,.84)
+        );
+
+    border:1px solid rgba(76,168,225,.26);
+
+    color:#c5d9e8;
+
+    font-size:16px;
+
+    line-height:2.1;
+}
+
+.explanation strong{
+    color:#68ccff;
+}
+
+
+/* SUCCESS */
+
+.success-message{
+    display:none;
+
+    margin-top:14px;
+
+    padding:15px 17px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    color:#aaffd8;
+
+    font-size:16px;
+
+    font-weight:900;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(8,119,83,.27),
+            rgba(2,47,35,.40)
+        );
+
+    border:1px solid rgba(47,225,151,.28);
+
+    box-shadow:
+        0 0 22px rgba(28,220,142,.08);
+}
+
+
+/* =====================================================
+   NAVIGATION BUTTONS
+===================================================== */
+
+.navigation-buttons{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:12px;
+
+    margin-top:19px;
+}
+
+.next-btn,
+.previous-btn{
+    display:none;
+
+    width:100%;
+
+    padding:17px;
+
+    border-radius:16px;
+
+    color:white;
+
+    font-family:inherit;
+
+    font-size:18px;
+
+    font-weight:900;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.next-btn{
+    border:1px solid rgba(255,205,106,.48);
+
+    background:
+        linear-gradient(
+            135deg,
+            #bd1f2d,
+            #8e1420 48%,
+            #b87716
+        );
+
+    box-shadow:
+        0 11px 31px rgba(135,20,25,.27),
+        inset 0 1px rgba(255,255,255,.20);
+}
+
+.next-btn:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 16px 38px rgba(140,20,25,.34),
+        0 0 22px rgba(230,150,30,.13);
+}
+
+.previous-btn{
+    border:1px solid rgba(92,166,218,.40);
+
+    background:
+        linear-gradient(
+            135deg,
+            #172f45,
+            #081522 52%,
+            #0b4d78
+        );
+
+    color:#d9efff;
+
+    box-shadow:
+        0 10px 28px rgba(0,0,0,.25),
+        inset 0 1px rgba(255,255,255,.12);
+}
+
+.previous-btn:hover{
+    transform:translateY(-2px);
+
+    border-color:
+        rgba(100,194,255,.70);
+
+    box-shadow:
+        0 15px 34px rgba(0,0,0,.32),
+        0 0 20px rgba(0,136,255,.15);
+}
+
+.previous-btn:disabled{
+    opacity:.35;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+    box-shadow:none;
+}
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+.result-screen{
+    display:none;
+
+    min-height:calc(100vh - 44px);
+
+    justify-content:center;
+    align-items:center;
+}
+
+.result-card{
+    position:relative;
+
+    overflow:hidden;
+
+    width:min(740px,100%);
+
+    padding:48px;
+
+    text-align:center;
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(12,34,54,.94),
+            rgba(3,10,17,.97)
+        );
+
+    border:1px solid rgba(72,170,242,.38);
+
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.68),
+        inset 0 1px rgba(255,255,255,.09);
+}
+
+.result-icon{
+    position:relative;
+    z-index:1;
+
+    width:94px;
+    height:94px;
+
+    margin:0 auto 21px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0d8fff,
+            #073c79 55%,
+            #8c4d08
+        );
+
+    border:1px solid rgba(160,215,255,.55);
+
+    box-shadow:
+        0 0 42px rgba(0,132,255,.32);
+}
+
+.result-icon svg{
+    width:48px;
+    height:48px;
+
+    stroke:white;
+
+    fill:none;
+
+    stroke-width:2;
+
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.result-title{
+    position:relative;
+    z-index:1;
+
+    font-size:34px;
+
+    font-weight:900;
+
+    color:#f3fbff;
+}
+
+.result-name{
+    position:relative;
+    z-index:1;
+
+    margin-top:10px;
+
+    color:#73ccff;
+
+    font-size:19px;
+}
+
+.score{
+    position:relative;
+    z-index:1;
+
+    margin:30px auto;
+
+    font-size:68px;
+
+    line-height:1;
+
+    font-weight:900;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #54c5ff 55%,
+            #e1a739
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+
+    filter:
+        drop-shadow(
+            0 0 18px rgba(0,139,255,.20)
+        );
+}
+
+.result-grid{
+    position:relative;
+    z-index:1;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+}
+
+.result-box{
+    padding:19px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17,53,79,.62),
+            rgba(4,17,28,.82)
+        );
+
+    border:1px solid rgba(74,158,216,.22);
+}
+
+.result-box span{
+    display:block;
+
+    color:#8ba5b8;
+
+    font-size:14px;
+}
+
+.result-box strong{
+    display:block;
+
+    margin-top:6px;
+
+    color:#e4f7ff;
+
+    font-size:27px;
+}
+
+.motivation{
+    position:relative;
+    z-index:1;
+
+    margin-top:19px;
+
+    padding:17px;
+
+    border-radius:16px;
+
+    color:#b5e2fa;
+
+    font-size:16px;
+
+    line-height:2;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,104,186,.10),
+            rgba(156,91,11,.07)
+        );
+
+    border:1px solid rgba(70,164,228,.18);
+}
+
+.restart-btn{
+    position:relative;
+    z-index:1;
+
+    width:100%;
+
+    margin-top:19px;
+
+    padding:17px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #bd1f2d,
+            #8c1520 45%,
+            #bc7a16
+        );
+
+    border:1px solid rgba(255,205,106,.48);
+
+    color:white;
+
+    font-family:inherit;
+
+    font-size:18px;
+
+    font-weight:900;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 12px 32px rgba(0,101,255,.12);
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:760px){
+
+    .app{
+        padding:12px;
+    }
+
+    .start-screen,
+    .quiz-screen,
+    .result-screen{
+        min-height:calc(100vh - 24px);
+    }
+
+    .start-card{
+        padding:31px 19px 28px;
+        border-radius:24px;
+    }
+
+    .windows-icon{
+        width:78px;
+        height:78px;
+        border-radius:21px;
+    }
+
+    .windows-icon svg{
+        width:53px;
+        height:53px;
+    }
+
+    .start-subtitle{
+        font-size:15px;
+    }
+
+    .info-grid{
+        gap:8px;
+    }
+
+    .info-box{
+        padding:14px 5px;
+    }
+
+    .info-number{
+        font-size:21px;
+    }
+
+    .info-label{
+        font-size:12px;
+    }
+
+    .name-input{
+        font-size:17px;
+    }
+
+    .quiz-top{
+        align-items:stretch;
+    }
+
+    .student-name{
+        max-width:calc(100% - 125px);
+
+        overflow:hidden;
+
+        white-space:nowrap;
+
+        text-overflow:ellipsis;
+
+        font-size:13px;
+    }
+
+    .timer{
+        min-width:108px;
+        font-size:17px;
+    }
+
+    .question-nav{
+        gap:5px;
+    }
+
+    .question-number{
+        width:30px;
+        height:30px;
+
+        border-radius:8px;
+
+        font-size:11px;
+    }
+
+    .quiz-card{
+        padding:26px 17px 27px;
+
+        min-height:auto;
+
+        border-radius:23px;
+    }
+
+    .question-heading{
+        align-items:flex-start;
+
+        gap:12px;
+
+        margin-bottom:21px;
+    }
+
+    .question-icon{
+        flex:0 0 54px;
+
+        width:54px;
+        height:54px;
+
+        border-radius:15px;
+    }
+
+    .question-icon svg{
+        width:30px;
+        height:30px;
+    }
+
+    .question-title{
+        font-size:19px;
+
+        line-height:2;
+    }
+
+    .options{
+        grid-template-columns:1fr;
+
+        gap:11px;
+    }
+
+    .option{
+        min-height:76px;
+
+        padding:12px 13px;
+
+        border-radius:16px;
+    }
+
+    .option-letter{
+        flex:0 0 38px;
+
+        width:38px;
+        height:38px;
+
+        border-radius:10px;
+
+        font-size:14px;
+    }
+
+    .option-text{
+        font-size:16px;
+
+        line-height:2;
+    }
+
+    .explanation{
+        font-size:15px;
+    }
+
+    .navigation-buttons{
+        grid-template-columns:1fr 1fr;
+
+        gap:8px;
+    }
+
+    .next-btn,
+    .previous-btn{
+        font-size:15px;
+
+        padding:15px 8px;
+    }
+
+    .result-card{
+        padding:34px 19px;
+
+        border-radius:24px;
+    }
+
+    .result-title{
+        font-size:28px;
+    }
+
+    .score{
+        font-size:55px;
+    }
+}
+
+
+@media(max-width:420px){
+
+    .designer{
+        margin-top:13px;
+
+        padding:8px 4px;
+
+        font-size:13px;
+
+        line-height:1.9;
+    }
+
+    .question-number{
+        width:27px;
+        height:27px;
+
+        font-size:10px;
+    }
+
+    .question-nav{
+        gap:4px;
+    }
+
+    .quiz-top{
+        gap:8px;
+    }
+
+    .student-name{
+        padding:9px 10px;
+
+        font-size:11px;
+    }
+
+    .timer{
+        min-width:94px;
+
+        padding:9px 8px;
+
+        font-size:15px;
+    }
+
+    .question-title{
+        font-size:17px;
+    }
+
+    .option-text{
+        font-size:15px;
+    }
+
+    .next-btn,
+    .previous-btn{
+        font-size:14px;
+
+        padding:14px 6px;
+    }
+
+    .result-grid{
+        gap:8px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="light one"></div>
+    <div class="light two"></div>
+</div>
+
+<div class="windows-logo-bg">
+
+<svg viewBox="0 0 512 512"
+     xmlns="http://www.w3.org/2000/svg">
+
+    <path
+        fill="white"
+        d="
+        M32 72
+        244 43
+        v202
+        H32
+        V72
+
+        zm244-33
+        204-28
+        v234
+        H276
+        V39
+
+        zM32 267
+        h212
+        v202
+        L32 440
+        V267
+
+        zm244 0
+        h204
+        v231
+        l-204-29
+        V267z
+        "
+    />
+
+</svg>
+
+</div>
+
+
+<div class="app">
+
+
+<!-- =====================================================
+     START SCREEN
+===================================================== -->
+
+<section
+    class="screen start-screen"
+    id="startScreen">
+
+    <div class="start-card">
+
+
+        <div class="windows-icon">
+
+            <svg viewBox="0 0 512 512"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <path
+                    d="
+                    M32 72
+                    244 43
+                    v202
+                    H32
+                    V72
+
+                    zm244-33
+                    204-28
+                    v234
+                    H276
+                    V39
+
+                    zM32 267
+                    h212
+                    v202
+                    L32 440
+                    V267
+
+                    zm244 0
+                    h204
+                    v231
+                    l-204-29
+                    V267z
+                    "
+                />
+
+            </svg>
+
+        </div>
+
+
+        <h1 class="start-title">
+            آزمون کاربری ویندوز 11
+        </h1>
+
+
+        <p class="start-subtitle">
+            آزمون چهارگزینه‌ای ویژه هنرجویان رشته شبکه و نرم‌افزار
+        </p>
+
+
+        <div class="designer">
+
+            <strong>
+                طراح: بهاره حدادزاده
+            </strong>
+
+            <br>
+
+            هنرآموز کامپیوتر
+
+        </div>
+
+
+        <div class="info-grid">
+
+            <div class="info-box">
+
+                <span class="info-number">
+                    ۲۰
+                </span>
+
+                <span class="info-label">
+                    سؤال
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <span class="info-number">
+                    ۲۵
+                </span>
+
+                <span class="info-label">
+                    دقیقه زمان
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <span class="info-number">
+                    ۲۰
+                </span>
+
+                <span class="info-label">
+                    امتیاز
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <input
+            id="nameInput"
+            class="name-input"
+            type="text"
+            maxlength="50"
+            placeholder="اسم قشنگت رو وارد کن"
+            autocomplete="off"
+        >
+
+
+        <button
+            class="start-btn"
+            onclick="startQuiz()">
+
+            شروع آزمون
+            <span> ◀</span>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUIZ SCREEN
+===================================================== -->
+
+<section
+    class="screen quiz-screen"
+    id="quizScreen">
+
+    <div class="quiz-wrapper">
+
+
+        <div class="quiz-top">
+
+            <div
+                class="student-name"
+                id="studentDisplay">
+
+                هنرجو
+
+            </div>
+
+
+            <div
+                class="timer"
+                id="timer">
+
+                25:00
+
+            </div>
+
+        </div>
+
+
+        <div class="progress-wrap">
+
+            <div
+                class="progress-bar"
+                id="progressBar">
+            </div>
+
+        </div>
+
+
+        <div
+            class="question-nav"
+            id="questionNav">
+        </div>
+
+
+        <div class="quiz-card">
+
+
+            <div class="question-windows-logo">
+
+                <svg
+                    viewBox="0 0 512 512"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        fill="white"
+                        d="
+                        M32 72
+                        244 43
+                        v202
+                        H32
+                        V72
+
+                        zm244-33
+                        204-28
+                        v234
+                        H276
+                        V39
+
+                        zM32 267
+                        h212
+                        v202
+                        L32 440
+                        V267
+
+                        zm244 0
+                        h204
+                        v231
+                        l-204-29
+                        V267z
+                        "
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <div class="quiz-content">
+
+
+                <div class="question-meta">
+
+                    <div
+                        class="question-count"
+                        id="questionCount">
+
+                        سؤال ۱ از ۲۰
+
+                    </div>
+
+
+                    <div class="question-tag">
+
+                        کاربری ویندوز 11
+
+                    </div>
+
+                </div>
+
+
+                <div class="question-heading">
+
+                    <div
+                        class="question-icon"
+                        id="questionIcon">
+                    </div>
+
+
+                    <h2
+                        class="question-title"
+                        id="questionTitle">
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="options"
+                    id="options">
+                </div>
+
+
+                <div
+                    class="explanation"
+                    id="explanation">
+                </div>
+
+
+                <div
+                    class="success-message"
+                    id="successMessage">
+
+                    آفرین، درست حل کردی مهندس آینده 🌟
+
+                </div>
+
+
+                <!-- دکمه‌های جابه‌جایی بین سؤال‌ها -->
+
+                <div class="navigation-buttons">
+
+                    <button
+                        class="previous-btn"
+                        id="previousBtn"
+                        onclick="previousQuestion()">
+
+                        ▶ سؤال قبلی
+
+                    </button>
+
+
+                    <button
+                        class="next-btn"
+                        id="nextBtn"
+                        onclick="nextQuestion()">
+
+                        سؤال بعدی ◀
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RESULT
+===================================================== -->
+
+<section
+    class="screen result-screen"
+    id="resultScreen">
+
+    <div class="result-card">
+
+
+        <div class="result-icon">
+
+            <svg viewBox="0 0 64 64">
+
+                <path d="M16 34l11 11 22-25"/>
+
+            </svg>
+
+        </div>
+
+
+        <h2 class="result-title">
+
+            آزمون به پایان رسید
+
+        </h2>
+
+
+        <div
+            class="result-name"
+            id="resultName">
+        </div>
+
+
+        <div class="score">
+
+            <span id="scoreValue">
+                ۰
+            </span>
+
+            <small style="font-size:24px">
+                / ۲۰
+            </small>
+
+        </div>
+
+
+        <div class="result-grid">
+
+
+            <div class="result-box">
+
+                <span>
+                    پاسخ‌های صحیح
+                </span>
+
+                <strong id="correctCount">
+                    ۰
+                </strong>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <span>
+                    پاسخ‌های غلط
+                </span>
+
+                <strong id="wrongCount">
+                    ۰
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="motivation"
+            id="motivation">
+        </div>
+
+
+        <button
+            class="restart-btn"
+            onclick="restartQuiz()">
+
+            شرکت مجدد در آزمون
+
+        </button>
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   QUESTIONS
+===================================================== */
+
+const questions = [
+
+{
+    title:"سیستم‌عامل چیست؟",
+
+    options:[
+        "نرم‌افزاری پایه که منابع سخت‌افزاری را مدیریت کرده و امکان اجرای برنامه‌ها و ارتباط کاربر با رایانه را فراهم می‌کند.",
+        "نرم‌افزاری کاربردی که وظیفه اصلی آن ویرایش تصاویر و طراحی گرافیکی است.",
+        "برنامه‌ای مدیریتی که فقط وظیفه اتصال رایانه به شبکه و اینترنت را بر عهده دارد.",
+        "نرم‌افزاری سیستمی که بیشتر برای ذخیره‌سازی و پشتیبان‌گیری از فایل‌های شخصی استفاده می‌شود."
+    ],
+
+    answer:0,
+
+    explanation:
+        "سیستم‌عامل مانند Windows 11 منابع سخت‌افزاری، فایل‌ها، حافظه، برنامه‌های در حال اجرا و ارتباط کاربر با رایانه را مدیریت می‌کند."
+},
+
+
+{
+    title:"برای هنرجوی رشته شبکه و نرم‌افزار، در بسیاری از شرایط لپ‌تاپ چه مزیتی نسبت به رایانه رومیزی دارد؟",
+
+    options:[
+        "قابلیت حمل آسان دارد و هنرجو می‌تواند برای کلاس، تمرین و انجام پروژه آن را در مکان‌های مختلف استفاده کند.",
+        "معمولاً پردازنده آن از تمام رایانه‌های رومیزی قوی‌تر است و هیچ محدودیتی در ارتقای قطعات ندارد.",
+        "برای استفاده از نرم‌افزارهای تخصصی نیازی به سیستم‌عامل و نصب درایورهای سخت‌افزاری ندارد.",
+        "به دلیل استفاده از باتری، برای اجرای نرم‌افزارها و فعالیت‌های پردازشی به برق شهری یا شارژ باتری وابسته نیست."
+    ],
+
+    answer:0,
+
+    explanation:
+        "مهم‌ترین مزیت لپ‌تاپ برای یک هنرجو، قابلیت حمل آن است؛ البته قدرت پردازنده، RAM، SSD و قابلیت ارتقا نیز هنگام خرید باید بررسی شود."
+},
+
+
+{
+    title:"برای انتخاب یک لپ‌تاپ مناسب هنرجوی رشته شبکه و نرم‌افزار، کدام مجموعه مشخصات اهمیت بیشتری دارد؟",
+
+    options:[
+        "پردازنده، مقدار RAM، نوع و ظرفیت فضای ذخیره‌سازی و توان گرافیکی دستگاه",
+        "رنگ بدنه، نوع طراحی ظاهری و تعداد پورت‌های USB بدون توجه به مشخصات پردازنده",
+        "اندازه صفحه‌نمایش، کیفیت بلندگو و نوع وب‌کم بدون توجه جدی به RAM و فضای ذخیره‌سازی",
+        "وزن دستگاه، نوع صفحه‌کلید و رنگ بدنه بدون بررسی قدرت پردازشی و حافظه سیستم"
+    ],
+
+    answer:0,
+
+    explanation:
+        "برای فعالیت‌های آموزشی رشته شبکه و نرم‌افزار، CPU، RAM و SSD اهمیت زیادی دارند و GPU نیز با توجه به نوع نرم‌افزارهای مورد استفاده باید بررسی شود."
+},
+
+
+{
+    title:"برای یک لپ‌تاپ مناسب رشته شبکه و نرم‌افزار، حداقل مقدار پیشنهادی RAM در این آزمون چقدر است؟",
+
+    options:[
+        "۱۶ گیگابایت؛ تا اجرای هم‌زمان چند برنامه و ابزار آموزشی با روانی بیشتری انجام شود.",
+        "۸ گیگابایت؛ که برای تمام شرایط، از اجرای چند ماشین مجازی تا نرم‌افزارهای سنگین، کاملاً کافی است.",
+        "۴ گیگابایت؛ که بیشتر برای اجرای سیستم‌عامل و چند برنامه ساده مناسب است.",
+        "۳۲ گیگابایت؛ که حداقل مقدار موردنیاز برای نصب و اجرای Windows 11 محسوب می‌شود."
+    ],
+
+    answer:0,
+
+    explanation:
+        "در این آزمون ۱۶ گیگابایت RAM به عنوان حداقل پیشنهادی در نظر گرفته شده است؛ به‌خصوص زمانی که چند برنامه یا محیط مجازی هم‌زمان اجرا شوند."
+},
+
+
+{
+    title:"RAM در رایانه چه نقشی دارد؟",
+
+    options:[
+        "حافظه سریع و موقتی سیستم است که اطلاعات و برنامه‌های در حال اجرا را نگهداری می‌کند و به اجرای روان‌تر آن‌ها کمک می‌کند.",
+        "حافظه‌ای دائمی است که فایل‌ها حتی پس از خاموش شدن رایانه بدون نیاز به SSD یا HDD در آن باقی می‌مانند.",
+        "قطعه‌ای است که وظیفه اصلی آن پردازش دستورهای برنامه‌ها و اجرای محاسبات مربوط به CPU است.",
+        "حافظه‌ای اختصاصی برای نگهداری دائمی فایل‌های گرافیکی است که معمولاً جایگزین فضای ذخیره‌سازی اصلی می‌شود."
+    ],
+
+    answer:0,
+
+    explanation:
+        "RAM حافظه‌ای سریع و موقتی است. اطلاعات مربوط به برنامه‌های در حال اجرا در آن قرار می‌گیرد و با خاموش شدن سیستم اطلاعات موقتی آن از بین می‌رود."
+},
+
+
+{
+    title:"CPU یا پردازنده چه وظیفه‌ای در رایانه دارد؟",
+
+    options:[
+        "دستورهای برنامه‌ها را پردازش و اجرا می‌کند و بخش اصلی محاسبات و پردازش عمومی رایانه را انجام می‌دهد.",
+        "وظیفه اصلی آن ذخیره دائمی فایل‌ها و نگهداری اطلاعات کاربر حتی پس از خاموش شدن رایانه است.",
+        "بخش اصلی آن نمایش تصاویر و ویدئوها روی صفحه‌نمایش است و عملیات پردازشی دیگر را انجام نمی‌دهد.",
+        "وظیفه اصلی آن برقراری ارتباط بی‌سیم با شبکه‌های Wi-Fi و مدیریت اتصال اینترنت است."
+    ],
+
+    answer:0,
+
+    explanation:
+        "CPU یا واحد پردازش مرکزی، دستورهای برنامه‌ها را اجرا می‌کند و یکی از مهم‌ترین اجزای پردازشی رایانه است."
+},
+
+
+{
+    title:"برای یک لپ‌تاپ مناسب هنرجوی رشته شبکه و نرم‌افزار، کدام گزینه درباره پردازنده Intel مناسب‌تر است؟",
+
+    options:[
+        "Core i5 یا بالاتر، ترجیحاً نسل ۱۱ یا بالاتر، انتخاب متعادل‌تری برای بسیاری از کارهای آموزشی این رشته است.",
+        "Core i3 نسل‌های قدیمی همیشه انتخاب بهتری است، چون مصرف انرژی کمتر آن باعث افزایش قطعی سرعت تمام نرم‌افزارها می‌شود.",
+        "Celeron و Pentium قدیمی برای کارهای برنامه‌نویسی و شبکه معمولاً از Core i5 نسل‌های جدید عملکرد بهتری دارند.",
+        "نسل پردازنده اهمیت چندانی ندارد و فقط نام Core کافی است تا بتوان عملکرد واقعی پردازنده را مشخص کرد."
+    ],
+
+    answer:0,
+
+    explanation:
+        "Core i5 نسل ۱۱ یا بالاتر در کنار RAM و SSD مناسب، برای بسیاری از فعالیت‌های آموزشی رشته شبکه و نرم‌افزار انتخاب مناسبی است."
+},
+
+
+{
+    title:"پردازنده‌های Celeron و Pentium قدیمی برای استفاده یک هنرجوی رشته شبکه و نرم‌افزار چگونه ارزیابی می‌شوند؟",
+
+    options:[
+        "معمولاً توان پردازشی پایین‌تری دارند و برای خرید یک سیستم جدید، در مقایسه با Coreهای جدید انتخاب اول محسوب نمی‌شوند.",
+        "به دلیل مصرف انرژی کمتر، معمولاً برای اجرای ماشین‌های مجازی و محیط‌های برنامه‌نویسی سنگین مناسب‌تر از Core i5 هستند.",
+        "از نظر توان پردازشی تفاوت قابل توجهی با Core i5 نسل‌های جدید ندارند و انتخاب بین آن‌ها بیشتر به ظاهر لپ‌تاپ بستگی دارد.",
+        "در کارهای چندوظیفه‌ای معمولاً عملکرد بهتری دارند، زیرا تعداد برنامه‌های بیشتری را بدون نیاز به RAM بیشتر مدیریت می‌کنند."
+    ],
+
+    answer:0,
+
+    explanation:
+        "مدل‌های قدیمی Celeron و Pentium معمولاً توان پردازشی پایین‌تری دارند و برای سیستم جدید مخصوصاً در صورت اجرای نرم‌افزارهای مختلف، انتخاب اول نیستند."
+},
+
+
+{
+    title:"در پردازنده Intel Core i5-1335، عدد «۱۳» در ابتدای شماره مدل به چه چیزی اشاره دارد؟",
+
+    options:[
+        "نسل سیزدهم پردازنده را نشان می‌دهد.",
+        "تعداد هسته‌های پردازنده را نشان می‌دهد.",
+        "ظرفیت RAM پیشنهادی پردازنده را بر حسب گیگابایت نشان می‌دهد.",
+        "حداکثر فرکانس پردازنده را بر حسب گیگاهرتز نشان می‌دهد."
+    ],
+
+    answer:0,
+
+    explanation:
+        "در نام‌گذاری مدل‌های جدید Intel، عدد 13 در ابتدای بخش عددی مدل مانند 1335 به نسل سیزدهم اشاره می‌کند."
+},
+
+
+{
+    title:"برای فضای ذخیره‌سازی لپ‌تاپ مناسب رشته شبکه و نرم‌افزار، کدام گزینه منطقی‌تر است؟",
+
+    options:[
+        "SSD با ظرفیت ۵۱۲ گیگابایت یا ۱ ترابایت، ترجیحاً با امکان ارتقا یا اضافه کردن فضای ذخیره‌سازی.",
+        "HDD با ظرفیت بسیار بالا حتی اگر سرعت خواندن و نوشتن آن پایین باشد، زیرا سرعت ذخیره‌سازی در اجرای برنامه‌ها اهمیتی ندارد.",
+        "SSD با ظرفیت ۱۲۸ گیگابایت، زیرا نصب سیستم‌عامل و نرم‌افزارهای آموزشی معمولاً به فضای بیشتری نیاز ندارد.",
+        "استفاده از RAM به عنوان فضای ذخیره‌سازی اصلی، زیرا RAM می‌تواند جایگزین SSD یا HDD شود."
+    ],
+
+    answer:0,
+
+    explanation:
+        "SSD سرعت مناسبی برای اجرای Windows و نرم‌افزارها فراهم می‌کند. ظرفیت ۵۱۲ گیگابایت یا ۱ ترابایت نیز برای بسیاری از کارهای آموزشی مناسب است."
+},
+
+
+{
+    title:"در پیکربندی پیشنهادی این آزمون، حداقل مقدار حافظه گرافیکی موردنظر چقدر است؟",
+
+    options:[
+        "۲ گیگابایت",
+        "۱ گیگابایت",
+        "۴ گیگابایت",
+        "۸ گیگابایت"
+    ],
+
+    answer:0,
+
+    explanation:
+        "در پیکربندی پیشنهادی این آزمون، حداقل ۲ گیگابایت حافظه گرافیکی در نظر گرفته شده است؛ البته نیاز واقعی GPU به نوع کار و نرم‌افزارهای مورد استفاده بستگی دارد."
+},
+
+
+{
+    title:"کدام گزینه یک پیکربندی پیشنهادی متعادل برای هنرجوی رشته شبکه و نرم‌افزار است؟",
+
+    options:[
+        "Core i5 نسل ۱۱ یا بالاتر، RAM 16GB، SSD حداقل 512GB و GPU با حداقل 2GB",
+        "Core i3 نسل قدیمی، RAM 8GB، SSD 128GB و GPU 1GB؛ زیرا این مشخصات برای همه نرم‌افزارهای آموزشی کافی است.",
+        "Celeron قدیمی، RAM 4GB، SSD 256GB و GPU 2GB؛ زیرا قدرت پردازنده در کارهای این رشته اهمیت زیادی ندارد.",
+        "Core i7 قدیمی، RAM 8GB، HDD یک ترابایتی و GPU 1GB؛ زیرا نسل پردازنده و نوع حافظه ذخیره‌سازی تأثیر چندانی ندارد."
+    ],
+
+    answer:0,
+
+    explanation:
+        "Core i5 نسل ۱۱ یا بالاتر، RAM 16GB، SSD حداقل 512GB و GPU با حداقل 2GB یک ترکیب متعادل برای بسیاری از فعالیت‌های آموزشی این رشته است."
+},
+
+
+{
+    title:"برای کپی کردن یک فایل در ویندوز 11 از کدام گزینه استفاده می‌کنیم؟",
+
+    options:[
+        "Copy؛ برای ایجاد یک نسخه از فایل در محل دیگری",
+        "Cut؛ برای ایجاد یک نسخه مستقل از فایل بدون تغییر محل آن",
+        "Rename؛ برای ایجاد نسخه دوم فایل با همان محتوا",
+        "Properties؛ برای انتقال فایل به یک پوشه دیگر"
+    ],
+
+    answer:0,
+
+    explanation:
+        "گزینه Copy محتوای انتخاب‌شده را برای ایجاد یک نسخه در محل دیگری آماده می‌کند."
+},
+
+
+{
+    title:"با کلیک روی دکمه Power در ویندوز 11 کدام مجموعه از گزینه‌ها را می‌توان مشاهده کرد؟",
+
+    options:[
+        "Sleep، Shut down و Restart؛ برای مدیریت وضعیت روشن یا خاموش بودن سیستم",
+        "Copy، Paste و Cut؛ برای مدیریت فایل‌ها و پوشه‌های انتخاب‌شده",
+        "Rename، Share و Properties؛ برای مدیریت ویژگی‌های فایل‌ها و پوشه‌ها",
+        "Lock، Search و Settings؛ برای مدیریت حساب کاربری و تنظیمات سیستم"
+    ],
+
+    answer:0,
+
+    explanation:
+        "منوی Power در ویندوز 11 شامل گزینه‌هایی مانند Sleep، Shut down و Restart است."
+},
+
+
+{
+    title:"وظیفه اصلی Taskbar در ویندوز 11 چیست؟",
+
+    options:[
+        "فراهم کردن دسترسی سریع به برنامه‌ها، نمایش برنامه‌های در حال اجرا و دسترسی به برخی امکانات سیستم",
+        "مدیریت کامل فایل‌های ذخیره‌شده و ایجاد نسخه پشتیبان از تمام اطلاعات شخصی کاربر",
+        "نصب و حذف خودکار سیستم‌عامل و مدیریت تمام درایورهای سخت‌افزاری رایانه",
+        "تقسیم فضای هارددیسک به درایوهای مختلف و مدیریت ساختار پارتیشن‌های سیستم"
+    ],
+
+    answer:0,
+
+    explanation:
+        "Taskbar یا نوار وظیفه برای دسترسی سریع به برنامه‌ها، مشاهده برنامه‌های فعال و برخی امکانات سیستم استفاده می‌شود."
+},
+
+
+{
+    title:"برای ایجاد یک پوشه جدید در ویندوز 11 چه کاری انجام می‌دهیم؟",
+
+    options:[
+        "در فضای خالی راست‌کلیک کرده و از مسیر New > Folder گزینه ایجاد پوشه را انتخاب می‌کنیم.",
+        "روی فضای خالی راست‌کلیک کرده و گزینه Delete را انتخاب می‌کنیم تا ویندوز پوشه جدید ایجاد کند.",
+        "روی یک فایل موجود راست‌کلیک کرده و Properties را انتخاب می‌کنیم تا پوشه‌ای با همان نام ساخته شود.",
+        "پوشه موردنظر را انتخاب کرده و گزینه Rename را می‌زنیم تا یک پوشه جدید در کنار آن ساخته شود."
+    ],
+
+    answer:0,
+
+    explanation:
+        "در محیط File Explorer یا دسکتاپ، با راست‌کلیک روی فضای خالی و انتخاب New > Folder می‌توان پوشه جدید ساخت."
+},
+
+
+{
+    title:"میانبر صفحه‌کلید برای ایجاد یک پوشه جدید در ویندوز چیست؟",
+
+    options:[
+        "Ctrl + Shift + N",
+        "Ctrl + Alt + N",
+        "Ctrl + Shift + F",
+        "Alt + Shift + N"
+    ],
+
+    answer:0,
+
+    explanation:
+        "ترکیب Ctrl + Shift + N میانبر استاندارد ایجاد پوشه جدید در محیط ویندوز است."
+},
+
+
+{
+    title:"برای تغییر نام یک پوشه در ویندوز 11 از کدام گزینه استفاده می‌کنیم؟",
+
+    options:[
+        "Rename؛ برای تغییر نام فایل یا پوشه بدون تغییر محتوای آن",
+        "Properties؛ برای تغییر مستقیم نام پوشه از طریق پنجره تنظیمات عمومی",
+        "Copy؛ برای تغییر نام پوشه هنگام ایجاد نسخه دوم آن",
+        "Share؛ برای تغییر نام پوشه هم‌زمان با اشتراک‌گذاری آن"
+    ],
+
+    answer:0,
+
+    explanation:
+        "گزینه Rename برای تغییر نام فایل‌ها و پوشه‌ها استفاده می‌شود."
+},
+
+
+{
+    title:"منظور از Drive در ویندوز چیست؟",
+
+    options:[
+        "یک فضای ذخیره‌سازی منطقی مانند C: یا D: که برای نگهداری فایل‌ها و پوشه‌ها استفاده می‌شود.",
+        "یک سرویس نرم‌افزاری برای اتصال رایانه به اینترنت که وظیفه اصلی آن مدیریت مرورگر است.",
+        "یک ابزار سیستمی برای خاموش کردن رایانه و تغییر وضعیت برق دستگاه است.",
+        "یک برنامه کاربردی برای اجرای فایل‌های صوتی و تصویری ذخیره‌شده روی رایانه است."
+    ],
+
+    answer:0,
+
+    explanation:
+        "Drive در ویندوز معمولاً به یک فضای ذخیره‌سازی مانند C: یا D: اشاره دارد که می‌توان فایل‌ها و پوشه‌ها را در آن نگهداری کرد."
+},
+
+
+{
+    title:"برای مشاهده درایوهای موجود در کامپیوتر معمولاً به کدام قسمت می‌رویم؟",
+
+    options:[
+        "File Explorer > This PC؛ جایی که درایوها و دستگاه‌های ذخیره‌سازی قابل مشاهده هستند.",
+        "Task Manager؛ بخشی که بیشتر برای مشاهده برنامه‌ها و پردازش‌های در حال اجرا استفاده می‌شود.",
+        "Recycle Bin؛ محلی که فایل‌های حذف‌شده قبل از حذف دائمی در آن نگهداری می‌شوند.",
+        "Settings > Personalization؛ بخشی که بیشتر برای تنظیم ظاهر و شخصی‌سازی ویندوز استفاده می‌شود."
+    ],
+
+    answer:0,
+
+    explanation:
+        "با باز کردن File Explorer و انتخاب This PC می‌توان درایوها و بسیاری از دستگاه‌های ذخیره‌سازی متصل به رایانه را مشاهده کرد."
+}
+
+];
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let preparedQuestions = [];
+
+let currentQuestion = 0;
+
+let correctAnswers = 0;
+
+let answeredQuestions = 0;
+
+let studentName = "";
+
+let timeLeft = 25 * 60;
+
+let timerInterval = null;
+
+let questionAnswered = false;
+
+
+/* =====================================================
+   PERSIAN NUMBERS
+===================================================== */
+
+function toPersianNumber(value){
+
+    return String(value).replace(
+        /[0-9]/g,
+        function(digit){
+
+            return "۰۱۲۳۴۵۶۷۸۹"[digit];
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   SHUFFLE
+===================================================== */
+
+function shuffleArray(array){
+
+    const arr=[...array];
+
+    for(
+        let i=arr.length-1;
+        i>0;
+        i--
+    ){
+
+        const j=
+            Math.floor(
+                Math.random()*(i+1)
+            );
+
+        [arr[i],arr[j]]=
+        [arr[j],arr[i]];
+
+    }
+
+    return arr;
+}
+
+
+/* =====================================================
+   PREPARE
+===================================================== */
+
+function prepareQuestions(){
+
+    preparedQuestions =
+        questions.map(q=>{
+
+            const preparedOptions =
+                q.options.map(
+                    (text,index)=>({
+
+                        text:text,
+
+                        isCorrect:
+                            index===q.answer
+
+                    })
+                );
+
+            return{
+
+                title:q.title,
+
+                explanation:q.explanation,
+
+                options:
+                    shuffleArray(
+                        preparedOptions
+                    ),
+
+                answered:false,
+
+                selectedIndex:null
+
+            };
+
+        });
+
+}
+
+
+/* =====================================================
+   SOUND
+===================================================== */
+
+function playTone(
+    frequency,
+    duration,
+    type="sine"
+){
+
+    try{
+
+        const AudioContext =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        const ctx =
+            new AudioContext();
+
+        const oscillator =
+            ctx.createOscillator();
+
+        const gain =
+            ctx.createGain();
+
+        oscillator.type=type;
+
+        oscillator.frequency.value=
+            frequency;
+
+        gain.gain.setValueAtTime(
+            .0001,
+            ctx.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .15,
+            ctx.currentTime+.01
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .0001,
+            ctx.currentTime+duration
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(ctx.destination);
+
+        oscillator.start();
+
+        oscillator.stop(
+            ctx.currentTime+duration
+        );
+
+    }catch(e){}
+
+}
+
+
+function playCorrectSound(){
+
+    playTone(
+        880,
+        .13,
+        "sine"
+    );
+
+    setTimeout(
+        ()=>{
+            playTone(
+                1175,
+                .18,
+                "sine"
+            );
+        },
+        120
+    );
+
+}
+
+
+function playWrongSound(){
+
+    playTone(
+        220,
+        .25,
+        "sawtooth"
+    );
+
+}
+
+
+/* =====================================================
+   ICONS
+===================================================== */
+
+function getQuestionIcon(index){
+
+    const icons=[
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="9" y="11" width="46" height="35" rx="5"/>
+            <path d="M22 54h20M32 46v8M18 20h28M18 27h17"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="12" y="10" width="40" height="30" rx="4"/>
+            <path d="M7 48h50l-5 6H12z"/>
+            <path d="M25 48h14"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="10" y="10" width="44" height="44" rx="7"/>
+            <path d="M20 21h24M20 30h15M20 39h21M20 48h12"/>
+            <circle cx="47" cy="30" r="3"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="9" y="20" width="46" height="24" rx="4"/>
+            <path d="M16 27h7v10h-7zM28 27h7v10h-7zM40 27h7v10h-7z"/>
+            <path d="M15 44v7M24 44v7M33 44v7M42 44v7M49 44v7"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <path d="M12 49V30M25 49V20M38 49V27M51 49V12"/>
+            <path d="M8 49h48"/>
+            <path d="M12 24l13-9 13 7 13-12"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="18" y="18" width="28" height="28" rx="4"/>
+            <rect x="25" y="25" width="14" height="14" rx="2"/>
+            <path d="M23 8v10M32 8v10M41 8v10M23 46v10M32 46v10M41 46v10M8 23h10M8 32h10M8 41h10M46 23h10M46 32h10M46 41h10"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="22"/>
+            <text x="32" y="39"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-size="18"
+                font-weight="bold">i5</text>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="15" y="15" width="34" height="34" rx="3"/>
+            <path d="M23 23h18v18H23z"/>
+            <path d="M10 22h5M10 32h5M10 42h5M49 22h5M49 32h5M49 42h5"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="23"/>
+            <path d="M32 18v14l9 7"/>
+            <path d="M20 52h24"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="16" y="8" width="32" height="48" rx="5"/>
+            <circle cx="24" cy="21" r="3"/>
+            <circle cx="40" cy="21" r="3"/>
+            <path d="M23 34h18M23 41h18M23 48h10"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="7" y="17" width="50" height="30" rx="4"/>
+            <circle cx="25" cy="32" r="8"/>
+            <circle cx="43" cy="32" r="8"/>
+            <path d="M7 25H3M7 39H3M57 24h4M57 40h4"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <path d="M32 7l5 5 7-1 2 7 6 4-4 6 4 6-6 4-2 7-7-1-5 5-5-5-7 1-2-7-6-4 4-6-4-6 6-4 2-7 7 1z"/>
+            <circle cx="32" cy="32" r="8"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="20" y="20" width="32" height="35" rx="4"/>
+            <path d="M14 44H11a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3h29a3 3 0 0 1 3 3v3"/>
+            <path d="M28 31h16M28 39h12"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <path d="M32 8v23"/>
+            <path d="M20 15a22 22 0 1 0 24 0"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="8" y="11" width="48" height="42" rx="5"/>
+            <path d="M8 42h48"/>
+            <circle cx="19" cy="47" r="2"/>
+            <rect x="26" y="45" width="8" height="5" rx="1"/>
+            <rect x="38" y="45" width="8" height="5" rx="1"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <path d="M7 18a5 5 0 0 1 5-5h16l6 7h18a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5z"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <path d="M12 32h34"/>
+            <path d="M37 20l12 12-12 12"/>
+            <circle cx="13" cy="32" r="7"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <path d="M12 48l4-13L42 9l13 13-26 26z"/>
+            <path d="M35 16l13 13"/>
+            <path d="M10 55h44"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="8" y="15" width="48" height="34" rx="5"/>
+            <path d="M8 39h48"/>
+            <circle cx="45" cy="29" r="2"/>
+            <circle cx="52" cy="29" r="2"/>
+        </svg>`,
+
+        `<svg viewBox="0 0 64 64">
+            <rect x="9" y="9" width="46" height="35" rx="4"/>
+            <path d="M23 55h18M32 44v11"/>
+            <path d="M18 19h28v18H18z"/>
+        </svg>`
+
+    ];
+
+    return icons[index] || icons[0];
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+function startQuiz(){
+
+    const input =
+        document.getElementById(
+            "nameInput"
+        );
+
+    const name =
+        input.value.trim();
+
+    if(!name){
+
+        input.focus();
+
+        input.style.borderColor="#ff5965";
+
+        setTimeout(
+            ()=>{
+                input.style.borderColor="";
+            },
+            1000
+        );
+
+        alert(
+            "اول اسم قشنگت رو وارد کن 😊"
+        );
+
+        return;
+    }
+
+    studentName=name;
+
+    currentQuestion=0;
+
+    correctAnswers=0;
+
+    answeredQuestions=0;
+
+    questionAnswered=false;
+
+    timeLeft=25*60;
+
+    prepareQuestions();
+
+    document.getElementById(
+        "startScreen"
+    ).style.display="none";
+
+    document.getElementById(
+        "resultScreen"
+    ).style.display="none";
+
+    document.getElementById(
+        "quizScreen"
+    ).style.display="flex";
+
+    document.getElementById(
+        "studentDisplay"
+    ).textContent=
+        "هنرجو: "+studentName;
+
+    createQuestionNumbers();
+
+    showQuestion();
+
+    startTimer();
+
+}
+
+
+/* =====================================================
+   QUESTION NUMBERS
+===================================================== */
+
+function createQuestionNumbers(){
+
+    const nav =
+        document.getElementById(
+            "questionNav"
+        );
+
+    nav.innerHTML="";
+
+    preparedQuestions.forEach(
+        (_,index)=>{
+
+            const btn =
+                document.createElement(
+                    "div"
+                );
+
+            btn.className=
+                "question-number";
+
+            btn.textContent=
+                toPersianNumber(
+                    index+1
+                );
+
+            nav.appendChild(btn);
+
+        }
+    );
+
+    updateQuestionNumbers();
+}
+
+
+function updateQuestionNumbers(){
+
+    const numbers =
+        document.querySelectorAll(
+            ".question-number"
+        );
+
+    numbers.forEach(
+        (el,index)=>{
+
+            el.classList.remove(
+                "current",
+                "answered"
+            );
+
+            if(
+                index===currentQuestion
+            ){
+
+                el.classList.add(
+                    "current"
+                );
+
+            }
+
+            if(
+                preparedQuestions[index] &&
+                preparedQuestions[index].answered
+            ){
+
+                el.classList.add(
+                    "answered"
+                );
+
+            }
+
+        }
+    );
+}
+
+
+/* =====================================================
+   SHOW QUESTION
+===================================================== */
+
+function showQuestion(){
+
+    const q =
+        preparedQuestions[
+            currentQuestion
+        ];
+
+    questionAnswered=
+        q.answered;
+
+    document.getElementById(
+        "questionCount"
+    ).textContent=
+        "سؤال "+
+        toPersianNumber(
+            currentQuestion+1
+        )+
+        " از "+
+        toPersianNumber(
+            preparedQuestions.length
+        );
+
+    document.getElementById(
+        "questionTitle"
+    ).textContent=
+        q.title;
+
+    document.getElementById(
+        "questionIcon"
+    ).innerHTML=
+        getQuestionIcon(
+            currentQuestion
+        );
+
+    const optionsContainer =
+        document.getElementById(
+            "options"
+        );
+
+    optionsContainer.innerHTML="";
+
+    const letters=[
+        "الف",
+        "ب",
+        "ج",
+        "د"
+    ];
+
+    q.options.forEach(
+        (option,index)=>{
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+            div.className="option";
+
+            div.innerHTML=`
+                <div class="option-letter">
+                    ${letters[index]}
+                </div>
+
+                <div class="option-text">
+                    ${option.text}
+                </div>
+            `;
+
+            if(q.answered){
+
+                div.classList.add(
+                    "disabled"
+                );
+
+                if(
+                    option.isCorrect
+                ){
+
+                    div.classList.add(
+                        "correct"
+                    );
+
+                }
+
+                if(
+                    index===q.selectedIndex &&
+                    !option.isCorrect
+                ){
+
+                    div.classList.add(
+                        "wrong"
+                    );
+
+                }
+
+            }else{
+
+                div.addEventListener(
+                    "click",
+                    ()=>{
+                        selectAnswer(
+                            index,
+                            div
+                        );
+                    }
+                );
+
+            }
+
+            optionsContainer.appendChild(
+                div
+            );
+
+        }
+    );
+
+
+    const explanation =
+        document.getElementById(
+            "explanation"
+        );
+
+    const success =
+        document.getElementById(
+            "successMessage"
+        );
+
+    const nextBtn =
+        document.getElementById(
+            "nextBtn"
+        );
+
+    if(q.answered){
+
+        explanation.innerHTML=
+            "<strong>توضیح:</strong> "+
+            q.explanation;
+
+        explanation.style.display=
+            "block";
+
+        if(
+            q.options[
+                q.selectedIndex
+            ] &&
+            q.options[
+                q.selectedIndex
+            ].isCorrect
+        ){
+
+            success.style.display=
+                "block";
+
+        }else{
+
+            success.style.display=
+                "none";
+
+        }
+
+        nextBtn.style.display=
+            "block";
+
+    }else{
+
+        explanation.style.display=
+            "none";
+
+        success.style.display=
+            "none";
+
+        nextBtn.style.display=
+            "none";
+
+    }
+
+
+    const previousBtn =
+        document.getElementById(
+            "previousBtn"
+        );
+
+    previousBtn.style.display=
+        currentQuestion>0
+        ? "block"
+        : "none";
+
+    previousBtn.disabled=
+        currentQuestion===0;
+
+
+    if(
+        currentQuestion ===
+        preparedQuestions.length-1
+    ){
+
+        if(q.answered){
+
+            nextBtn.textContent=
+                "مشاهده نتیجه آزمون ✓";
+
+        }else{
+
+            nextBtn.textContent=
+                "پاسخ دهید تا ادامه دهید";
+
+        }
+
+    }else{
+
+        nextBtn.textContent=
+            "سؤال بعدی ◀";
+
+    }
+
+
+    updateQuestionNumbers();
+
+    updateProgress();
+}
+
+
+/* =====================================================
+   ANSWER
+===================================================== */
+
+function selectAnswer(
+    index,
+    selectedElement
+){
+
+    if(questionAnswered)
+        return;
+
+    questionAnswered=true;
+
+    const q =
+        preparedQuestions[
+            currentQuestion
+        ];
+
+    q.answered=true;
+
+    q.selectedIndex=index;
+
+    answeredQuestions++;
+
+
+    const options =
+        document.querySelectorAll(
+            ".option"
+        );
+
+    options.forEach(
+        (optionEl,i)=>{
+
+            optionEl.classList.add(
+                "disabled"
+            );
+
+            if(
+                q.options[i].isCorrect
+            ){
+
+                optionEl.classList.add(
+                    "correct"
+                );
+
+            }
+
+        }
+    );
+
+
+    if(
+        q.options[index].isCorrect
+    ){
+
+        correctAnswers++;
+
+        playCorrectSound();
+
+        document.getElementById(
+            "successMessage"
+        ).style.display="block";
+
+    }else{
+
+        selectedElement.classList.add(
+            "wrong"
+        );
+
+        playWrongSound();
+
+    }
+
+
+    const explanation =
+        document.getElementById(
+            "explanation"
+        );
+
+    explanation.innerHTML=
+        "<strong>توضیح:</strong> "+
+        q.explanation;
+
+    explanation.style.display=
+        "block";
+
+
+    const nextBtn =
+        document.getElementById(
+            "nextBtn"
+        );
+
+    nextBtn.style.display=
+        "block";
+
+
+    if(
+        currentQuestion ===
+        preparedQuestions.length-1
+    ){
+
+        nextBtn.textContent=
+            "مشاهده نتیجه آزمون ✓";
+
+    }else{
+
+        nextBtn.textContent=
+            "سؤال بعدی ◀";
+
+    }
+
+
+    updateQuestionNumbers();
+}
+
+
+/* =====================================================
+   PREVIOUS
+===================================================== */
+
+function previousQuestion(){
+
+    if(
+        currentQuestion<=0
+    ){
+
+        return;
+
+    }
+
+    currentQuestion--;
+
+    showQuestion();
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   NEXT
+===================================================== */
+
+function nextQuestion(){
+
+    if(
+        !questionAnswered
+    ){
+
+        return;
+
+    }
+
+    if(
+        currentQuestion <
+        preparedQuestions.length-1
+    ){
+
+        currentQuestion++;
+
+        showQuestion();
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    }else{
+
+        finishQuiz();
+
+    }
+}
+
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+function updateProgress(){
+
+    const percent=
+        (
+            (currentQuestion+1) /
+            preparedQuestions.length
+        )*100;
+
+    document.getElementById(
+        "progressBar"
+    ).style.width=
+        percent+"%";
+}
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+function startTimer(){
+
+    clearInterval(
+        timerInterval
+    );
+
+    updateTimer();
+
+    timerInterval=
+        setInterval(
+            ()=>{
+
+                timeLeft--;
+
+                updateTimer();
+
+                if(
+                    timeLeft<=0
+                ){
+
+                    clearInterval(
+                        timerInterval
+                    );
+
+                    finishByTime();
+
+                }
+
+            },
+            1000
+        );
+}
+
+
+function updateTimer(){
+
+    const minutes=
+        Math.floor(
+            timeLeft/60
+        );
+
+    const seconds=
+        timeLeft%60;
+
+    const timer=
+        document.getElementById(
+            "timer"
+        );
+
+    timer.textContent=
+        String(minutes).padStart(
+            2,
+            "0"
+        )+
+        ":"+
+        String(seconds).padStart(
+            2,
+            "0"
+        );
+
+    if(
+        timeLeft<=120
+    ){
+
+        timer.classList.add(
+            "warning"
+        );
+
+    }else{
+
+        timer.classList.remove(
+            "warning"
+        );
+
+    }
+}
+
+
+function finishByTime(){
+
+    alert(
+        "زمان آزمون به پایان رسید. آزمون شما ثبت شد."
+    );
+
+    finishQuiz();
+}
+
+
+/* =====================================================
+   FINISH
+===================================================== */
+
+function finishQuiz(){
+
+    clearInterval(
+        timerInterval
+    );
+
+    document.getElementById(
+        "quizScreen"
+    ).style.display="none";
+
+    document.getElementById(
+        "resultScreen"
+    ).style.display="flex";
+
+    showResult();
+}
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+function showResult(){
+
+    const score=
+        correctAnswers;
+
+    const wrong=
+        answeredQuestions-
+        correctAnswers;
+
+    document.getElementById(
+        "resultName"
+    ).textContent=
+        "نتیجه آزمون "+studentName;
+
+    document.getElementById(
+        "scoreValue"
+    ).textContent=
+        toPersianNumber(
+            score
+        );
+
+    document.getElementById(
+        "correctCount"
+    ).textContent=
+        toPersianNumber(
+            correctAnswers
+        );
+
+    document.getElementById(
+        "wrongCount"
+    ).textContent=
+        toPersianNumber(
+            wrong
+        );
+
+    const percentage=
+        (score/20)*100;
+
+    let message="";
+
+    if(
+        percentage>=90
+    ){
+
+        message=
+            "عالی بود! 🌟 تسلط بسیار خوبی روی مباحث ویندوز 11 داری. مهندس آینده، همین‌طور ادامه بده!";
+
+    }else if(
+        percentage>=75
+    ){
+
+        message=
+            "خیلی خوب بود! 👏 بخش زیادی از مطالب را به‌خوبی یاد گرفته‌ای. با کمی مرور، نتیجه‌ات حتی بهتر می‌شود.";
+
+    }else if(
+        percentage>=50
+    ){
+
+        message=
+            "خوب پیش رفتی 💪 بعضی مباحث نیاز به مرور بیشتری دارند. با تمرین بیشتر حتماً پیشرفت می‌کنی.";
+
+    }else{
+
+        message=
+            "نگران نباش 🌱 این آزمون فرصتی برای یادگیری است. مباحث را دوباره مرور کن و دوباره امتحان بده.";
+
+    }
+
+    document.getElementById(
+        "motivation"
+    ).textContent=
+        message;
+}
+
+
+/* =====================================================
+   RESTART
+===================================================== */
+
+function restartQuiz(){
+
+    clearInterval(
+        timerInterval
+    );
+
+    studentName="";
+
+    currentQuestion=0;
+
+    correctAnswers=0;
+
+    answeredQuestions=0;
+
+    questionAnswered=false;
+
+    timeLeft=25*60;
+
+    document.getElementById(
+        "nameInput"
+    ).value="";
+
+    document.getElementById(
+        "resultScreen"
+    ).style.display="none";
+
+    document.getElementById(
+        "quizScreen"
+    ).style.display="none";
+
+    document.getElementById(
+        "startScreen"
+    ).style.display="flex";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =====================================================
+   BEFORE CLOSE
+===================================================== */
+
+window.addEventListener(
+    "beforeunload",
+    function(event){
+
+        const quizVisible=
+            document.getElementById(
+                "quizScreen"
+            ).style.display==="flex";
+
+        if(quizVisible){
+
+            event.preventDefault();
+
+            event.returnValue="";
+
+        }
+    }
+);
+
+
+/* =====================================================
+   ENTER KEY
+===================================================== */
+
+document.getElementById(
+    "nameInput"
+).addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key==="Enter"
+        ){
+
+            startQuiz();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+
+ 
